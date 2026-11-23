@@ -203,7 +203,7 @@
 
         .countdown-section{
             margin-top:40px;
-            margin-bottom: 40px;
+            margin-bottom: 20px;
             display:flex;
             flex-direction:column;
             align-items:center;
@@ -258,121 +258,116 @@
         }
 
         /* ========================= */
-        /* ✨ 57th AG-ED BANNER (SYSTEM TONE - SMALLER) */
+        /* ✨ MANUAL CAROUSEL (MAX 5 SLIDES) */
         /* ========================= */
-        .ag-ed-banner-wrap {
-            margin-top: 20px;
-            display: flex;
-            justify-content: center;
-            width: 100%;
+        .carousel-wrap {
+            max-width: 1050px;
+            margin: 20px auto 60px auto;
             padding: 0 20px;
             animation: fadeInUp 1.2s 0.6s both;
         }
 
-        .ag-ed-banner-btn {
+        .carousel-box {
             position: relative;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.75);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(226, 232, 240, 0.9);
+            border-bottom: 3px solid var(--ku-green);
+            box-shadow: 0 12px 35px rgba(0, 0, 0, 0.05);
             overflow: hidden;
+        }
+
+        .carousel-track {
             display: flex;
-            flex-direction: column;
+            transition: transform 0.45s cubic-bezier(0.2, 1, 0.2, 1);
+            width: 100%;
+        }
+
+        .carousel-slide {
+            min-width: 100%;
+            aspect-ratio: 16 / 9;
+            max-height: 480px;
+            display: flex;
             align-items: center;
             justify-content: center;
-            width: 100%;
-            max-width: 800px;
-            padding: 30px 25px;
-            
-            background: linear-gradient(135deg, #0f172a, #004d26, #006633, #004d26, #0f172a);
-            background-size: 300% 300%;
-            animation: gradientFlow 6s ease infinite;
-            
-            border: 2px solid var(--primary-neon);
-            text-decoration: none;
-            transition: 0.4s cubic-bezier(0.2,1,0.2,1);
-            
-            box-shadow: 
-                0 15px 35px rgba(0, 255, 136, 0.15), 
-                inset 0 0 15px rgba(0, 255, 136, 0.1);
-            z-index: 1;
-            font-family: 'Prompt', sans-serif;
-        }
-
-        @keyframes gradientFlow {
-            0% { background-position: 0% 50%; }
-            50% { background-position: 100% 50%; }
-            100% { background-position: 0% 50%; }
-        }
-
-        .ag-ed-banner-btn::before {
-            content: '';
-            position: absolute;
-            inset: 0;
-            background: linear-gradient(90deg, transparent, rgba(0, 255, 136, 0.25), transparent);
-            transform: translateX(-100%);
-            transition: 0.8s;
-            z-index: -1;
-        }
-
-        .ag-ed-banner-btn:hover::before {
-            transform: translateX(100%);
-        }
-
-        .ag-ed-banner-btn:hover {
-            transform: translateY(-6px) scale(1.02);
-            box-shadow: 
-                0 25px 50px rgba(0, 255, 136, 0.25), 
-                inset 0 0 25px rgba(0, 255, 136, 0.2);
-            border-color: #ffffff;
-        }
-
-        .ag-ed-banner-title {
-            font-size: 1.8rem;
-            font-weight: 700;
-            color: var(--primary-neon);
-            margin-bottom: 8px;
-            letter-spacing: 1px;
-            text-align: center;
-            text-shadow: 0 0 15px rgba(0, 255, 136, 0.5);
-        }
-
-        .ag-ed-banner-sub {
-            font-size: 1rem;
-            color: #e2e8f0;
-            font-weight: 300;
-            text-align: center;
-            letter-spacing: 0.5px;
-        }
-        
-        @media(max-width:768px) {
-            .ag-ed-banner-title { font-size: 1.4rem; }
-            .ag-ed-banner-sub { font-size: 0.85rem; }
-            .ag-ed-banner-btn { padding: 25px 20px; }
-        }
-
-        /* ========================= */
-        /* ✨ IMAGE SHOWCASE FRAME (EXACT FIT) */
-        /* ========================= */
-        .image-showcase-wrap {
-            max-width: 1050px; 
-            margin: 30px auto 50px auto;
-            padding: 0 20px;
-            animation: fadeInUp 1.2s 0.7s both;
-        }
-
-        .image-showcase-frame {
-            width: 100%;
-            height: auto; 
-            background: #ffffff;
-            border: 1px solid rgba(226, 232, 240, 0.8);
-            border-bottom: 3px solid var(--ku-green);
-            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+            background: #f8fafc;
             position: relative;
-            overflow: hidden;
+        }
+
+        .carousel-slide img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
             display: block;
         }
 
-        .image-showcase-frame img {
-            width: 100%;
-            height: auto;
-            display: block; 
+        .carousel-btn {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 44px;
+            height: 44px;
+            background: rgba(15, 23, 42, 0.75);
+            color: #ffffff;
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1rem;
+            transition: 0.25s;
+            z-index: 5;
+        }
+
+        .carousel-btn:hover {
+            background: var(--ku-green);
+            color: var(--primary-neon);
+        }
+
+        .carousel-btn.prev {
+            left: 14px;
+        }
+
+        .carousel-btn.next {
+            right: 14px;
+        }
+
+        .carousel-footer {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 12px 18px;
+            background: rgba(255, 255, 255, 0.9);
+            border-top: 1px solid #e2e8f0;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .carousel-caption {
+            font-size: 0.9rem;
+            color: var(--text-dark);
+            font-weight: 400;
+        }
+
+        .carousel-dots {
+            display: flex;
+            gap: 8px;
+            align-items: center;
+        }
+
+        .carousel-dot {
+            width: 24px;
+            height: 8px;
+            background: #cbd5e1;
+            border: none;
+            cursor: pointer;
+            transition: 0.25s;
+        }
+
+        .carousel-dot.active {
+            background: var(--ku-green);
+            width: 36px;
         }
 
         /* ========================= */
@@ -731,28 +726,52 @@
 
             </div>
 
-            <!-- แบนเนอร์ 57 th Ag-Ed -->
-            <div class="ag-ed-banner-wrap">
-                <a href="#" class="ag-ed-banner-btn">
-                    <div class="ag-ed-banner-title">
-                        57 th Ag-Ed กลมเกลียว กล้าแกร่ง
-                    </div>
-                    <div class="ag-ed-banner-sub">
-                        วันเสาร์ที่ 7 พฤศจิกายน 2569 ณ อาคารศูนย์มหาวิทยาลัยเกษตรศาสตร์ วิทยาเขตกำแพงแสน
-                    </div>
-                </a>
-            </div>
-
         </div>
 
     </header>
 
-    <!-- ✨ กรอบรูปภาพที่ปรับแก้ให้พอดีขอบ ✨ -->
-    <div class="image-showcase-wrap">
-        <div class="image-showcase-frame">
-            <img src="ระบบตารางสอบ.png" alt="ระบบตารางสอบ">
+    <!-- ✨ CAROUSEL (5 สไลด์ ไม่เลื่อนเอง) ✨ -->
+    <section class="carousel-wrap" aria-label="ประชาสัมพันธ์ชุมนุมฟาร์มนิสิต">
+        <div class="carousel-box">
+            <div class="carousel-track" id="carouselTrack">
+                <div class="carousel-slide" data-caption="สไลด์ 1/5 — ระบบค้นหาตารางสอบสาขาเกษตรและสิ่งแวดล้อมศึกษา">
+                    <img src="ระบบตารางสอบ.png" alt="ระบบค้นหาตารางสอบ">
+                </div>
+                <div class="carousel-slide" data-caption="สไลด์ 2/5 — กิจกรรมและโครงการชุมนุมฟาร์มนิสิต">
+                    <img src="090.png" alt="สไลด์ที่ 2">
+                </div>
+                <div class="carousel-slide" data-caption="สไลด์ 3/5 — การใช้งานพื้นที่และห้องประชุม">
+                    <img src="091.png" alt="สไลด์ที่ 3">
+                </div>
+                <div class="carousel-slide" data-caption="สไลด์ 4/5 — โครงการพัฒนาฟาร์มและสิ่งแวดล้อม">
+                    <img src="092.png" alt="สไลด์ที่ 4">
+                </div>
+                <div class="carousel-slide" data-caption="สไลด์ 5/5 — ประชาสัมพันธ์ข่าวสารชุมนุมฟาร์มนิสิต ปีการศึกษา 2569">
+                    <img src="090.png" alt="สไลด์ที่ 5">
+                </div>
+            </div>
+
+            <button type="button" class="carousel-btn prev" id="prevSlide" aria-label="สไลด์ก่อนหน้า">
+                <i class="fa-solid fa-chevron-left"></i>
+            </button>
+            <button type="button" class="carousel-btn next" id="nextSlide" aria-label="สไลด์ถัดไป">
+                <i class="fa-solid fa-chevron-right"></i>
+            </button>
+
+            <div class="carousel-footer">
+                <div class="carousel-caption" id="carouselCaption">
+                    สไลด์ 1/5 — ระบบค้นหาตารางสอบสาขาเกษตรและสิ่งแวดล้อมศึกษา
+                </div>
+                <div class="carousel-dots" id="carouselDots">
+                    <button type="button" class="carousel-dot active" data-index="0" aria-label="สไลด์ที่ 1"></button>
+                    <button type="button" class="carousel-dot" data-index="1" aria-label="สไลด์ที่ 2"></button>
+                    <button type="button" class="carousel-dot" data-index="2" aria-label="สไลด์ที่ 3"></button>
+                    <button type="button" class="carousel-dot" data-index="3" aria-label="สไลด์ที่ 4"></button>
+                    <button type="button" class="carousel-dot" data-index="4" aria-label="สไลด์ที่ 5"></button>
+                </div>
+            </div>
         </div>
-    </div>
+    </section>
 
     <div class="main-portal">
 
@@ -959,6 +978,45 @@
         }
 
         startCountdown();
+
+        // Manual Carousel (5 slides max, no auto-slide)
+        (function initManualCarousel(){
+            const track = document.getElementById('carouselTrack');
+            const slides = Array.from(track.querySelectorAll('.carousel-slide')).slice(0, 5);
+            const prevBtn = document.getElementById('prevSlide');
+            const nextBtn = document.getElementById('nextSlide');
+            const dots = Array.from(document.querySelectorAll('#carouselDots .carousel-dot'));
+            const captionEl = document.getElementById('carouselCaption');
+
+            let currentIndex = 0;
+
+            function updateCarousel(index){
+                const total = slides.length;
+                currentIndex = ((index % total) + total) % total;
+                track.style.transform = `translateX(-${currentIndex * 100}%)`;
+
+                dots.forEach((dot, i) => {
+                    dot.classList.toggle('active', i === currentIndex);
+                });
+
+                const activeCaption = slides[currentIndex].getAttribute('data-caption');
+                if (activeCaption) {
+                    captionEl.textContent = activeCaption;
+                }
+            }
+
+            prevBtn.addEventListener('click', () => updateCarousel(currentIndex - 1));
+            nextBtn.addEventListener('click', () => updateCarousel(currentIndex + 1));
+
+            dots.forEach((dot) => {
+                dot.addEventListener('click', () => {
+                    const idx = Number(dot.getAttribute('data-index'));
+                    if (!Number.isNaN(idx)) {
+                        updateCarousel(idx);
+                    }
+                });
+            });
+        })();
     </script>
 
 </body>
