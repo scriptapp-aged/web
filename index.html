@@ -3,751 +3,675 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
     <title>KU KPS | ชุมนุมฟาร์มนิสิต</title>
 
-    <link href="https://fonts.googleapis.com/css2?family=Mitr:wght@200;300;500;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Mitr:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-
-    <link rel="stylesheet"
-          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
     <style>
-
-        :root{
-            --primary-neon:#00ff88;
-            --ku-green:#006633;
-            --text-dark:#0f172a;
-            --feedback-blue:#1e3a8a;
+        :root {
+            --ku: #006633;
+            --ku-soft: #e9f5ee;
+            --mint: #16a34a;
+            --text: #14201a;
+            --muted: #5c6f65;
+            --paper: #fcfdfb;
+            --surface: #ffffff;
+            --line: #e2ebe5;
+            --rose: #e11d48;
+            --wrap: 1180px;
         }
 
-        *{
-            margin:0;
-            padding:0;
-            box-sizing:border-box;
-            font-family:'Mitr',sans-serif;
-            border-radius:0 !important;
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            border-radius: 0 !important;
         }
 
-        body{
-            background-color:#ffffff;
-            color:var(--text-dark);
-            min-height:100vh;
-            overflow-x:hidden;
-
-            background-image:
-                radial-gradient(#e2e8f0 1.5px, transparent 1.5px);
-
-            background-size:40px 40px;
-        }
-
-        .bg-blob{
-            position:fixed;
-
-            width:500px;
-            height:500px;
-
+        body {
+            font-family: 'Prompt', sans-serif;
+            color: var(--text);
             background:
-                radial-gradient(
-                    circle,
-                    rgba(0,255,136,0.1) 0%,
-                    transparent 70%
-                );
-
-            filter:blur(80px);
-
-            z-index:-1;
-
-            animation:moveBlob 20s infinite alternate;
+                radial-gradient(circle at 12% 8%, rgba(22, 163, 74, 0.08), transparent 36%),
+                radial-gradient(circle at 88% 22%, rgba(0, 102, 51, 0.06), transparent 40%),
+                var(--paper);
+            min-height: 100vh;
+            overflow-x: hidden;
         }
 
-        @keyframes moveBlob{
-            0%{
-                transform: translate(-10%, -10%) scale(1);
-            }
-            100%{
-                transform: translate(100%, 50%) scale(1.5);
-            }
+        /* Floating Header */
+        .site-header {
+            max-width: var(--wrap);
+            margin: 0 auto;
+            padding: 26px 24px 0;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
         }
 
-        /* ========================= */
-        /* ✨ LOGIN BUTTON */
-        /* ========================= */
-        .login-btn-wrap {
-            position: absolute;
-            top: 25px;
-            right: 25px;
-            z-index: 999;
-            animation: fadeInDown 1s cubic-bezier(0.2,1,0.2,1);
+        .brand-pill {
+            font-family: 'Mitr', sans-serif;
+            font-size: 0.95rem;
+            font-weight: 500;
+            color: var(--ku);
+            letter-spacing: 0.5px;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
         }
 
-        @keyframes fadeInDown {
-            from { opacity: 0; transform: translateY(-20px); filter: blur(5px); }
-            to { opacity: 1; transform: translateY(0); filter: blur(0); }
+        .brand-pill::before {
+            content: '';
+            width: 10px;
+            height: 10px;
+            background: var(--mint);
         }
 
         .login-btn {
             display: inline-flex;
             align-items: center;
-            justify-content: center;
             gap: 10px;
-            padding: 10px 24px;
-            background: rgba(255, 255, 255, 0.7);
-            backdrop-filter: blur(10px);
-            border: 1px solid rgba(0, 255, 136, 0.4);
-            color: var(--text-dark);
-            font-family: 'Prompt', sans-serif;
-            font-weight: 500;
-            font-size: 0.95rem;
+            padding: 10px 20px;
             text-decoration: none;
-            transition: 0.4s cubic-bezier(0.2,1,0.2,1);
-            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: var(--text);
+            background: var(--surface);
+            border: 1px solid var(--line);
+            transition: all 0.25s ease;
         }
 
         .login-btn:hover {
-            background: var(--text-dark);
-            color: var(--primary-neon);
-            border-color: var(--text-dark);
-            transform: translateY(-3px);
-            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+            color: #ffffff;
+            background: var(--ku);
+            border-color: var(--ku);
         }
 
-        .login-btn i {
-            font-size: 1.1rem;
-            transition: 0.3s;
+        .page {
+            max-width: var(--wrap);
+            margin: 0 auto;
+            padding: 56px 24px 72px;
         }
 
-        .login-btn:hover i {
-            transform: translateX(3px);
+        /* Hero */
+        .hero {
+            text-align: center;
+            padding: 28px 12px 54px;
         }
 
-        @media (max-width: 768px) {
-            .login-btn-wrap {
-                top: 15px;
-                right: 15px;
-            }
-            .login-btn {
-                padding: 8px 16px;
-                font-size: 0.85rem;
-            }
+        .hero-campus {
+            font-size: 0.82rem;
+            font-weight: 600;
+            letter-spacing: 3px;
+            color: var(--ku);
+            margin-bottom: 14px;
         }
 
-        .hero-header{
-            padding:120px 20px 60px;
-            text-align:center;
-            position:relative;
-            animation: fadeInUp 1.2s cubic-bezier(0.2,1,0.2,1);
-        }
-
-        @keyframes fadeInUp{
-            from{
-                opacity:0;
-                transform:translateY(40px);
-                filter:blur(10px);
-            }
-            to{
-                opacity:1;
-                transform:translateY(0);
-                filter:blur(0);
-            }
-        }
-
-        .header-glow{
-            position:absolute;
-            top:40%;
-            left:50%;
-            transform:translate(-50%,-50%);
-            width:500px;
-            height:500px;
-            background: radial-gradient(circle, rgba(0,255,136,0.15) 0%, transparent 70%);
-            filter:blur(100px);
-            z-index:0;
-            animation: breathing 5s ease-in-out infinite;
-        }
-
-        @keyframes breathing{
-            0%,100%{ transform: translate(-50%,-50%) scale(1); opacity:0.4; }
-            50%{ transform: translate(-50%,-50%) scale(1.15); opacity:0.7; }
-        }
-
-        .main-title{
-            font-size: clamp(3.5rem,10vw,6.8rem);
-            font-weight:700;
-            letter-spacing:-4px;
-            line-height:0.9;
-            color:var(--text-dark);
-            margin-bottom:30px;
-            background: linear-gradient(90deg, #0f172a, #006633, #0f172a);
-            background-size:200% auto;
-            -webkit-background-clip:text;
-            background-clip:text;
-            animation:textFlow 10s linear infinite;
-        }
-
-        @keyframes textFlow{
-            to{ background-position:200% center; }
-        }
-
-        .subtitle-pill{
-            display:inline-block;
-            background: rgba(241,245,249,0.6);
-            backdrop-filter:blur(10px);
-            padding:12px 32px;
-            font-size:0.9rem;
-            font-weight:600;
-            color:var(--ku-green);
-            letter-spacing:2px;
-            border: 1px solid rgba(226,232,240,0.8);
-            margin-bottom:20px;
-        }
-
-        .countdown-section{
-            margin-top:40px;
-            margin-bottom: 20px;
-            display:flex;
-            flex-direction:column;
-            align-items:center;
-            animation: fadeInUp 1.2s 0.4s both;
-        }
-
-        .countdown-project-label{
-            font-size:1.2rem;
-            font-weight:500;
-            color:var(--ku-green);
-            letter-spacing:1px;
-            margin-bottom:8px;
-        }
-
-        .countdown-date-label{
-            font-size:0.95rem;
-            color:#64748b;
-            margin-bottom:20px;
-            font-weight:300;
-        }
-
-        .countdown-grid{
-            display:flex;
-            gap:15px;
-            justify-content:center;
-        }
-
-        .countdown-box{
-            background:rgba(255,255,255,0.5);
-            border-bottom: 3px solid var(--ku-green);
-            padding:15px;
-            min-width:90px;
-            backdrop-filter:blur(5px);
-            box-shadow: 0 4px 15px rgba(0,0,0,0.03);
-        }
-
-        .countdown-num{
-            display:block;
-            font-size:2.2rem;
-            font-weight:700;
-            color:var(--text-dark);
-            line-height:1;
-        }
-
-        .countdown-unit{
-            display:block;
-            font-size:0.75rem;
-            color:#94a3b8;
-            text-transform:uppercase;
-            margin-top:6px;
-            letter-spacing:1px;
-        }
-
-        /* ========================= */
-        /* ✨ MANUAL CAROUSEL (MAX 5 SLIDES) */
-        /* ========================= */
-        .carousel-wrap {
-            max-width: 1050px;
-            margin: 20px auto 60px auto;
-            padding: 0 20px;
-            animation: fadeInUp 1.2s 0.6s both;
-        }
-
-        .carousel-box {
+        .main-title {
+            font-family: 'Mitr', sans-serif;
+            font-size: clamp(3rem, 7.2vw, 5.4rem);
+            font-weight: 700;
+            line-height: 1.05;
+            letter-spacing: -1px;
+            color: var(--text);
+            display: inline-block;
             position: relative;
-            width: 100%;
-            background: rgba(255, 255, 255, 0.75);
+            padding: 0 8px 10px;
+        }
+
+        .main-title::after {
+            content: '';
+            position: absolute;
+            left: 12%;
+            right: 12%;
+            bottom: 0;
+            height: 4px;
+            background: linear-gradient(90deg, transparent, var(--mint), var(--ku), transparent);
+        }
+
+        .hero-faculty {
+            margin-top: 16px;
+            font-size: 0.84rem;
+            letter-spacing: 2.6px;
+            color: var(--muted);
+            font-weight: 400;
+        }
+
+        /* Countdown */
+        .countdown-section {
+            margin: 44px auto 0;
+            max-width: 680px;
+            padding: 26px 28px;
+            background: rgba(255, 255, 255, 0.78);
             backdrop-filter: blur(10px);
-            border: 1px solid rgba(226, 232, 240, 0.9);
-            border-bottom: 3px solid var(--ku-green);
-            box-shadow: 0 12px 35px rgba(0, 0, 0, 0.05);
-            overflow: hidden;
+            border: 1px solid var(--line);
+            border-top: 3px solid var(--ku);
         }
 
-        .carousel-track {
-            display: flex;
-            transition: transform 0.45s cubic-bezier(0.2, 1, 0.2, 1);
-            width: 100%;
+        .countdown-project-label {
+            font-family: 'Mitr', sans-serif;
+            font-size: 1.15rem;
+            font-weight: 500;
+            color: var(--ku);
+            margin-bottom: 4px;
         }
 
-        .carousel-slide {
-            min-width: 100%;
-            aspect-ratio: 16 / 9;
-            max-height: 480px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            background: #f8fafc;
-            position: relative;
+        .countdown-date-label {
+            font-size: 0.88rem;
+            color: var(--muted);
+            margin-bottom: 18px;
         }
 
-        .carousel-slide img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
+        .countdown-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 12px;
+        }
+
+        .countdown-box {
+            background: var(--surface);
+            border: 1px solid var(--line);
+            padding: 14px 8px;
+        }
+
+        .countdown-num {
             display: block;
+            font-family: 'Mitr', sans-serif;
+            font-size: 2rem;
+            font-weight: 600;
+            color: var(--text);
+            line-height: 1;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .countdown-unit {
+            display: block;
+            font-size: 0.7rem;
+            color: var(--muted);
+            letter-spacing: 1.4px;
+            margin-top: 6px;
+        }
+
+        /* Announcement Carousel (5 slides, manual only) */
+        .carousel-wrap {
+            margin: 10px 0 36px;
+            background: var(--surface);
+            border: 1px solid var(--line);
+            box-shadow: 0 14px 36px rgba(20, 32, 26, 0.04);
+        }
+
+        .carousel-viewport {
+            position: relative;
+            min-height: 196px;
+            display: grid;
+            align-items: center;
+        }
+
+        .announcement-slide {
+            grid-area: 1 / 1;
+            padding: 38px 76px;
+            text-align: center;
+            opacity: 0;
+            transform: translateY(10px);
+            visibility: hidden;
+            pointer-events: none;
+            transition:
+                opacity 0.5s cubic-bezier(0.22, 1, 0.36, 1),
+                transform 0.5s cubic-bezier(0.22, 1, 0.36, 1),
+                visibility 0s linear 0.5s;
+        }
+
+        .announcement-slide.is-active {
+            opacity: 1;
+            transform: translateY(0);
+            visibility: visible;
+            pointer-events: auto;
+            transition:
+                opacity 0.5s cubic-bezier(0.22, 1, 0.36, 1),
+                transform 0.5s cubic-bezier(0.22, 1, 0.36, 1),
+                visibility 0s;
+        }
+
+        .announcement-tag {
+            display: inline-block;
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: var(--ku);
+            background: var(--ku-soft);
+            padding: 4px 12px;
+            margin-bottom: 12px;
+            letter-spacing: 0.8px;
+        }
+
+        .announcement-title {
+            font-family: 'Mitr', sans-serif;
+            font-size: clamp(1.2rem, 2.3vw, 1.65rem);
+            font-weight: 500;
+            color: var(--text);
+            margin-bottom: 8px;
+        }
+
+        .announcement-desc {
+            font-size: 0.94rem;
+            color: var(--muted);
+            max-width: 720px;
+            margin: 0 auto;
+            font-weight: 300;
         }
 
         .carousel-btn {
             position: absolute;
             top: 50%;
             transform: translateY(-50%);
-            width: 44px;
-            height: 44px;
-            background: rgba(15, 23, 42, 0.75);
-            color: #ffffff;
-            border: 1px solid rgba(255, 255, 255, 0.25);
+            width: 42px;
+            height: 42px;
+            border: 1px solid var(--line);
+            background: var(--surface);
+            color: var(--text);
             cursor: pointer;
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 1rem;
-            transition: 0.25s;
-            z-index: 5;
+            transition: all 0.25s ease;
+            z-index: 3;
         }
 
         .carousel-btn:hover {
-            background: var(--ku-green);
-            color: var(--primary-neon);
+            background: var(--ku);
+            border-color: var(--ku);
+            color: #ffffff;
         }
 
-        .carousel-btn.prev {
-            left: 14px;
-        }
-
-        .carousel-btn.next {
-            right: 14px;
-        }
+        .carousel-btn.prev { left: 18px; }
+        .carousel-btn.next { right: 18px; }
 
         .carousel-footer {
             display: flex;
             align-items: center;
             justify-content: space-between;
-            padding: 12px 18px;
-            background: rgba(255, 255, 255, 0.9);
-            border-top: 1px solid #e2e8f0;
-            gap: 12px;
-            flex-wrap: wrap;
+            padding: 12px 24px;
+            border-top: 1px solid var(--line);
+            background: #fafcfb;
         }
 
-        .carousel-caption {
-            font-size: 0.9rem;
-            color: var(--text-dark);
-            font-weight: 400;
+        .carousel-counter {
+            font-size: 0.84rem;
+            color: var(--muted);
         }
 
         .carousel-dots {
             display: flex;
             gap: 8px;
-            align-items: center;
         }
 
         .carousel-dot {
-            width: 24px;
-            height: 8px;
-            background: #cbd5e1;
+            width: 22px;
+            height: 5px;
             border: none;
+            background: #cfdcd4;
             cursor: pointer;
-            transition: 0.25s;
+            transition: width 0.3s ease, background-color 0.25s ease;
         }
 
         .carousel-dot.active {
-            background: var(--ku-green);
-            width: 36px;
+            width: 38px;
+            background: var(--ku);
         }
 
-        /* ========================= */
-        /* ✨ MAIN PORTAL */
-        /* ========================= */
-
-        .main-portal{
-            max-width:1250px;
-            margin:0 auto;
-            padding:0 20px 60px;
-            display:grid;
-            grid-template-columns: repeat(3,1fr);
-            gap:60px;
+        /* 16:9 Banner Carousel */
+        .banner-carousel-wrap {
+            margin: 0 0 64px;
+            background: var(--surface);
+            border: 1px solid var(--line);
+            box-shadow: 0 14px 36px rgba(20, 32, 26, 0.04);
         }
 
-        .card{
-            text-align:center;
-            text-decoration:none;
-            color:inherit;
-            position:relative;
-            opacity:0;
-            animation: cardReveal 1s cubic-bezier(0.2,1,0.2,1) forwards;
-        }
-
-        .card:nth-child(1){ animation-delay:0.3s; }
-        .card:nth-child(2){ animation-delay:0.5s; }
-        .card:nth-child(3){ animation-delay:0.7s; }
-
-        @keyframes cardReveal{
-            from{ opacity:0; transform:translateY(60px); }
-            to{ opacity:1; transform:translateY(0); }
-        }
-
-        .card:hover{
-            transform:translateY(-30px);
-        }
-
-        .image-wrapper{
-            width:100%;
-            height:400px;
-            display:flex;
-            justify-content:center;
-            align-items:flex-end;
-            margin-bottom:35px;
-            position:relative;
-        }
-
-        .image-wrapper img{
-            max-width:100%;
-            max-height:100%;
-            object-fit:contain;
-            filter: grayscale(100%) opacity(0.5) brightness(1.1);
-            transition: 0.8s cubic-bezier(0.2,1,0.2,1);
-        }
-
-        .card:hover img{
-            filter: grayscale(0%) opacity(1) drop-shadow(0 40px 60px rgba(0,0,0,0.15));
-            transform: scale(1.08) translateY(-15px);
-        }
-
-        .card h3{
-            font-size:1.7rem;
-            font-weight:600;
-            color:var(--text-dark);
-            position:relative;
-            display:inline-block;
-            transition:0.4s;
-        }
-
-        .card:hover h3{
-            color:var(--ku-green);
-            letter-spacing:1.5px;
-        }
-
-        .card h3::after{
-            content:'';
-            position:absolute;
-            bottom:-10px;
-            left:0;
-            width:0;
-            height:4px;
-            background: linear-gradient(90deg, var(--primary-neon), var(--ku-green));
-            transition: 0.6s cubic-bezier(0.2,1,0.2,1);
-        }
-
-        .card:hover h3::after{
-            width:100%;
-        }
-
-        /* ========================= */
-        /* ✨ CHECK PROJECT BUTTON (NORMAL) */
-        /* ========================= */
-
-        .check-project-wrap{
-            margin-top: 10px;
-            margin-bottom: 70px;
-            display:flex;
-            justify-content:center;
-            padding: 0 20px;
-            animation: fadeInUp 1.2s 0.8s both;
-        }
-
-        .check-project-btn{
-            position:relative;
-            overflow:hidden;
-            display:inline-flex;
-            align-items:center;
-            justify-content:center;
-            gap:14px;
-            width: 100%;
-            max-width: 480px;
-            padding:18px 30px;
-            
-            background: linear-gradient(135deg, rgba(0,255,136,0.10), rgba(0,102,51,0.08));
-            border: 1px solid rgba(0,255,136,0.25);
-            text-decoration:none;
-            color:var(--text-dark);
-            
-            backdrop-filter:blur(10px);
-            transition: 0.45s cubic-bezier(0.2,1,0.2,1);
-            box-shadow: 0 10px 30px rgba(0,255,136,0.08), inset 0 1px 0 rgba(255,255,255,0.4);
-        }
-
-        .check-project-btn::before{
-            content:'';
-            position:absolute;
-            inset:0;
-            background: linear-gradient(120deg, transparent, rgba(255,255,255,0.35), transparent);
-            transform:translateX(-120%);
-            transition:0.8s;
-        }
-
-        .check-project-btn:hover::before{
-            transform:translateX(120%);
-        }
-
-        .check-project-btn:hover{
-            transform: translateY(-8px) scale(1.01);
-            border-color: rgba(0,255,136,0.45);
-            box-shadow: 0 25px 60px rgba(0,255,136,0.16), 0 10px 25px rgba(0,0,0,0.05);
-        }
-
-        .check-project-btn i{
-            font-size:1.5rem;
-            color:var(--ku-green);
-        }
-
-        .check-project-content{
-            display:flex;
-            flex-direction:column;
-            align-items:flex-start;
-            text-align:left;
-        }
-
-        .check-project-title{
-            font-size:1.15rem;
-            font-weight:600;
-            line-height:1.2;
-            color: var(--text-dark);
-        }
-
-        .check-project-sub{
-            font-size:0.82rem;
-            color:#64748b;
-            margin-top:2px;
-            font-weight:300;
-        }
-
-        .ku86-new-badge{
-            position:absolute;
-            top:12px;
-            right:14px;
-            background:#ff003c;
-            color:#fff;
-            font-size:0.62rem;
-            font-weight:700;
-            letter-spacing:1px;
-            padding:5px 10px;
-            animation: pulseNew 1.8s infinite;
-        }
-
-        @keyframes pulseNew{
-            0%{ transform:scale(1); box-shadow: 0 0 0 0 rgba(255,0,60,0.5); }
-            70%{ transform:scale(1.05); box-shadow: 0 0 0 12px rgba(255,0,60,0); }
-            100%{ transform:scale(1); box-shadow: 0 0 0 0 rgba(255,0,60,0); }
-        }
-
-        /* ========================= */
-        /* ✨ EXTRA SERVICES */
-        /* ========================= */
-
-        .extra-services{
-            max-width:1250px;
-            margin:0 auto;
-            padding:0 20px 40px;
-            display:grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap:20px;
-            animation: fadeInUp 1s 1s both;
-        }
-
-        .mini-card{
-            background: rgba(255,255,255,0.6);
-            backdrop-filter:blur(10px);
-            border: 1px solid rgba(226,232,240,0.8);
-            padding:25px;
-            text-decoration:none;
-            color:inherit;
-            display:flex;
-            flex-direction:column;
-            justify-content:center;
-            align-items:center;
-            text-align:center;
-            transition:0.4s;
-            min-height:140px;
-            position:relative;
-        }
-
-        .mini-card:hover{
-            background:#ffffff;
-            transform:translateY(-10px);
-            border-color:var(--ku-green);
-            box-shadow: 0 20px 40px rgba(0,102,51,0.05);
-        }
-
-        .mini-card i{
-            font-size:1.5rem;
-            color:var(--ku-green);
-            margin-bottom:12px;
-            opacity:0.7;
-        }
-
-        .mini-card h4{
-            font-size:1rem;
-            font-weight:600;
-            line-height:1.4;
-        }
-
-        .mini-card span{
-            font-size:0.8rem;
-            color:#64748b;
-            margin-top:5px;
-            font-weight:300;
-        }
-
-        @media(max-width:1024px){
-            .main-portal{
-                grid-template-columns:1fr;
-                gap:100px;
-            }
-            .extra-services{
-                grid-template-columns:1fr;
-            }
-        }
-
-        /* ✨ FOOTER */
-        .site-footer {
-            max-width: 1250px;
-            margin: 0 auto 40px auto;
-            text-align: center;
-            padding: 25px 20px;
-            font-size: 0.85rem;
-            color: #64748b;
-            font-weight: 300;
+        .banner-viewport {
             position: relative;
-            z-index: 1;
-
-            background: rgba(255, 255, 255, 0.6);
-            backdrop-filter: blur(10px);
-            border: 1px solid rgba(226, 232, 240, 0.8);
-            border-bottom: 3px solid var(--ku-green);
-            box-shadow: 0 10px 30px rgba(0,0,0,0.02);
-            animation: fadeInUp 1s 1.2s both;
+            width: 100%;
+            aspect-ratio: 16 / 9;
+            background: #edf4ef;
+            overflow: hidden;
         }
 
-        .site-footer p {
-            margin: 4px 0;
+        .banner-slide {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0;
+            transform: scale(1.015);
+            visibility: hidden;
+            pointer-events: none;
+            transition:
+                opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+                transform 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+                visibility 0s linear 0.55s;
         }
 
-        .dev-credit {
-            color: var(--ku-green);
+        .banner-slide.is-active {
+            opacity: 1;
+            transform: scale(1);
+            visibility: visible;
+            pointer-events: auto;
+            transition:
+                opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+                transform 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+                visibility 0s;
+        }
+
+        .banner-slide img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .banner-placeholder {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            padding: 24px;
+            text-align: center;
+            background: linear-gradient(135deg, #f3f9f5 0%, #e4f1e8 100%);
+            color: var(--muted);
+        }
+
+        .banner-placeholder i {
+            font-size: 2rem;
+            color: var(--ku);
+        }
+
+        .banner-placeholder strong {
+            font-family: 'Mitr', sans-serif;
+            font-size: 1.25rem;
+            font-weight: 500;
+            color: var(--text);
+        }
+
+        .banner-placeholder span {
+            font-size: 0.86rem;
+        }
+
+        /* Main Portal */
+        .main-portal {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 32px;
+            margin-bottom: 52px;
+        }
+
+        .card {
+            text-decoration: none;
+            color: inherit;
+            background: var(--surface);
+            border: 1px solid var(--line);
+            padding: 24px 24px 30px;
+            text-align: center;
+            transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+            border-color: var(--ku);
+            box-shadow: 0 22px 44px rgba(0, 102, 51, 0.08);
+        }
+
+        .image-wrapper {
+            height: 290px;
+            display: flex;
+            align-items: flex-end;
+            justify-content: center;
+            margin-bottom: 22px;
+            background: linear-gradient(180deg, transparent 35%, var(--ku-soft) 100%);
+        }
+
+        .image-wrapper img {
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: contain;
+            filter: grayscale(85%) opacity(0.75);
+            transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1), filter 0.35s ease, opacity 0.35s ease;
+        }
+
+        .card:hover .image-wrapper img {
+            filter: grayscale(0%) opacity(1);
+            transform: scale(1.05) translateY(-6px);
+        }
+
+        .card h3 {
+            font-family: 'Mitr', sans-serif;
+            font-size: 1.45rem;
+            font-weight: 500;
+            color: var(--text);
+        }
+
+        .card p {
+            margin-top: 6px;
+            font-size: 0.88rem;
+            color: var(--muted);
+            font-weight: 300;
+        }
+
+        /* Check Project Link */
+        .check-project-wrap {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 52px;
+        }
+
+        .check-project-btn {
+            position: relative;
+            display: inline-flex;
+            align-items: center;
+            gap: 16px;
+            width: 100%;
+            max-width: 560px;
+            padding: 20px 26px;
+            text-decoration: none;
+            color: var(--text);
+            background: linear-gradient(120deg, var(--surface) 45%, var(--ku-soft) 100%);
+            border: 1px solid #b7d8c5;
+            border-left: 5px solid var(--ku);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .check-project-btn:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 16px 32px rgba(0, 102, 51, 0.1);
+        }
+
+        .check-project-btn i {
+            font-size: 1.45rem;
+            color: var(--ku);
+        }
+
+        .check-project-title {
+            font-family: 'Mitr', sans-serif;
+            font-size: 1.1rem;
             font-weight: 500;
         }
 
+        .check-project-sub {
+            font-size: 0.84rem;
+            color: var(--muted);
+            font-weight: 300;
+        }
+
+        .ku86-new-badge {
+            position: absolute;
+            top: -10px;
+            right: 16px;
+            background: var(--rose);
+            color: #ffffff;
+            font-size: 0.65rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+            padding: 4px 9px;
+        }
+
+        /* Extra Services */
+        .extra-services {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 18px;
+            margin-bottom: 56px;
+        }
+
+        .mini-card {
+            position: relative;
+            text-decoration: none;
+            color: inherit;
+            background: var(--surface);
+            border: 1px solid var(--line);
+            padding: 24px 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            gap: 6px;
+            transition: transform 0.3s ease, border-color 0.3s ease;
+        }
+
+        .mini-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--ku);
+        }
+
+        .mini-card i {
+            font-size: 1.35rem;
+            color: var(--ku);
+            margin-bottom: 4px;
+        }
+
+        .mini-card h4 {
+            font-family: 'Mitr', sans-serif;
+            font-size: 1rem;
+            font-weight: 500;
+        }
+
+        .mini-card span {
+            font-size: 0.82rem;
+            color: var(--muted);
+            font-weight: 300;
+        }
+
+        /* Footer */
+        .site-footer {
+            text-align: center;
+            padding: 24px 16px;
+            border-top: 1px solid var(--line);
+            font-size: 0.85rem;
+            color: var(--muted);
+        }
+
+        .dev-credit {
+            margin-top: 4px;
+            color: var(--ku);
+            font-weight: 500;
+        }
+
+        @media (max-width: 960px) {
+            .main-portal,
+            .extra-services {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 640px) {
+            .announcement-slide {
+                padding: 32px 48px;
+            }
+            .carousel-btn {
+                width: 36px;
+                height: 36px;
+            }
+            .carousel-btn.prev { left: 10px; }
+            .carousel-btn.next { right: 10px; }
+            .countdown-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
     </style>
 </head>
-
 <body>
 
-    <div class="bg-blob"></div>
-
-    <!-- ✨ ปุ่มเข้าสู่ระบบ มุมขวาบน ✨ -->
-    <div class="login-btn-wrap">
+    <header class="site-header">
+        <div class="brand-pill">KU KPS • ชุมนุมฟาร์มนิสิต</div>
         <a href="login.html" class="login-btn">
             เข้าสู่ระบบ <i class="fa-solid fa-arrow-right-to-bracket"></i>
         </a>
-    </div>
+    </header>
 
-    <div class="header-glow"></div>
+    <main class="page">
 
-    <header class="hero-header">
-
-        <div class="title-container">
-
-            <div class="subtitle-pill">
-                KASETSART UNIVERSITY KAMPHAENG SAEN CAMPUS
-            </div>
-
-            <h1 class="main-title">
-                ชุมนุมฟาร์มนิสิต
-            </h1>
-
-            <p style="
-                color:#64748b;
-                font-weight:300;
-                letter-spacing:4px;
-                font-size:1rem;
-                opacity:0.7;
-            ">
-                FACULTY OF EDUCATION AND DEVELOPMENT SCIENCES
-            </p>
+        <section class="hero">
+            <div class="hero-campus">KASETSART UNIVERSITY KAMPHAENG SAEN CAMPUS</div>
+            <h1 class="main-title">ชุมนุมฟาร์มนิสิต</h1>
+            <p class="hero-faculty">FACULTY OF EDUCATION AND DEVELOPMENT SCIENCES</p>
 
             <div class="countdown-section">
-
-                <div class="countdown-project-label">
-                    วันสอบกลางภาค ภาคปลาย 2569
-                </div>
-
-                <div class="countdown-date-label">
-                    16 - 24 มกราคม 2570 | อย่าลืมอ่านหนังสือกันนะ!!!!
-                </div>
+                <div class="countdown-project-label">วันสอบไล่ ภาคต้น 2569</div>
+                <div class="countdown-date-label">19 - 30 ตุลาคม 2569 | อย่าลืมอ่านหนังสือกันนะ!!!!</div>
 
                 <div class="countdown-grid">
-
                     <div class="countdown-box">
                         <span class="countdown-num" id="d-days">00</span>
                         <span class="countdown-unit">Days</span>
                     </div>
-
                     <div class="countdown-box">
                         <span class="countdown-num" id="d-hours">00</span>
                         <span class="countdown-unit">Hours</span>
                     </div>
-
                     <div class="countdown-box">
                         <span class="countdown-num" id="d-mins">00</span>
                         <span class="countdown-unit">Mins</span>
                     </div>
-
                     <div class="countdown-box">
                         <span class="countdown-num" id="d-secs">00</span>
                         <span class="countdown-unit">Secs</span>
                     </div>
-
                 </div>
-
             </div>
+        </section>
 
-        </div>
+        <section class="carousel-wrap" aria-label="ประชาสัมพันธ์ชุมนุมฟาร์มนิสิต">
+            <div class="carousel-viewport" id="carouselViewport">
+                <div class="announcement-slide is-active">
+                    <span class="announcement-tag">ประชาสัมพันธ์ทั่วไป</span>
+                    <h2 class="announcement-title">ยินดีต้อนรับสู่ระบบศูนย์รวมข้อมูลชุมนุมฟาร์มนิสิต ปีการศึกษา 2569</h2>
+                    <p class="announcement-desc">ตรวจสอบรายชื่อการเลือกโครงการ จองห้องประชุม ดูปฏิทินการศึกษา และติดตามข่าวสารกิจกรรมของชุมนุมได้ครบจบในที่เดียว</p>
+                </div>
 
-    </header>
+                <div class="announcement-slide">
+                    <span class="announcement-tag">การเรียนและการสอบ</span>
+                    <h2 class="announcement-title">ตรวจสอบวัน เวลา และห้องสอบผ่านระบบค้นหาตารางสอบ</h2>
+                    <p class="announcement-desc">นิสิตสาขาเกษตรและสิ่งแวดล้อมศึกษาสามารถค้นหารายวิชาและตารางสอบได้ล่วงหน้า เพื่อวางแผนการอ่านหนังสือและการเดินทางอย่างสะดวก</p>
+                </div>
 
-    <!-- ✨ CAROUSEL (5 สไลด์ ไม่เลื่อนเอง) ✨ -->
-    <section class="carousel-wrap" aria-label="ประชาสัมพันธ์ชุมนุมฟาร์มนิสิต">
-        <div class="carousel-box">
-            <div class="carousel-track" id="carouselTrack">
-                <div class="carousel-slide" data-caption="สไลด์ 1/5 — ระบบค้นหาตารางสอบสาขาเกษตรและสิ่งแวดล้อมศึกษา">
-                    <img src="ระบบตารางสอบ.png" alt="ระบบค้นหาตารางสอบ">
+                <div class="announcement-slide">
+                    <span class="announcement-tag">โครงการชุมนุม</span>
+                    <h2 class="announcement-title">ติดตามความก้าวหน้าและรายชื่อสมาชิกในโครงการชุมนุม 2569</h2>
+                    <p class="announcement-desc">ตรวจสอบสถานะการลงทะเบียนโครงการและเตรียมความพร้อมสำหรับกิจกรรมภาคปฏิบัติและการลงพื้นที่ฟาร์มนิสิต</p>
                 </div>
-                <div class="carousel-slide" data-caption="สไลด์ 2/5 — กิจกรรมและโครงการชุมนุมฟาร์มนิสิต">
-                    <img src="090.png" alt="สไลด์ที่ 2">
+
+                <div class="announcement-slide">
+                    <span class="announcement-tag">การใช้พื้นที่และห้องประชุม</span>
+                    <h2 class="announcement-title">จองห้องประชุมและตรวจสอบตารางการใช้งานแบบเรียลไทม์</h2>
+                    <p class="announcement-desc">คณะกรรมการและสมาชิกที่ต้องการใช้ห้องประชุมหรือพื้นที่จัดกิจกรรม กรุณาตรวจสอบตารางว่างและส่งคำขอจองล่วงหน้าผ่านระบบ</p>
                 </div>
-                <div class="carousel-slide" data-caption="สไลด์ 3/5 — การใช้งานพื้นที่และห้องประชุม">
-                    <img src="091.png" alt="สไลด์ที่ 3">
-                </div>
-                <div class="carousel-slide" data-caption="สไลด์ 4/5 — โครงการพัฒนาฟาร์มและสิ่งแวดล้อม">
-                    <img src="092.png" alt="สไลด์ที่ 4">
-                </div>
-                <div class="carousel-slide" data-caption="สไลด์ 5/5 — ประชาสัมพันธ์ข่าวสารชุมนุมฟาร์มนิสิต ปีการศึกษา 2569">
-                    <img src="090.png" alt="สไลด์ที่ 5">
+
+                <div class="announcement-slide">
+                    <span class="announcement-tag">ข้อเสนอแนะและประเมินผล</span>
+                    <h2 class="announcement-title">ร่วมประเมินการทำงานของคณะกรรมการชุมนุมฟาร์มนิสิต</h2>
+                    <p class="announcement-desc">ความคิดเห็นและข้อเสนอแนะของนิสิตทุกคนมีความสำคัญต่อการพัฒนาการดำเนินงานและกิจกรรมของชุมนุมให้ดียิ่งขึ้น</p>
                 </div>
             </div>
 
@@ -759,265 +683,245 @@
             </button>
 
             <div class="carousel-footer">
-                <div class="carousel-caption" id="carouselCaption">
-                    สไลด์ 1/5 — ระบบค้นหาตารางสอบสาขาเกษตรและสิ่งแวดล้อมศึกษา
-                </div>
+                <div class="carousel-counter" id="carouselCounter">ประกาศที่ 1 / 5</div>
                 <div class="carousel-dots" id="carouselDots">
-                    <button type="button" class="carousel-dot active" data-index="0" aria-label="สไลด์ที่ 1"></button>
-                    <button type="button" class="carousel-dot" data-index="1" aria-label="สไลด์ที่ 2"></button>
-                    <button type="button" class="carousel-dot" data-index="2" aria-label="สไลด์ที่ 3"></button>
-                    <button type="button" class="carousel-dot" data-index="3" aria-label="สไลด์ที่ 4"></button>
-                    <button type="button" class="carousel-dot" data-index="4" aria-label="สไลด์ที่ 5"></button>
+                    <button type="button" class="carousel-dot active" data-index="0" aria-label="ประกาศที่ 1"></button>
+                    <button type="button" class="carousel-dot" data-index="1" aria-label="ประกาศที่ 2"></button>
+                    <button type="button" class="carousel-dot" data-index="2" aria-label="ประกาศที่ 3"></button>
+                    <button type="button" class="carousel-dot" data-index="3" aria-label="ประกาศที่ 4"></button>
+                    <button type="button" class="carousel-dot" data-index="4" aria-label="ประกาศที่ 5"></button>
                 </div>
             </div>
+        </section>
+
+        <!-- 16:9 Banner Carousel (Manual only) -->
+        <section class="banner-carousel-wrap" aria-label="แบนเนอร์ประชาสัมพันธ์ 16:9">
+            <div class="banner-viewport" id="bannerViewport">
+                <div class="banner-slide is-active">
+                    <div class="banner-placeholder">
+                        <i class="fa-regular fa-image"></i>
+                        <strong>Banner 16:9 — 01</strong>
+                        <span>เปลี่ยนเป็น &lt;img src="banner-1.jpg" alt="..."&gt; ได้ทันที</span>
+                    </div>
+                </div>
+                <div class="banner-slide">
+                    <div class="banner-placeholder">
+                        <i class="fa-regular fa-image"></i>
+                        <strong>Banner 16:9 — 02</strong>
+                        <span>รองรับสัดส่วน 16:9 แบบเต็มกรอบอัตโนมัติ</span>
+                    </div>
+                </div>
+                <div class="banner-slide">
+                    <div class="banner-placeholder">
+                        <i class="fa-regular fa-image"></i>
+                        <strong>Banner 16:9 — 03</strong>
+                        <span>กดปุ่มซ้าย-ขวา หรือจุดด้านล่างเพื่อเปลี่ยนแบนเนอร์</span>
+                    </div>
+                </div>
+            </div>
+
+            <button type="button" class="carousel-btn prev" id="prevBanner" aria-label="แบนเนอร์ก่อนหน้า">
+                <i class="fa-solid fa-chevron-left"></i>
+            </button>
+            <button type="button" class="carousel-btn next" id="nextBanner" aria-label="แบนเนอร์ถัดไป">
+                <i class="fa-solid fa-chevron-right"></i>
+            </button>
+
+            <div class="carousel-footer">
+                <div class="carousel-counter" id="bannerCounter">แบนเนอร์ที่ 1 / 3</div>
+                <div class="carousel-dots" id="bannerDots">
+                    <button type="button" class="carousel-dot active" data-index="0" aria-label="แบนเนอร์ที่ 1"></button>
+                    <button type="button" class="carousel-dot" data-index="1" aria-label="แบนเนอร์ที่ 2"></button>
+                    <button type="button" class="carousel-dot" data-index="2" aria-label="แบนเนอร์ที่ 3"></button>
+                </div>
+            </div>
+        </section>
+
+        <section class="main-portal">
+            <a href="people.html" class="card">
+                <div class="image-wrapper">
+                    <img src="090.png" alt="Committee">
+                </div>
+                <h3>คณะกรรมการฟาร์ม</h3>
+                <p>Team Excellence 2569</p>
+            </a>
+
+            <a href="room.html" class="card">
+                <div class="image-wrapper">
+                    <img src="091.png" alt="Reservation">
+                </div>
+                <h3>จองห้องประชุม</h3>
+                <p>Smart Space Booking</p>
+            </a>
+
+            <a href="project.html" class="card">
+                <div class="image-wrapper">
+                    <img src="092.png" alt="Projects">
+                </div>
+                <h3>โครงการชุมนุม</h3>
+                <p>Future Farm Initiatives</p>
+            </a>
+        </section>
+
+        <div class="check-project-wrap">
+            <a href="https://script.google.com/macros/s/AKfycbyEHy1WcjXy-JSmdio4EqbUjDv-KIBfPB7JfayGtRgg2SX0gdRT68_uRpRoUZ5eRs7EoA/exec"
+               class="check-project-btn">
+                <div class="ku86-new-badge">NEW</div>
+                <i class="fa-solid fa-clipboard-list"></i>
+                <div>
+                    <div class="check-project-title">ตรวจสอบรายชื่อการเลือกโครงการ 2569</div>
+                    <div class="check-project-sub">คลิกเพื่อดูรายชื่อและสถานะการลงทะเบียนชุมนุม</div>
+                </div>
+            </a>
         </div>
-    </section>
 
-    <div class="main-portal">
+        <section class="extra-services">
+            <a href="academic-calendar.html" class="mini-card">
+                <i class="fa-solid fa-calendar-days"></i>
+                <h4>ปฏิทินการศึกษา</h4>
+                <span>กำหนดการเรียนและสอบ</span>
+            </a>
 
-        <a href="people.html" class="card">
+            <a href="evaluate.html" class="mini-card">
+                <i class="fa-solid fa-star-half-stroke"></i>
+                <h4>ประเมินการทำงานคณะกรรมการ</h4>
+                <span>แบบประเมินผลการดำเนินงาน</span>
+            </a>
 
-            <div class="image-wrapper">
-                <img src="090.png" alt="Committee">
-            </div>
+            <a href="https://script.google.com/macros/s/AKfycby3_tu5BXdHo1VlDkvAnPFwmZS21YvL8kZp0WKcfgMAWO-cDJTiDxaDF8P7B-xSHGhD/exec"
+               class="mini-card">
+                <div class="ku86-new-badge">NEW</div>
+                <i class="fa-solid fa-magnifying-glass"></i>
+                <h4>ระบบค้นหาตารางสอบ</h4>
+                <span>ค้นหาตารางสอบด้วยรหัสนิสิต</span>
+            </a>
 
-            <h3>คณะกรรมการฟาร์ม</h3>
+            <a href="schedule.html" class="mini-card">
+                <i class="fa-solid fa-calendar-check"></i>
+                <h4>ตารางจองห้องประชุม</h4>
+                <span>เช็คสถานะการใช้งานเรียลไทม์</span>
+            </a>
 
-            <p style="
-                font-size:0.9rem;
-                color:#64748b;
-                margin-top:10px;
-                font-weight:300;
-            ">
-                Team Excellence 2569
-            </p>
+            <a href="admin-approve.html" class="mini-card" style="border-style: dashed; background: rgba(0, 102, 51, 0.03);">
+                <i class="fa-solid fa-user-shield"></i>
+                <h4>ระบบอนุมัติการจอง</h4>
+                <span style="color: var(--ku); font-weight: 500;">สำหรับ Admin</span>
+            </a>
+        </section>
 
-        </a>
+        <footer class="site-footer">
+            <p>©2026 ชุมนุมฟาร์มนิสิต คณะศึกษาศาสตร์และพัฒนศาสตร์ มหาวิทยาลัยเกษตรศาสตร์ วิทยาเขตกำแพงแสน</p>
+            <p class="dev-credit">พัฒนาระบบโดย นายเมธี ใจสุขดี</p>
+        </footer>
 
-        <a href="room.html" class="card">
-
-            <div class="image-wrapper">
-                <img src="091.png" alt="Reservation">
-            </div>
-
-            <h3>จองห้องประชุม</h3>
-
-            <p style="
-                font-size:0.9rem;
-                color:#64748b;
-                margin-top:10px;
-                font-weight:300;
-            ">
-                Smart Space Booking
-            </p>
-
-        </a>
-
-        <a href="project.html" class="card">
-
-            <div class="image-wrapper">
-                <img src="092.png" alt="Projects">
-            </div>
-
-            <h3>โครงการชุมนุม</h3>
-
-            <p style="
-                font-size:0.9rem;
-                color:#64748b;
-                margin-top:10px;
-                font-weight:300;
-            ">
-                Future Farm Initiatives
-            </p>
-
-        </a>
-
-    </div>
-
-    <!-- ปุ่มตรวจสอบการเลือกโครงการ -->
-    <div class="check-project-wrap">
-
-        <a href="https://script.google.com/macros/s/AKfycbyEHy1WcjXy-JSmdio4EqbUjDv-KIBfPB7JfayGtRgg2SX0gdRT68_uRpRoUZ5eRs7EoA/exec"
-           class="check-project-btn">
-
-            <div class="ku86-new-badge">NEW</div>
-
-            <i class="fa-solid fa-clipboard-list"></i>
-
-            <div class="check-project-content">
-
-                <div class="check-project-title">
-                    ตรวจสอบรายชื่อการเลือกโครงการ 2569
-                </div>
-
-                <div class="check-project-sub">
-                    คลิกเพื่อดูรายชื่อและสถานะการลงทะเบียนชุมนุม
-                </div>
-
-            </div>
-
-        </a>
-
-    </div>
-
-    <div class="extra-services">
-
-        <a href="academic-calendar.html"
-           class="mini-card">
-
-            <i class="fa-solid fa-calendar-days"></i>
-
-            <h4>ปฏิทินการศึกษา</h4>
-
-            <span>
-                กำหนดการเรียนและสอบ
-            </span>
-
-        </a>
-
-        <a href="evaluate.html"
-           class="mini-card">
-
-            <i class="fa-solid fa-star-half-stroke"></i>
-
-            <h4>ประเมินการทำงานคณะกรรมการ</h4>
-
-            <span>
-                แบบประเมินผลการดำเนินงาน
-            </span>
-
-        </a>
-
-        <a href="https://script.google.com/macros/s/AKfycby3_tu5BXdHo1VlDkvAnPFwmZS21YvL8kZp0WKcfgMAWO-cDJTiDxaDF8P7B-xSHGhD/exec"
-           class="mini-card">
-
-            <div class="ku86-new-badge" style="top: -10px; right: -10px;">
-                NEW
-            </div>
-
-            <i class="fa-solid fa-magnifying-glass"></i>
-
-            <h4>ระบบค้นหาตารางสอบ</h4>
-
-            <span>
-                ค้นหาตารางสอบด้วยรหัสนิสิต
-            </span>
-
-        </a>
-
-        <a href="schedule.html"
-           class="mini-card">
-
-            <i class="fa-solid fa-calendar-check"></i>
-
-            <h4>ตารางจองห้องประชุม</h4>
-
-            <span>
-                เช็คสถานะการใช้งานเรียลไทม์
-            </span>
-
-        </a>
-
-        <a href="admin-approve.html"
-           class="mini-card"
-           style="
-            border-style:dashed;
-            background:rgba(0,102,51,0.03);
-           ">
-
-            <i class="fa-solid fa-user-shield"></i>
-
-            <h4>ระบบอนุมัติการจอง</h4>
-
-            <span style="
-                color:var(--ku-green);
-                font-weight:500;
-            ">
-                สำหรับ Admin
-            </span>
-
-        </a>
-
-    </div>
-
-    <footer class="site-footer">
-        <p>©2026 ชุมนุมฟาร์มนิสิต คณะศึกษาศาสตร์และพัฒนศาสตร์ มหาวิทยาลัยเกษตรศาสตร์ วิทยาเขตกำแพงแสน</p>
-        <p class="dev-credit">พัฒนาระบบโดย นายเมธี ใจสุขดี</p>
-    </footer>
+    </main>
 
     <script>
-        function startCountdown(){
+        function startCountdown() {
+            const target = new Date("Oct 19, 2026 08:30:00").getTime();
 
-            const target = new Date("jan 16, 2027 08:30:00").getTime();
-
-            const timer = setInterval(()=>{
-
+            function update() {
                 const now = new Date().getTime();
                 const diff = target - now;
 
-                if(diff > 0){
+                if (diff > 0) {
+                    const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+                    const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                    const mins = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+                    const secs = Math.floor((diff % (1000 * 60)) / 1000);
 
-                    const days = Math.floor(diff / (1000*60*60*24));
-                    const hours = Math.floor((diff % (1000*60*60*24)) / (1000*60*60));
-                    const mins = Math.floor((diff % (1000*60*60)) / (1000*60));
-                    const secs = Math.floor((diff % (1000*60)) / 1000);
-
-                    document.getElementById('d-days').innerText = days.toString().padStart(2,'0');
-                    document.getElementById('d-hours').innerText = hours.toString().padStart(2,'0');
-                    document.getElementById('d-mins').innerText = mins.toString().padStart(2,'0');
-                    document.getElementById('d-secs').innerText = secs.toString().padStart(2,'0');
-
+                    document.getElementById('d-days').innerText = days.toString().padStart(2, '0');
+                    document.getElementById('d-hours').innerText = hours.toString().padStart(2, '0');
+                    document.getElementById('d-mins').innerText = mins.toString().padStart(2, '0');
+                    document.getElementById('d-secs').innerText = secs.toString().padStart(2, '0');
                 } else {
-
                     clearInterval(timer);
-                    document.querySelector('.countdown-section').innerHTML = 
+                    document.querySelector('.countdown-section').innerHTML =
                         "<div class='countdown-project-label'>ถึงเวลาสอบไล่แล้ว! ขอให้โชคดีในการสอบทุกคน ✌️</div>";
                 }
+            }
 
-            }, 1000);
+            update();
+            const timer = setInterval(update, 1000);
         }
 
         startCountdown();
 
-        // Manual Carousel (5 slides max, no auto-slide)
-        (function initManualCarousel(){
-            const track = document.getElementById('carouselTrack');
-            const slides = Array.from(track.querySelectorAll('.carousel-slide')).slice(0, 5);
+        // Smooth Manual Announcement Carousel (5 slides max, no auto-slide)
+        (function initAnnouncementCarousel() {
+            const slides = Array.from(document.querySelectorAll('#carouselViewport .announcement-slide')).slice(0, 5);
             const prevBtn = document.getElementById('prevSlide');
             const nextBtn = document.getElementById('nextSlide');
             const dots = Array.from(document.querySelectorAll('#carouselDots .carousel-dot'));
-            const captionEl = document.getElementById('carouselCaption');
+            const counterEl = document.getElementById('carouselCounter');
 
             let currentIndex = 0;
 
-            function updateCarousel(index){
+            function showSlide(index) {
                 const total = slides.length;
                 currentIndex = ((index % total) + total) % total;
-                track.style.transform = `translateX(-${currentIndex * 100}%)`;
+
+                slides.forEach((slide, i) => {
+                    slide.classList.toggle('is-active', i === currentIndex);
+                });
 
                 dots.forEach((dot, i) => {
                     dot.classList.toggle('active', i === currentIndex);
                 });
 
-                const activeCaption = slides[currentIndex].getAttribute('data-caption');
-                if (activeCaption) {
-                    captionEl.textContent = activeCaption;
-                }
+                counterEl.textContent = `ประกาศที่ ${currentIndex + 1} / ${total}`;
             }
 
-            prevBtn.addEventListener('click', () => updateCarousel(currentIndex - 1));
-            nextBtn.addEventListener('click', () => updateCarousel(currentIndex + 1));
+            prevBtn.addEventListener('click', () => showSlide(currentIndex - 1));
+            nextBtn.addEventListener('click', () => showSlide(currentIndex + 1));
 
             dots.forEach((dot) => {
                 dot.addEventListener('click', () => {
                     const idx = Number(dot.getAttribute('data-index'));
                     if (!Number.isNaN(idx)) {
-                        updateCarousel(idx);
+                        showSlide(idx);
+                    }
+                });
+            });
+        })();
+
+        // Manual 16:9 Banner Carousel (no auto-slide)
+        (function initBannerCarousel() {
+            const slides = Array.from(document.querySelectorAll('#bannerViewport .banner-slide'));
+            const prevBtn = document.getElementById('prevBanner');
+            const nextBtn = document.getElementById('nextBanner');
+            const dots = Array.from(document.querySelectorAll('#bannerDots .carousel-dot'));
+            const counterEl = document.getElementById('bannerCounter');
+
+            let currentIndex = 0;
+
+            function showBanner(index) {
+                const total = slides.length;
+                currentIndex = ((index % total) + total) % total;
+
+                slides.forEach((slide, i) => {
+                    slide.classList.toggle('is-active', i === currentIndex);
+                });
+
+                dots.forEach((dot, i) => {
+                    dot.classList.toggle('active', i === currentIndex);
+                });
+
+                counterEl.textContent = `แบนเนอร์ที่ ${currentIndex + 1} / ${total}`;
+            }
+
+            prevBtn.addEventListener('click', () => showBanner(currentIndex - 1));
+            nextBtn.addEventListener('click', () => showBanner(currentIndex + 1));
+
+            dots.forEach((dot) => {
+                dot.addEventListener('click', () => {
+                    const idx = Number(dot.getAttribute('data-index'));
+                    if (!Number.isNaN(idx)) {
+                        showBanner(idx);
                     }
                 });
             });
         })();
     </script>
-
 </body>
 </html>
