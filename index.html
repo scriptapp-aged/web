@@ -258,7 +258,7 @@
         }
 
         /* ========================= */
-        /* ✨ SMOOTH ANNOUNCEMENT CAROUSEL (16:9, 5 SLIDES MAX, NO AUTO-PLAY) */
+        /* ✨ SMOOTH ANNOUNCEMENT CAROUSEL (16:9, 5 SLIDES MAX, WITH IMAGES, NO AUTO-PLAY) */
         /* ========================= */
         .carousel-wrap {
             max-width: 1050px;
@@ -315,6 +315,44 @@
                 visibility 0s;
         }
 
+        /* สไตล์สำหรับสไลด์ที่มีรูปภาพ */
+        .announcement-slide.has-image {
+            position: relative;
+            justify-content: flex-end;
+            align-items: flex-start;
+            text-align: left;
+            padding: 36px 76px;
+            overflow: hidden;
+        }
+
+        .announcement-slide.has-image::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(
+                to top,
+                rgba(15, 23, 42, 0.88) 0%,
+                rgba(15, 23, 42, 0.35) 55%,
+                rgba(15, 23, 42, 0.08) 100%
+            );
+            z-index: 1;
+        }
+
+        .announcement-slide-bg {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            z-index: 0;
+        }
+
+        .announcement-slide.has-image > *:not(.announcement-slide-bg) {
+            position: relative;
+            z-index: 2;
+        }
+
         .announcement-tag {
             display: inline-block;
             font-family: 'Prompt', sans-serif;
@@ -328,6 +366,12 @@
             margin-bottom: 18px;
         }
 
+        .announcement-slide.has-image .announcement-tag {
+            background: rgba(0, 255, 136, 0.92);
+            color: #0f172a;
+            border-color: transparent;
+        }
+
         .announcement-title {
             font-family: 'Prompt', sans-serif;
             font-size: clamp(1.15rem, 2.8vw, 2.2rem);
@@ -338,6 +382,11 @@
             max-width: 820px;
         }
 
+        .announcement-slide.has-image .announcement-title {
+            color: #ffffff;
+            max-width: 760px;
+        }
+
         .announcement-desc {
             font-family: 'Prompt', sans-serif;
             font-size: clamp(0.82rem, 1.5vw, 1.1rem);
@@ -346,6 +395,11 @@
             max-width: 720px;
             margin: 0 auto;
             line-height: 1.65;
+        }
+
+        .announcement-slide.has-image .announcement-desc {
+            color: #e2e8f0;
+            margin: 0;
         }
 
         .carousel-btn {
@@ -433,6 +487,9 @@
         @media (max-width: 768px) {
             .announcement-slide {
                 padding: 20px 46px;
+            }
+            .announcement-slide.has-image {
+                padding: 20px 44px;
             }
             .announcement-tag {
                 font-size: 0.7rem;
@@ -813,39 +870,51 @@
 
     </header>
 
-    <!-- ✨ CAROUSEL ประชาสัมพันธ์ (16:9, 5 สไลด์ ไม่มีรูปภาพ ไม่เลื่อนเอง) ✨ -->
+    <!-- ✨ CAROUSEL ประชาสัมพันธ์แบบใส่ภาพ (16:9, 5 สไลด์ ไม่เลื่อนเอง) ✨ -->
     <section class="carousel-wrap" aria-label="ประชาสัมพันธ์ชุมนุมฟาร์มนิสิต">
         <div class="carousel-box">
             <div class="carousel-viewport" id="carouselViewport">
-                <div class="announcement-slide is-active">
+
+                <!-- สไลด์ที่ 1 -->
+                <div class="announcement-slide is-active has-image">
+                    <img class="announcement-slide-bg" src="0101.jpg" alt="ประชาสัมพันธ์ทั่วไป">
                     <span class="announcement-tag">ประชาสัมพันธ์ทั่วไป</span>
                     <h2 class="announcement-title">ยินดีต้อนรับสู่ระบบศูนย์รวมข้อมูลชุมนุมฟาร์มนิสิต ปีการศึกษา 2569</h2>
                     <p class="announcement-desc">ตรวจสอบรายชื่อการเลือกโครงการ จองห้องประชุม ดูปฏิทินการศึกษา และติดตามข่าวสารกิจกรรมของชุมนุมได้ครบจบในที่เดียว</p>
                 </div>
 
-                <div class="announcement-slide">
+                <!-- สไลด์ที่ 2 -->
+                <div class="announcement-slide has-image">
+                    <img class="announcement-slide-bg" src="0102.jpg" alt="การเรียนและการสอบ">
                     <span class="announcement-tag">การเรียนและการสอบ</span>
                     <h2 class="announcement-title">ตรวจสอบวัน เวลา และห้องสอบผ่านระบบค้นหาตารางสอบ</h2>
                     <p class="announcement-desc">นิสิตสาขาเกษตรและสิ่งแวดล้อมศึกษาสามารถค้นหารายวิชาและตารางสอบได้ล่วงหน้า เพื่อวางแผนการอ่านหนังสือและการเดินทางอย่างสะดวก</p>
                 </div>
 
-                <div class="announcement-slide">
+                <!-- สไลด์ที่ 3 -->
+                <div class="announcement-slide has-image">
+                    <img class="announcement-slide-bg" src="slide3.jpg" alt="โครงการชุมนุม">
                     <span class="announcement-tag">โครงการชุมนุม</span>
                     <h2 class="announcement-title">ติดตามความก้าวหน้าและรายชื่อสมาชิกในโครงการชุมนุม 2569</h2>
                     <p class="announcement-desc">ตรวจสอบสถานะการลงทะเบียนโครงการและเตรียมความพร้อมสำหรับกิจกรรมภาคปฏิบัติและการลงพื้นที่ฟาร์มนิสิต</p>
                 </div>
 
-                <div class="announcement-slide">
+                <!-- สไลด์ที่ 4 -->
+                <div class="announcement-slide has-image">
+                    <img class="announcement-slide-bg" src="slide4.jpg" alt="การใช้พื้นที่และห้องประชุม">
                     <span class="announcement-tag">การใช้พื้นที่และห้องประชุม</span>
                     <h2 class="announcement-title">จองห้องประชุมและตรวจสอบตารางการใช้งานแบบเรียลไทม์</h2>
                     <p class="announcement-desc">คณะกรรมการและสมาชิกที่ต้องการใช้ห้องประชุมหรือพื้นที่จัดกิจกรรม กรุณาตรวจสอบตารางว่างและส่งคำขอจองล่วงหน้าผ่านระบบ</p>
                 </div>
 
-                <div class="announcement-slide">
+                <!-- สไลด์ที่ 5 -->
+                <div class="announcement-slide has-image">
+                    <img class="announcement-slide-bg" src="slide5.jpg" alt="ข้อเสนอแนะและประเมินผล">
                     <span class="announcement-tag">ข้อเสนอแนะและประเมินผล</span>
                     <h2 class="announcement-title">ร่วมประเมินการทำงานของคณะกรรมการชุมนุมฟาร์มนิสิต</h2>
                     <p class="announcement-desc">ความคิดเห็นและข้อเสนอแนะของนิสิตทุกคนมีความสำคัญต่อการพัฒนาการดำเนินงานและกิจกรรมของชุมนุมให้ดียิ่งขึ้น</p>
                 </div>
+
             </div>
 
             <button type="button" class="carousel-btn prev" id="prevSlide" aria-label="สไลด์ก่อนหน้า">
