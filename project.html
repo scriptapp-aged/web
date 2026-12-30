@@ -84,13 +84,13 @@
               </span>
               <span class="text-ku-green font-bold">→</span>
             </button>
-            <button type="button" onclick="openProjectModal('gallery', 1)" class="w-full px-4 py-3 bg-white border border-slate-300 hover:border-ku-green hover:bg-emerald-50/40 text-slate-900 text-sm font-semibold flex items-center justify-between transition-colors text-left">
+            <a href="https://sites.google.com/view/photo-eds-stu/full-page-embed" target="_blank" rel="noopener noreferrer" class="w-full px-4 py-3 bg-white border border-slate-300 hover:border-ku-green hover:bg-emerald-50/40 text-slate-900 text-sm font-semibold flex items-center justify-between transition-colors text-left">
               <span class="flex items-center gap-2.5">
                 <span class="w-2 h-2 bg-ku-green inline-block shrink-0"></span>
                 ภาพกิจกรรม
               </span>
               <span class="text-ku-green font-bold">→</span>
-            </button>
+            </a>
           </div>
         </div>
 
@@ -585,18 +585,6 @@
           <div class="bg-slate-50 border border-slate-200 border-l-4 border-l-ku-green p-4">
             <p class="font-medium text-slate-900">เชื่อมต่อระบบตรวจสอบชั่วโมงกิจกรรมของโครงการที่ 1 ได้ที่นี่</p>
             <p class="text-xs text-slate-500 mt-1">สามารถเปลี่ยนลิงก์หรือฝัง Google Sheet / Web App URL ของชุมนุมได้ในฟังก์ชันนี้</p>
-          </div>
-          <div class="flex flex-wrap gap-3 justify-end pt-2">
-            <button type="button" onclick="closeProjectModal()" class="px-4 py-2 border border-slate-300 text-slate-700 font-medium hover:border-slate-400">ปิดหน้าต่าง</button>
-          </div>
-        `;
-      } else {
-        title.textContent = 'ภาพกิจกรรม';
-        body.innerHTML = `
-          <p class="text-slate-600">อัลบั้มภาพกิจกรรมโครงการเกษตรน้องใหม่หัวใจ EDS (28 มิถุนายน 2569)</p>
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-            <div class="border border-slate-200 bg-slate-50 p-6 text-center text-slate-500">เพิ่มลิงก์ภาพกิจกรรมชุดที่ 1</div>
-            <div class="border border-slate-200 bg-slate-50 p-6 text-center text-slate-500">เพิ่มลิงก์ภาพกิจกรรมชุดที่ 2</div>
           </div>
           <div class="flex flex-wrap gap-3 justify-end pt-2">
             <button type="button" onclick="closeProjectModal()" class="px-4 py-2 border border-slate-300 text-slate-700 font-medium hover:border-slate-400">ปิดหน้าต่าง</button>
