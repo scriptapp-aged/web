@@ -71,50 +71,61 @@
         }
 
         /* ========================= */
-        /* ✨ LOGIN BUTTON (ด้านล่าง) */
+        /* ✨ LOGIN BUTTON (ย้ายไปไว้แถบบนส่วนบริการเสริม) */
         /* ========================= */
-        .login-section-wrap {
+        .extra-services-toolbar {
             max-width: 1250px;
-            margin: 0 auto 32px;
+            margin: 0 auto 16px;
             padding: 0 20px;
             display: flex;
-            justify-content: center;
-            animation: fadeInUp 1.2s 0.85s both;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            flex-wrap: wrap;
+            animation: fadeInUp 1s 0.9s both;
+        }
+
+        .extra-services-heading {
+            font-family: 'Prompt', sans-serif;
+            font-size: 0.9rem;
+            font-weight: 600;
+            letter-spacing: 1.5px;
+            color: #64748b;
+            text-transform: uppercase;
         }
 
         .login-btn {
             display: inline-flex;
             align-items: center;
             justify-content: center;
-            gap: 12px;
-            min-width: 240px;
-            padding: 14px 36px;
+            gap: 10px;
+            padding: 10px 22px;
             background: var(--text-dark);
             border: 1px solid var(--text-dark);
             color: #ffffff;
             font-family: 'Prompt', sans-serif;
             font-weight: 500;
-            font-size: 1rem;
+            font-size: 0.9rem;
             text-decoration: none;
             transition: 0.35s cubic-bezier(0.2,1,0.2,1);
-            box-shadow: 0 8px 24px rgba(15, 23, 42, 0.12);
+            box-shadow: 0 6px 18px rgba(15, 23, 42, 0.08);
         }
 
         .login-btn:hover {
             background: var(--ku-green);
             color: var(--primary-neon);
             border-color: var(--ku-green);
-            transform: translateY(-3px);
-            box-shadow: 0 14px 30px rgba(0, 102, 51, 0.2);
+            transform: translateY(-2px);
+            box-shadow: 0 12px 24px rgba(0, 102, 51, 0.18);
         }
 
         .login-btn i {
-            font-size: 1.05rem;
+            font-size: 1rem;
             transition: 0.3s;
         }
 
         .login-btn:hover i {
-            transform: translateX(4px);
+            transform: translateX(3px);
         }
 
         .hero-header{
@@ -966,7 +977,7 @@
         }
 
         /* ========================= */
-        /* ✨ MINI LOCATION MAP SECTION (สถานที่ด้านซ้าย / แผนที่จัตุรัสด้านขวา) */
+        /* ✨ MINI LOCATION MAP SECTION (สถานที่ด้านซ้าย / แผนที่จัตุรัสขยายเป็น 380px ด้านขวา) */
         /* ========================= */
         .location-map-wrap{
             max-width: 1250px;
@@ -977,7 +988,7 @@
 
         .location-map-card{
             display: grid;
-            grid-template-columns: 1fr 280px;
+            grid-template-columns: 1fr 380px;
             align-items: stretch;
             background: rgba(255, 255, 255, 0.92);
             backdrop-filter: blur(10px);
@@ -992,7 +1003,7 @@
             flex-direction: column;
             justify-content: space-between;
             gap: 18px;
-            padding: 24px 28px;
+            padding: 28px 32px;
         }
 
         .location-map-meta{
@@ -1002,21 +1013,21 @@
         }
 
         .location-map-icon{
-            width: 44px;
-            height: 44px;
+            width: 46px;
+            height: 46px;
             display: flex;
             align-items: center;
             justify-content: center;
             background: rgba(0, 102, 51, 0.08);
             border: 1px solid rgba(0, 102, 51, 0.2);
             color: var(--ku-green);
-            font-size: 1.2rem;
+            font-size: 1.25rem;
             flex-shrink: 0;
         }
 
         .location-map-title{
             font-family: 'Prompt', sans-serif;
-            font-size: 1.05rem;
+            font-size: 1.1rem;
             font-weight: 600;
             color: var(--text-dark);
             line-height: 1.35;
@@ -1024,10 +1035,10 @@
 
         .location-map-address{
             font-family: 'Prompt', sans-serif;
-            font-size: 0.86rem;
+            font-size: 0.9rem;
             color: #64748b;
             font-weight: 300;
-            margin-top: 4px;
+            margin-top: 6px;
         }
 
         .location-map-link{
@@ -1041,7 +1052,7 @@
             color: var(--text-dark);
             text-decoration: none;
             font-family: 'Prompt', sans-serif;
-            font-size: 0.86rem;
+            font-size: 0.88rem;
             font-weight: 500;
             transition: all 0.25s ease;
         }
@@ -1054,7 +1065,7 @@
 
         .location-map-frame-wrap{
             position: relative;
-            width: 280px;
+            width: 380px;
             aspect-ratio: 1 / 1;
             border-left: 1px solid #e2e8f0;
             background: #f1f5f9;
@@ -1084,7 +1095,7 @@
             }
             .location-map-frame-wrap{
                 width: 100%;
-                max-width: 320px;
+                max-width: 420px;
                 margin: 0 24px 24px;
                 border-left: 0;
                 border: 1px solid #e2e8f0;
@@ -1138,7 +1149,7 @@
             </div>
 
             <h1 class="main-title">
-                ชุมนุมฟาร์มนิสิต ศษ.พ.
+                ชุมนุมฟาร์มนิสิต
             </h1>
 
             <p style="
@@ -1369,6 +1380,14 @@
         </a>
     </div>
 
+    <!-- ✨ แถบบนของบริการเสริม + ปุ่มเข้าสู่ระบบ ✨ -->
+    <div class="extra-services-toolbar">
+        <span class="extra-services-heading">บริการเสริมและระบบจัดการ</span>
+        <a href="login.html" class="login-btn">
+            เข้าสู่ระบบ <i class="fa-solid fa-arrow-right-to-bracket"></i>
+        </a>
+    </div>
+
     <!-- ✨ EXTRA SERVICES CARDS (UI ใหม่) ✨ -->
     <div class="extra-services">
 
@@ -1460,14 +1479,7 @@
 
     </div>
 
-    <!-- ✨ ปุ่มเข้าสู่ระบบ (ด้านล่าง) ✨ -->
-    <div class="login-section-wrap">
-        <a href="login.html" class="login-btn">
-            เข้าสู่ระบบ <i class="fa-solid fa-arrow-right-to-bracket"></i>
-        </a>
-    </div>
-
-    <!-- ✨ แผนที่กรอบจัตุรัสด้านขวา / รายละเอียดสถานที่ด้านซ้าย ✨ -->
+    <!-- ✨ แผนที่กรอบจัตุรัสด้านขวา (ขยายเป็น 380px) / รายละเอียดสถานที่ด้านซ้าย ✨ -->
     <section class="location-map-wrap" aria-label="ที่อยู่ชุมนุมฟาร์มนิสิต">
         <div class="location-map-card">
             <div class="location-map-info">
