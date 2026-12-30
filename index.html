@@ -322,8 +322,8 @@
             inset: 0;
             background: linear-gradient(
                 to top,
-                rgba(15, 23, 42, 0.48) 0%,
-                rgba(15, 23, 42, 0.12) 38%,
+                rgba(15, 23, 42, 0.42) 0%,
+                rgba(15, 23, 42, 0.08) 35%,
                 rgba(15, 23, 42, 0) 100%
             );
             pointer-events: none;
@@ -339,13 +339,19 @@
 
         .slide-overlay-text {
             position: absolute;
-            left: 24px;
-            bottom: 20px;
-            max-width: min(640px, calc(100% - 48px));
+            left: 0;
+            right: 0;
+            bottom: 0;
+            padding: 36px 28px 20px;
             z-index: 2;
             pointer-events: none;
+            background: rgba(15, 23, 42, 0.25);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            -webkit-mask-image: linear-gradient(to top, #000 55%, transparent 100%);
+            mask-image: linear-gradient(to top, #000 55%, transparent 100%);
             opacity: 0;
-            transform: translateY(10px);
+            transform: translateY(8px);
             transition: opacity 0.6s ease 0.15s, transform 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.15s;
         }
 
@@ -356,16 +362,15 @@
 
         .slide-caption-pill {
             display: inline-block;
-            background: rgba(15, 23, 42, 0.36);
-            backdrop-filter: blur(8px);
-            -webkit-backdrop-filter: blur(8px);
-            border-left: 2px solid rgba(0, 255, 136, 0.75);
-            color: rgba(255, 255, 255, 0.95);
+            background: none;
+            border: none;
+            color: rgba(255, 255, 255, 0.96);
             font-family: 'Prompt', sans-serif;
-            font-size: clamp(0.8rem, 1.25vw, 0.95rem);
+            font-size: clamp(0.9rem, 1.4vw, 1.1rem);
             font-weight: 300;
-            padding: 6px 14px;
+            padding: 0;
             letter-spacing: 0.6px;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
         }
 
         .zoom-trigger-btn {
@@ -553,13 +558,10 @@
 
         @media (max-width: 768px) {
             .slide-overlay-text {
-                left: 14px;
-                bottom: 14px;
-                max-width: calc(100% - 28px);
+                padding: 28px 16px 14px;
             }
             .slide-caption-pill {
-                font-size: 0.78rem;
-                padding: 5px 11px;
+                font-size: 0.82rem;
             }
             .zoom-trigger-btn {
                 top: 12px;
@@ -942,7 +944,7 @@
 
     </header>
 
-    <!-- ✨ CAROUSEL แบนเนอร์ภาพ 16:9 (7 สไลด์, เลื่อนอัตโนมัติทุก 5 วินาที, มีข้อความบางสมูท & สัญลักษณ์ขยายมุมขวาบน) ✨ -->
+    <!-- ✨ CAROUSEL แบนเนอร์ภาพ 16:9 (7 สไลด์, เลื่อนอัตโนมัติทุก 5 วินาที, ข้อความไร้กรอบบนพื้นหลังเบลอ & สัญลักษณ์ขยายมุมขวาบน) ✨ -->
     <section class="carousel-wrap" aria-label="แบนเนอร์ประชาสัมพันธ์ชุมนุมฟาร์มนิสิต">
         <div class="carousel-box" id="carouselBox">
             <div class="carousel-viewport" id="carouselViewport">
