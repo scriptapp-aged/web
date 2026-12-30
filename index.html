@@ -481,7 +481,7 @@
         }
 
         /* ========================= */
-        /* ✨ ORG MEMBER STATS 2569 (ไม่มีกรอบ + ตัวเลขนับขึ้น) */
+        /* ✨ ORG MEMBER STATS 2569 (ไม่มีกรอบ + ตัวเลขนับช้าๆ) */
         /* ========================= */
         .org-stats-wrap {
             max-width: 900px;
@@ -1345,17 +1345,17 @@
         </div>
     </section>
 
-    <!-- ✨ จำนวนสมาชิกองค์กร 2569 (ไม่มีกรอบ + ตัวเลขนับขึ้น) ✨ -->
+    <!-- ✨ จำนวนสมาชิกองค์กร 2569 (ไม่มีกรอบ + ตัวเลขนับช้าๆ) ✨ -->
     <section class="org-stats-wrap" aria-label="จำนวนสมาชิกองค์กร 2569">
         <h2 class="org-stats-heading">จำนวนสมาชิกองค์กร 2569</h2>
         <div class="org-stats-grid">
             <div class="org-stat-item">
-                <div class="org-stat-number js-count-up" data-target="2">0</div>
+                <div class="org-stat-number js-count-up" data-target="2" data-duration="2400" data-delay="0">0</div>
                 <div class="org-stat-label">อาจารย์ที่ปรึกษา</div>
                 <div class="org-stat-sub">Advisor</div>
             </div>
             <div class="org-stat-item">
-                <div class="org-stat-number js-count-up" data-target="10">0</div>
+                <div class="org-stat-number js-count-up" data-target="10" data-duration="3400" data-delay="350">0</div>
                 <div class="org-stat-label">คณะกรรมการองค์กร</div>
                 <div class="org-stat-sub">Organization Committee</div>
             </div>
@@ -1768,30 +1768,35 @@
             startAutoPlay();
         })();
 
-        // Count-up animation for Org Member Stats 2569
+        // Slow count-up animation for Org Member Stats 2569
         (function initCountUp(){
             const counters = document.querySelectorAll('.js-count-up');
             if (!counters.length) return;
 
             const animateCounter = (el) => {
                 const target = parseInt(el.getAttribute('data-target'), 10) || 0;
-                const duration = 1400;
-                const startTime = performance.now();
+                const duration = parseInt(el.getAttribute('data-duration'), 10) || 3000;
+                const delay = parseInt(el.getAttribute('data-delay'), 10) || 0;
 
-                const step = (now) => {
-                    const progress = Math.min((now - startTime) / duration, 1);
-                    const eased = 1 - Math.pow(1 - progress, 3);
-                    const value = Math.round(eased * target);
-                    el.textContent = value;
+                setTimeout(() => {
+                    const startTime = performance.now();
 
-                    if (progress < 1) {
-                        requestAnimationFrame(step);
-                    } else {
-                        el.textContent = target;
-                    }
-                };
+                    const step = (now) => {
+                        const progress = Math.min((now - startTime) / duration, 1);
+                        // ชะลอปลายแบบนุ่มนวล เห็นจังหวะการนับชัดขึ้น
+                        const eased = 1 - Math.pow(1 - progress, 2.2);
+                        const value = Math.floor(eased * target);
+                        el.textContent = progress < 1 ? Math.min(value, target) : target;
 
-                requestAnimationFrame(step);
+                        if (progress < 1) {
+                            requestAnimationFrame(step);
+                        } else {
+                            el.textContent = target;
+                        }
+                    };
+
+                    requestAnimationFrame(step);
+                }, delay);
             };
 
             if ('IntersectionObserver' in window) {
@@ -1802,7 +1807,7 @@
                             obs.unobserve(entry.target);
                         }
                     });
-                }, { threshold: 0.4 });
+                }, { threshold: 0.35 });
 
                 counters.forEach((el) => observer.observe(el));
             } else {
