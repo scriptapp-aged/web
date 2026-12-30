@@ -322,8 +322,8 @@
             inset: 0;
             background: linear-gradient(
                 to top,
-                rgba(15, 23, 42, 0.42) 0%,
-                rgba(15, 23, 42, 0.08) 35%,
+                rgba(15, 23, 42, 0.26) 0%,
+                rgba(15, 23, 42, 0.05) 30%,
                 rgba(15, 23, 42, 0) 100%
             );
             pointer-events: none;
@@ -342,14 +342,14 @@
             left: 0;
             right: 0;
             bottom: 0;
-            padding: 36px 28px 20px;
+            padding: 32px 28px 18px;
             z-index: 2;
             pointer-events: none;
-            background: rgba(15, 23, 42, 0.25);
-            backdrop-filter: blur(12px);
-            -webkit-backdrop-filter: blur(12px);
-            -webkit-mask-image: linear-gradient(to top, #000 55%, transparent 100%);
-            mask-image: linear-gradient(to top, #000 55%, transparent 100%);
+            background: rgba(15, 23, 42, 0.14);
+            backdrop-filter: blur(4px);
+            -webkit-backdrop-filter: blur(4px);
+            -webkit-mask-image: linear-gradient(to top, #000 50%, transparent 100%);
+            mask-image: linear-gradient(to top, #000 50%, transparent 100%);
             opacity: 0;
             transform: translateY(8px);
             transition: opacity 0.6s ease 0.15s, transform 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.15s;
@@ -558,7 +558,7 @@
 
         @media (max-width: 768px) {
             .slide-overlay-text {
-                padding: 28px 16px 14px;
+                padding: 24px 16px 14px;
             }
             .slide-caption-pill {
                 font-size: 0.82rem;
@@ -944,7 +944,7 @@
 
     </header>
 
-    <!-- ✨ CAROUSEL แบนเนอร์ภาพ 16:9 (7 สไลด์, เลื่อนอัตโนมัติทุก 5 วินาที, ข้อความไร้กรอบบนพื้นหลังเบลอ & สัญลักษณ์ขยายมุมขวาบน) ✨ -->
+    <!-- ✨ CAROUSEL แบนเนอร์ภาพ 16:9 (7 สไลด์, เลื่อนอัตโนมัติทุก 5 วินาที, ข้อความไร้กรอบบนพื้นหลังเบลอบาง & สัญลักษณ์ขยายมุมขวาบน) ✨ -->
     <section class="carousel-wrap" aria-label="แบนเนอร์ประชาสัมพันธ์ชุมนุมฟาร์มนิสิต">
         <div class="carousel-box" id="carouselBox">
             <div class="carousel-viewport" id="carouselViewport">
