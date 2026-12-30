@@ -63,11 +63,10 @@
     <!-- ==================== PROJECT 1 ==================== -->
     <article id="project-1" class="bg-white border border-slate-200 border-b-4 border-b-ku-green p-6 sm:p-8 lg:p-10 shadow-sm">
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
-        
+
         <!-- Left: A4 Poster Frame -->
         <div class="lg:col-span-5 flex justify-center">
           <div class="w-full max-w-[420px] a4-frame bg-slate-50 border-2 border-dashed border-slate-300 flex items-center justify-center relative overflow-hidden">
-            <!-- แทนที่ div ด้านล่างด้วยแท็ก <img> เมื่อมีรูปโปสเตอร์จริง -->
             <!-- <img src="poster-1.jpg" alt="โครงการเกษตรน้องใหม่หัวใจ EDS" class="w-full h-full object-cover"> -->
             <div class="text-center p-6 text-slate-400">
               <div class="font-display text-lg font-semibold text-slate-500">พื้นที่ใส่รูปโปสเตอร์</div>
@@ -77,8 +76,7 @@
         </div>
 
         <!-- Right: Project Details -->
-        <div class="lg:col-span-7 flex flex-col space-y-6">
-          <!-- Title -->
+        <div class="lg:col-span-7 flex flex-col space-y-6 text-left">
           <div class="border-b border-slate-200 pb-4">
             <span class="inline-block px-2.5 py-0.5 bg-ku-green text-white text-xs font-semibold mb-2">โครงการที่ 1</span>
             <h2 class="font-display text-2xl sm:text-3xl font-bold text-slate-900 leading-snug">
@@ -86,7 +84,6 @@
             </h2>
           </div>
 
-          <!-- Date & Location -->
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div class="bg-slate-50 border border-slate-200 p-4">
               <div class="text-xs font-semibold text-ku-green uppercase tracking-wider mb-1">วันที่จัดโครงการ</div>
@@ -99,12 +96,12 @@
           </div>
 
           <!-- Objectives (4 ข้อ) -->
-          <div>
+          <div class="w-full">
             <h3 class="text-sm font-bold text-slate-900 uppercase tracking-wide flex items-center gap-2 mb-2.5">
-              <span class="w-2 h-2 bg-ku-green inline-block"></span>
+              <span class="w-2 h-2 bg-ku-green inline-block shrink-0"></span>
               วัตถุประสงค์
             </h3>
-            <ul class="space-y-1.5 text-sm sm:text-base text-slate-700 leading-relaxed list-disc list-inside marker:text-ku-green">
+            <ul class="space-y-1.5 text-sm sm:text-base text-slate-700 leading-relaxed list-disc pl-5 marker:text-ku-green">
               <li>เพื่อให้นิสิตใหม่ได้เรียนรู้และฝึกทักษะพื้นฐานด้านการเกษตร</li>
               <li>เพื่อปลูกฝังจิตสำนึกรักษ์สิ่งแวดล้อม</li>
               <li>เพื่อสร้างความสัมพันธ์อันดีระหว่างนิสิตรุ่นพี่และรุ่นน้องภายในสาขาวิชาและชุมนุม</li>
@@ -113,56 +110,61 @@
           </div>
 
           <!-- IDKU -->
-          <div>
+          <div class="w-full">
             <h3 class="text-sm font-bold text-slate-900 uppercase tracking-wide flex items-center gap-2 mb-3">
-              <span class="w-2 h-2 bg-ku-green inline-block"></span>
+              <span class="w-2 h-2 bg-ku-green inline-block shrink-0"></span>
               เป้าหมายอัตลักษณ์ (IDKU)
             </h3>
             <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
-              <div class="border border-slate-200 p-2.5 bg-white text-sm font-medium text-slate-800 flex items-center gap-2">
+              <div class="border border-slate-200 p-2.5 bg-white text-sm font-medium text-slate-800 flex items-center justify-start gap-2">
                 <span class="text-ku-green font-bold">✓</span> I = สำนึกดี
               </div>
-              <div class="border border-slate-200 p-2.5 bg-white text-sm font-medium text-slate-800 flex items-center gap-2">
+              <div class="border border-slate-200 p-2.5 bg-white text-sm font-medium text-slate-800 flex items-center justify-start gap-2">
                 <span class="text-ku-green font-bold">✓</span> D = มุ่งมั่น
               </div>
-              <div class="border border-slate-200 p-2.5 bg-white text-sm font-medium text-slate-800 flex items-center gap-2">
+              <div class="border border-slate-200 p-2.5 bg-white text-sm font-medium text-slate-800 flex items-center justify-start gap-2">
                 <span class="text-ku-green font-bold">✓</span> K = สร้างสรรค์
               </div>
-              <div class="border border-slate-200 p-2.5 bg-white text-sm font-medium text-slate-800 flex items-center gap-2">
+              <div class="border border-slate-200 p-2.5 bg-white text-sm font-medium text-slate-800 flex items-center justify-start gap-2">
                 <span class="text-ku-green font-bold">✓</span> U = สามัคคี
               </div>
             </div>
           </div>
 
-          <!-- SDGs (5 เป้าหมาย) -->
-          <div>
+          <!-- SDGs (5 เป้าหมาย - กรอบสีขาวใส) -->
+          <div class="w-full">
             <h3 class="text-sm font-bold text-slate-900 uppercase tracking-wide flex items-center gap-2 mb-3">
-              <span class="w-2 h-2 bg-ku-green inline-block"></span>
+              <span class="w-2 h-2 bg-ku-green inline-block shrink-0"></span>
               เป้าหมายการพัฒนาอย่างยั่งยืน (SDGs)
             </h3>
-            <div class="flex flex-wrap gap-2">
-              <span class="inline-flex items-center px-3 py-1.5 bg-[#DDA63A] text-white text-xs sm:text-sm font-semibold">
-                SDG 2 ขจัดความหิวโหย
-              </span>
-              <span class="inline-flex items-center px-3 py-1.5 bg-[#C5192D] text-white text-xs sm:text-sm font-semibold">
-                SDG 4 การศึกษาที่มีคุณภาพ
-              </span>
-              <span class="inline-flex items-center px-3 py-1.5 bg-[#BF8B2E] text-white text-xs sm:text-sm font-semibold">
-                SDG 12 การผลิตและบริโภคที่ยั่งยืน
-              </span>
-              <span class="inline-flex items-center px-3 py-1.5 bg-[#3F7E44] text-white text-xs sm:text-sm font-semibold">
-                SDG 13 การรับมือการเปลี่ยนแปลงสภาพภูมิอากาศ
-              </span>
-              <span class="inline-flex items-center px-3 py-1.5 bg-[#56C02B] text-white text-xs sm:text-sm font-semibold">
-                SDG 15 ระบบนิเวศบนบก
-              </span>
-            </div>
+            <ul class="space-y-2">
+              <li class="px-3.5 py-2 bg-white/60 border border-slate-200 text-sm text-slate-800 flex items-center gap-2.5">
+                <span class="font-bold text-ku-green shrink-0">SDG 2</span>
+                <span>ขจัดความหิวโหย</span>
+              </li>
+              <li class="px-3.5 py-2 bg-white/60 border border-slate-200 text-sm text-slate-800 flex items-center gap-2.5">
+                <span class="font-bold text-ku-green shrink-0">SDG 4</span>
+                <span>การศึกษาที่มีคุณภาพ</span>
+              </li>
+              <li class="px-3.5 py-2 bg-white/60 border border-slate-200 text-sm text-slate-800 flex items-center gap-2.5">
+                <span class="font-bold text-ku-green shrink-0">SDG 12</span>
+                <span>การผลิตและบริโภคที่ยั่งยืน</span>
+              </li>
+              <li class="px-3.5 py-2 bg-white/60 border border-slate-200 text-sm text-slate-800 flex items-center gap-2.5">
+                <span class="font-bold text-ku-green shrink-0">SDG 13</span>
+                <span>การรับมือการเปลี่ยนแปลงสภาพภูมิอากาศ</span>
+              </li>
+              <li class="px-3.5 py-2 bg-white/60 border border-slate-200 text-sm text-slate-800 flex items-center gap-2.5">
+                <span class="font-bold text-ku-green shrink-0">SDG 15</span>
+                <span>ระบบนิเวศบนบก</span>
+              </li>
+            </ul>
           </div>
 
           <!-- What students receive -->
-          <div class="bg-slate-50 border border-slate-200 border-l-4 border-l-ku-green p-4">
+          <div class="w-full bg-slate-50 border border-slate-200 border-l-4 border-l-ku-green p-4">
             <h3 class="text-sm font-bold text-slate-900 uppercase tracking-wide flex items-center gap-2 mb-2.5">
-              <span class="w-2 h-2 bg-ku-green inline-block"></span>
+              <span class="w-2 h-2 bg-ku-green inline-block shrink-0"></span>
               สิ่งที่นิสิตได้รับ
             </h3>
             <div class="flex flex-wrap gap-3">
@@ -178,11 +180,10 @@
     <!-- ==================== PROJECT 2 ==================== -->
     <article id="project-2" class="bg-white border border-slate-200 border-b-4 border-b-ku-green p-6 sm:p-8 lg:p-10 shadow-sm">
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
-        
+
         <!-- Left: A4 Poster Frame -->
         <div class="lg:col-span-5 flex justify-center">
           <div class="w-full max-w-[420px] a4-frame bg-slate-50 border-2 border-dashed border-slate-300 flex items-center justify-center relative overflow-hidden">
-            <!-- แทนที่ div ด้านล่างด้วยแท็ก <img> เมื่อมีรูปโปสเตอร์จริง -->
             <!-- <img src="poster-2.jpg" alt="โครงการจัดการนวัตกรรมขยะอินทรีย์สู่ปุ๋ยคุณภาพสูงเพื่อฟาร์มยั่งยืน" class="w-full h-full object-cover"> -->
             <div class="text-center p-6 text-slate-400">
               <div class="font-display text-lg font-semibold text-slate-500">พื้นที่ใส่รูปโปสเตอร์</div>
@@ -192,8 +193,7 @@
         </div>
 
         <!-- Right: Project Details -->
-        <div class="lg:col-span-7 flex flex-col space-y-6">
-          <!-- Title -->
+        <div class="lg:col-span-7 flex flex-col space-y-6 text-left">
           <div class="border-b border-slate-200 pb-4">
             <span class="inline-block px-2.5 py-0.5 bg-ku-green text-white text-xs font-semibold mb-2">โครงการที่ 2</span>
             <h2 class="font-display text-2xl sm:text-3xl font-bold text-slate-900 leading-snug">
@@ -201,7 +201,6 @@
             </h2>
           </div>
 
-          <!-- Date & Location -->
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div class="bg-slate-50 border border-slate-200 p-4">
               <div class="text-xs font-semibold text-ku-green uppercase tracking-wider mb-1">วันที่จัดโครงการ</div>
@@ -214,12 +213,12 @@
           </div>
 
           <!-- Objectives (4 ข้อ) -->
-          <div>
+          <div class="w-full">
             <h3 class="text-sm font-bold text-slate-900 uppercase tracking-wide flex items-center gap-2 mb-2.5">
-              <span class="w-2 h-2 bg-ku-green inline-block"></span>
+              <span class="w-2 h-2 bg-ku-green inline-block shrink-0"></span>
               วัตถุประสงค์
             </h3>
-            <ul class="space-y-1.5 text-sm sm:text-base text-slate-700 leading-relaxed list-disc list-inside marker:text-ku-green">
+            <ul class="space-y-1.5 text-sm sm:text-base text-slate-700 leading-relaxed list-disc pl-5 marker:text-ku-green">
               <li>เพื่อลดปริมาณขยะอินทรีย์และนำเศษวัสดุทางการเกษตรมาแปรรูปให้เกิดมูลค่าเพิ่ม</li>
               <li>เพื่อผลิตปุ๋ยอินทรีย์คุณภาพสูงสำหรับใช้บำรุงดินในฟาร์มอย่างยั่งยืน</li>
               <li>เพื่อส่งเสริมแนวคิดเศรษฐกิจหมุนเวียน (Circular Economy) และลดผลกระทบต่อสิ่งแวดล้อม</li>
@@ -228,71 +227,81 @@
           </div>
 
           <!-- IDKU -->
-          <div>
+          <div class="w-full">
             <h3 class="text-sm font-bold text-slate-900 uppercase tracking-wide flex items-center gap-2 mb-3">
-              <span class="w-2 h-2 bg-ku-green inline-block"></span>
+              <span class="w-2 h-2 bg-ku-green inline-block shrink-0"></span>
               เป้าหมายอัตลักษณ์ (IDKU)
             </h3>
             <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
-              <div class="border border-slate-200 p-2.5 bg-white text-sm font-medium text-slate-800 flex items-center gap-2">
+              <div class="border border-slate-200 p-2.5 bg-white text-sm font-medium text-slate-800 flex items-center justify-start gap-2">
                 <span class="text-ku-green font-bold">✓</span> I = สำนึกดี
               </div>
-              <div class="border border-slate-200 p-2.5 bg-white text-sm font-medium text-slate-800 flex items-center gap-2">
+              <div class="border border-slate-200 p-2.5 bg-white text-sm font-medium text-slate-800 flex items-center justify-start gap-2">
                 <span class="text-ku-green font-bold">✓</span> D = มุ่งมั่น
               </div>
-              <div class="border border-slate-200 p-2.5 bg-white text-sm font-medium text-slate-800 flex items-center gap-2">
+              <div class="border border-slate-200 p-2.5 bg-white text-sm font-medium text-slate-800 flex items-center justify-start gap-2">
                 <span class="text-ku-green font-bold">✓</span> K = สร้างสรรค์
               </div>
-              <div class="border border-slate-200 p-2.5 bg-white text-sm font-medium text-slate-800 flex items-center gap-2">
+              <div class="border border-slate-200 p-2.5 bg-white text-sm font-medium text-slate-800 flex items-center justify-start gap-2">
                 <span class="text-ku-green font-bold">✓</span> U = สามัคคี
               </div>
             </div>
           </div>
 
-          <!-- SDGs (10 เป้าหมาย) -->
-          <div>
+          <!-- SDGs (10 เป้าหมาย - กรอบสีขาวใส) -->
+          <div class="w-full">
             <h3 class="text-sm font-bold text-slate-900 uppercase tracking-wide flex items-center gap-2 mb-3">
-              <span class="w-2 h-2 bg-ku-green inline-block"></span>
+              <span class="w-2 h-2 bg-ku-green inline-block shrink-0"></span>
               เป้าหมายการพัฒนาอย่างยั่งยืน (SDGs)
             </h3>
-            <div class="flex flex-wrap gap-2">
-              <span class="inline-flex items-center px-3 py-1.5 bg-[#DDA63A] text-white text-xs sm:text-sm font-semibold">
-                SDG 2 ขจัดความหิวโหย
-              </span>
-              <span class="inline-flex items-center px-3 py-1.5 bg-[#4C9F38] text-white text-xs sm:text-sm font-semibold">
-                SDG 3 สุขภาพและความเป็นอยู่ที่ดี
-              </span>
-              <span class="inline-flex items-center px-3 py-1.5 bg-[#C5192D] text-white text-xs sm:text-sm font-semibold">
-                SDG 4 การศึกษาที่มีคุณภาพ
-              </span>
-              <span class="inline-flex items-center px-3 py-1.5 bg-[#26BDE2] text-white text-xs sm:text-sm font-semibold">
-                SDG 6 น้ำสะอาดและการสุขาภิบาล
-              </span>
-              <span class="inline-flex items-center px-3 py-1.5 bg-[#FD6925] text-white text-xs sm:text-sm font-semibold">
-                SDG 9 อุตสาหกรรม นวัตกรรม โครงสร้างพื้นฐาน
-              </span>
-              <span class="inline-flex items-center px-3 py-1.5 bg-[#FD9D24] text-white text-xs sm:text-sm font-semibold">
-                SDG 11 เมืองและถิ่นฐานมนุษย์อย่างยั่งยืน
-              </span>
-              <span class="inline-flex items-center px-3 py-1.5 bg-[#BF8B2E] text-white text-xs sm:text-sm font-semibold">
-                SDG 12 การผลิตและบริโภคที่ยั่งยืน
-              </span>
-              <span class="inline-flex items-center px-3 py-1.5 bg-[#3F7E44] text-white text-xs sm:text-sm font-semibold">
-                SDG 13 การรับมือการเปลี่ยนแปลงสภาพภูมิอากาศ
-              </span>
-              <span class="inline-flex items-center px-3 py-1.5 bg-[#56C02B] text-white text-xs sm:text-sm font-semibold">
-                SDG 15 ระบบนิเวศบนบก
-              </span>
-              <span class="inline-flex items-center px-3 py-1.5 bg-[#19486A] text-white text-xs sm:text-sm font-semibold">
-                SDG 17 ความร่วมมือเพื่อการพัฒนาที่ยั่งยืน
-              </span>
-            </div>
+            <ul class="space-y-2">
+              <li class="px-3.5 py-2 bg-white/60 border border-slate-200 text-sm text-slate-800 flex items-center gap-2.5">
+                <span class="font-bold text-ku-green shrink-0">SDG 2</span>
+                <span>ขจัดความหิวโหย</span>
+              </li>
+              <li class="px-3.5 py-2 bg-white/60 border border-slate-200 text-sm text-slate-800 flex items-center gap-2.5">
+                <span class="font-bold text-ku-green shrink-0">SDG 3</span>
+                <span>สุขภาพและความเป็นอยู่ที่ดี</span>
+              </li>
+              <li class="px-3.5 py-2 bg-white/60 border border-slate-200 text-sm text-slate-800 flex items-center gap-2.5">
+                <span class="font-bold text-ku-green shrink-0">SDG 4</span>
+                <span>การศึกษาที่มีคุณภาพ</span>
+              </li>
+              <li class="px-3.5 py-2 bg-white/60 border border-slate-200 text-sm text-slate-800 flex items-center gap-2.5">
+                <span class="font-bold text-ku-green shrink-0">SDG 6</span>
+                <span>น้ำสะอาดและการสุขาภิบาล</span>
+              </li>
+              <li class="px-3.5 py-2 bg-white/60 border border-slate-200 text-sm text-slate-800 flex items-center gap-2.5">
+                <span class="font-bold text-ku-green shrink-0">SDG 9</span>
+                <span>อุตสาหกรรม นวัตกรรม โครงสร้างพื้นฐาน</span>
+              </li>
+              <li class="px-3.5 py-2 bg-white/60 border border-slate-200 text-sm text-slate-800 flex items-center gap-2.5">
+                <span class="font-bold text-ku-green shrink-0">SDG 11</span>
+                <span>เมืองและถิ่นฐานมนุษย์อย่างยั่งยืน</span>
+              </li>
+              <li class="px-3.5 py-2 bg-white/60 border border-slate-200 text-sm text-slate-800 flex items-center gap-2.5">
+                <span class="font-bold text-ku-green shrink-0">SDG 12</span>
+                <span>การผลิตและบริโภคที่ยั่งยืน</span>
+              </li>
+              <li class="px-3.5 py-2 bg-white/60 border border-slate-200 text-sm text-slate-800 flex items-center gap-2.5">
+                <span class="font-bold text-ku-green shrink-0">SDG 13</span>
+                <span>การรับมือการเปลี่ยนแปลงสภาพภูมิอากาศ</span>
+              </li>
+              <li class="px-3.5 py-2 bg-white/60 border border-slate-200 text-sm text-slate-800 flex items-center gap-2.5">
+                <span class="font-bold text-ku-green shrink-0">SDG 15</span>
+                <span>ระบบนิเวศบนบก</span>
+              </li>
+              <li class="px-3.5 py-2 bg-white/60 border border-slate-200 text-sm text-slate-800 flex items-center gap-2.5">
+                <span class="font-bold text-ku-green shrink-0">SDG 17</span>
+                <span>ความร่วมมือเพื่อการพัฒนาที่ยั่งยืน</span>
+              </li>
+            </ul>
           </div>
 
           <!-- What students receive -->
-          <div class="bg-slate-50 border border-slate-200 border-l-4 border-l-ku-green p-4">
+          <div class="w-full bg-slate-50 border border-slate-200 border-l-4 border-l-ku-green p-4">
             <h3 class="text-sm font-bold text-slate-900 uppercase tracking-wide flex items-center gap-2 mb-2.5">
-              <span class="w-2 h-2 bg-ku-green inline-block"></span>
+              <span class="w-2 h-2 bg-ku-green inline-block shrink-0"></span>
               สิ่งที่นิสิตได้รับ
             </h3>
             <div class="flex flex-wrap gap-3">
@@ -308,11 +317,10 @@
     <!-- ==================== PROJECT 3 ==================== -->
     <article id="project-3" class="bg-white border border-slate-200 border-b-4 border-b-ku-green p-6 sm:p-8 lg:p-10 shadow-sm">
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
-        
+
         <!-- Left: A4 Poster Frame -->
         <div class="lg:col-span-5 flex justify-center">
           <div class="w-full max-w-[420px] a4-frame bg-slate-50 border-2 border-dashed border-slate-300 flex items-center justify-center relative overflow-hidden">
-            <!-- แทนที่ div ด้านล่างด้วยแท็ก <img> เมื่อมีรูปโปสเตอร์จริง -->
             <!-- <img src="poster-3.jpg" alt="โครงการถ่ายทอดความรู้ทางการเกษตรตามหลักปรัชญาเศรษฐกิจพอเพียงสู่โรงเรียน" class="w-full h-full object-cover"> -->
             <div class="text-center p-6 text-slate-400">
               <div class="font-display text-lg font-semibold text-slate-500">พื้นที่ใส่รูปโปสเตอร์</div>
@@ -322,8 +330,7 @@
         </div>
 
         <!-- Right: Project Details -->
-        <div class="lg:col-span-7 flex flex-col space-y-6">
-          <!-- Title -->
+        <div class="lg:col-span-7 flex flex-col space-y-6 text-left">
           <div class="border-b border-slate-200 pb-4">
             <span class="inline-block px-2.5 py-0.5 bg-ku-green text-white text-xs font-semibold mb-2">โครงการที่ 3</span>
             <h2 class="font-display text-2xl sm:text-3xl font-bold text-slate-900 leading-snug">
@@ -331,7 +338,6 @@
             </h2>
           </div>
 
-          <!-- Date & Location -->
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div class="bg-slate-50 border border-slate-200 p-4">
               <div class="text-xs font-semibold text-ku-green uppercase tracking-wider mb-1">วันที่จัดโครงการ</div>
@@ -344,12 +350,12 @@
           </div>
 
           <!-- Objectives (3 ข้อ) -->
-          <div>
+          <div class="w-full">
             <h3 class="text-sm font-bold text-slate-900 uppercase tracking-wide flex items-center gap-2 mb-2.5">
-              <span class="w-2 h-2 bg-ku-green inline-block"></span>
+              <span class="w-2 h-2 bg-ku-green inline-block shrink-0"></span>
               วัตถุประสงค์
             </h3>
-            <ul class="space-y-1.5 text-sm sm:text-base text-slate-700 leading-relaxed list-disc list-inside marker:text-ku-green">
+            <ul class="space-y-1.5 text-sm sm:text-base text-slate-700 leading-relaxed list-disc pl-5 marker:text-ku-green">
               <li>เพื่อถ่ายทอดองค์ความรู้ด้านการเกษตรตามหลักปรัชญาของเศรษฐกิจพอเพียงให้แก่นักเรียนในโรงเรียนเครือข่าย</li>
               <li>เพื่อส่งเสริมทักษะวิชาชีพครูเกษตรให้แก่นิสิต</li>
               <li>เพื่อสร้างเครือข่ายความร่วมมือระหว่างมหาวิทยาลัยกับชุมชน</li>
@@ -357,74 +363,85 @@
           </div>
 
           <!-- IDKU -->
-          <div>
+          <div class="w-full">
             <h3 class="text-sm font-bold text-slate-900 uppercase tracking-wide flex items-center gap-2 mb-3">
-              <span class="w-2 h-2 bg-ku-green inline-block"></span>
+              <span class="w-2 h-2 bg-ku-green inline-block shrink-0"></span>
               เป้าหมายอัตลักษณ์ (IDKU)
             </h3>
             <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
-              <div class="border border-slate-200 p-2.5 bg-white text-sm font-medium text-slate-800 flex items-center gap-2">
+              <div class="border border-slate-200 p-2.5 bg-white text-sm font-medium text-slate-800 flex items-center justify-start gap-2">
                 <span class="text-ku-green font-bold">✓</span> I = สำนึกดี
               </div>
-              <div class="border border-slate-200 p-2.5 bg-white text-sm font-medium text-slate-800 flex items-center gap-2">
+              <div class="border border-slate-200 p-2.5 bg-white text-sm font-medium text-slate-800 flex items-center justify-start gap-2">
                 <span class="text-ku-green font-bold">✓</span> D = มุ่งมั่น
               </div>
-              <div class="border border-slate-200 p-2.5 bg-white text-sm font-medium text-slate-800 flex items-center gap-2">
+              <div class="border border-slate-200 p-2.5 bg-white text-sm font-medium text-slate-800 flex items-center justify-start gap-2">
                 <span class="text-ku-green font-bold">✓</span> K = สร้างสรรค์
               </div>
-              <div class="border border-slate-200 p-2.5 bg-white text-sm font-medium text-slate-800 flex items-center gap-2">
+              <div class="border border-slate-200 p-2.5 bg-white text-sm font-medium text-slate-800 flex items-center justify-start gap-2">
                 <span class="text-ku-green font-bold">✓</span> U = สามัคคี
               </div>
             </div>
           </div>
 
-          <!-- SDGs (11 เป้าหมาย) -->
-          <div>
+          <!-- SDGs (11 เป้าหมาย - กรอบสีขาวใส) -->
+          <div class="w-full">
             <h3 class="text-sm font-bold text-slate-900 uppercase tracking-wide flex items-center gap-2 mb-3">
-              <span class="w-2 h-2 bg-ku-green inline-block"></span>
+              <span class="w-2 h-2 bg-ku-green inline-block shrink-0"></span>
               เป้าหมายการพัฒนาอย่างยั่งยืน (SDGs)
             </h3>
-            <div class="flex flex-wrap gap-2">
-              <span class="inline-flex items-center px-3 py-1.5 bg-[#E5243B] text-white text-xs sm:text-sm font-semibold">
-                SDG 1 ขจัดความยากจน
-              </span>
-              <span class="inline-flex items-center px-3 py-1.5 bg-[#DDA63A] text-white text-xs sm:text-sm font-semibold">
-                SDG 2 ขจัดความหิวโหย
-              </span>
-              <span class="inline-flex items-center px-3 py-1.5 bg-[#4C9F38] text-white text-xs sm:text-sm font-semibold">
-                SDG 3 สุขภาพและความเป็นอยู่ที่ดี
-              </span>
-              <span class="inline-flex items-center px-3 py-1.5 bg-[#C5192D] text-white text-xs sm:text-sm font-semibold">
-                SDG 4 การศึกษาที่มีคุณภาพ
-              </span>
-              <span class="inline-flex items-center px-3 py-1.5 bg-[#A21942] text-white text-xs sm:text-sm font-semibold">
-                SDG 8 งานที่มีคุณค่าและการเติบโตทางเศรษฐกิจ
-              </span>
-              <span class="inline-flex items-center px-3 py-1.5 bg-[#DD1367] text-white text-xs sm:text-sm font-semibold">
-                SDG 10 ลดความเหลื่อมล้ำ
-              </span>
-              <span class="inline-flex items-center px-3 py-1.5 bg-[#FD9D24] text-white text-xs sm:text-sm font-semibold">
-                SDG 11 เมืองและถิ่นฐานมนุษย์อย่างยั่งยืน
-              </span>
-              <span class="inline-flex items-center px-3 py-1.5 bg-[#BF8B2E] text-white text-xs sm:text-sm font-semibold">
-                SDG 12 การผลิตและบริโภคที่ยั่งยืน
-              </span>
-              <span class="inline-flex items-center px-3 py-1.5 bg-[#3F7E44] text-white text-xs sm:text-sm font-semibold">
-                SDG 13 การรับมือการเปลี่ยนแปลงสภาพภูมิอากาศ
-              </span>
-              <span class="inline-flex items-center px-3 py-1.5 bg-[#56C02B] text-white text-xs sm:text-sm font-semibold">
-                SDG 15 ระบบนิเวศบนบก
-              </span>
-              <span class="inline-flex items-center px-3 py-1.5 bg-[#19486A] text-white text-xs sm:text-sm font-semibold">
-                SDG 17 ความร่วมมือเพื่อการพัฒนาที่ยั่งยืน
-              </span>
-            </div>
+            <ul class="space-y-2">
+              <li class="px-3.5 py-2 bg-white/60 border border-slate-200 text-sm text-slate-800 flex items-center gap-2.5">
+                <span class="font-bold text-ku-green shrink-0">SDG 1</span>
+                <span>ขจัดความยากจน</span>
+              </li>
+              <li class="px-3.5 py-2 bg-white/60 border border-slate-200 text-sm text-slate-800 flex items-center gap-2.5">
+                <span class="font-bold text-ku-green shrink-0">SDG 2</span>
+                <span>ขจัดความหิวโหย</span>
+              </li>
+              <li class="px-3.5 py-2 bg-white/60 border border-slate-200 text-sm text-slate-800 flex items-center gap-2.5">
+                <span class="font-bold text-ku-green shrink-0">SDG 3</span>
+                <span>สุขภาพและความเป็นอยู่ที่ดี</span>
+              </li>
+              <li class="px-3.5 py-2 bg-white/60 border border-slate-200 text-sm text-slate-800 flex items-center gap-2.5">
+                <span class="font-bold text-ku-green shrink-0">SDG 4</span>
+                <span>การศึกษาที่มีคุณภาพ</span>
+              </li>
+              <li class="px-3.5 py-2 bg-white/60 border border-slate-200 text-sm text-slate-800 flex items-center gap-2.5">
+                <span class="font-bold text-ku-green shrink-0">SDG 8</span>
+                <span>งานที่มีคุณค่าและการเติบโตทางเศรษฐกิจ</span>
+              </li>
+              <li class="px-3.5 py-2 bg-white/60 border border-slate-200 text-sm text-slate-800 flex items-center gap-2.5">
+                <span class="font-bold text-ku-green shrink-0">SDG 10</span>
+                <span>ลดความเหลื่อมล้ำ</span>
+              </li>
+              <li class="px-3.5 py-2 bg-white/60 border border-slate-200 text-sm text-slate-800 flex items-center gap-2.5">
+                <span class="font-bold text-ku-green shrink-0">SDG 11</span>
+                <span>เมืองและถิ่นฐานมนุษย์อย่างยั่งยืน</span>
+              </li>
+              <li class="px-3.5 py-2 bg-white/60 border border-slate-200 text-sm text-slate-800 flex items-center gap-2.5">
+                <span class="font-bold text-ku-green shrink-0">SDG 12</span>
+                <span>การผลิตและบริโภคที่ยั่งยืน</span>
+              </li>
+              <li class="px-3.5 py-2 bg-white/60 border border-slate-200 text-sm text-slate-800 flex items-center gap-2.5">
+                <span class="font-bold text-ku-green shrink-0">SDG 13</span>
+                <span>การรับมือการเปลี่ยนแปลงสภาพภูมิอากาศ</span>
+              </li>
+              <li class="px-3.5 py-2 bg-white/60 border border-slate-200 text-sm text-slate-800 flex items-center gap-2.5">
+                <span class="font-bold text-ku-green shrink-0">SDG 15</span>
+                <span>ระบบนิเวศบนบก</span>
+              </li>
+              <li class="px-3.5 py-2 bg-white/60 border border-slate-200 text-sm text-slate-800 flex items-center gap-2.5">
+                <span class="font-bold text-ku-green shrink-0">SDG 17</span>
+                <span>ความร่วมมือเพื่อการพัฒนาที่ยั่งยืน</span>
+              </li>
+            </ul>
           </div>
 
           <!-- What students receive -->
-          <div class="bg-slate-50 border border-slate-200 border-l-4 border-l-ku-green p-4">
+          <div class="w-full bg-slate-50 border border-slate-200 border-l-4 border-l-ku-green p-4">
             <h3 class="text-sm font-bold text-slate-900 uppercase tracking-wide flex items-center gap-2 mb-2.5">
-              <span class="w-2 h-2 bg-ku-green inline-block"></span>
+              <span class="w-2 h-2 bg-ku-green inline-block shrink-0"></span>
               สิ่งที่นิสิตได้รับ
             </h3>
             <div class="flex flex-wrap gap-3">
