@@ -283,7 +283,6 @@
             position: relative;
             width: 100%;
             aspect-ratio: 16 / 9;
-            max-height: 76vh;
             display: grid;
             align-items: stretch;
             background: #0f172a;
@@ -324,7 +323,7 @@
             background: linear-gradient(
                 to top,
                 rgba(15, 23, 42, 0.82) 0%,
-                rgba(15, 23, 42, 0.22) 45%,
+                rgba(15, 23, 42, 0.16) 45%,
                 rgba(15, 23, 42, 0) 100%
             );
             pointer-events: none;
@@ -342,7 +341,7 @@
             position: absolute;
             left: 28px;
             bottom: 24px;
-            max-width: min(640px, calc(100% - 160px));
+            max-width: min(640px, calc(100% - 64px));
             z-index: 2;
             pointer-events: none;
         }
@@ -361,19 +360,18 @@
 
         .zoom-trigger-btn {
             position: absolute;
-            right: 24px;
-            bottom: 24px;
+            top: 20px;
+            right: 20px;
             z-index: 5;
+            width: 44px;
+            height: 44px;
             display: inline-flex;
             align-items: center;
-            gap: 8px;
-            padding: 10px 16px;
+            justify-content: center;
             background: rgba(15, 23, 42, 0.82);
             color: #ffffff;
             border: 1px solid rgba(0, 255, 136, 0.55);
-            font-family: 'Prompt', sans-serif;
-            font-size: 0.85rem;
-            font-weight: 500;
+            font-size: 1rem;
             cursor: pointer;
             transition: 0.25s ease;
         }
@@ -544,23 +542,21 @@
         }
 
         @media (max-width: 768px) {
-            .carousel-viewport {
-                max-height: none;
-            }
             .slide-overlay-text {
                 left: 14px;
                 bottom: 14px;
-                max-width: calc(100% - 125px);
+                max-width: calc(100% - 28px);
             }
             .slide-caption-pill {
                 font-size: 0.78rem;
                 padding: 6px 10px;
             }
             .zoom-trigger-btn {
-                right: 14px;
-                bottom: 14px;
-                padding: 8px 12px;
-                font-size: 0.78rem;
+                top: 12px;
+                right: 12px;
+                width: 38px;
+                height: 38px;
+                font-size: 0.9rem;
             }
             .carousel-btn {
                 width: 38px;
@@ -936,7 +932,7 @@
 
     </header>
 
-    <!-- ✨ CAROUSEL แบนเนอร์ภาพขนาดเต็ม (16:9, โชว์ทุกสไลด์อัตโนมัติ, มีข้อความสั้น & กดขยายได้) ✨ -->
+    <!-- ✨ CAROUSEL แบนเนอร์ภาพ 16:9 (โชว์ทุกสไลด์อัตโนมัติ, มีข้อความสั้น & สัญลักษณ์ขยายมุมขวาบน) ✨ -->
     <section class="carousel-wrap" aria-label="แบนเนอร์ประชาสัมพันธ์ชุมนุมฟาร์มนิสิต">
         <div class="carousel-box" id="carouselBox">
             <div class="carousel-viewport" id="carouselViewport">
@@ -978,14 +974,14 @@
 
             </div>
 
+            <button type="button" class="zoom-trigger-btn" id="zoomSlideBtn" aria-label="ขยายภาพ" title="ขยายภาพ">
+                <i class="fa-solid fa-expand"></i>
+            </button>
             <button type="button" class="carousel-btn prev" id="prevSlide" aria-label="สไลด์ก่อนหน้า">
                 <i class="fa-solid fa-chevron-left"></i>
             </button>
             <button type="button" class="carousel-btn next" id="nextSlide" aria-label="สไลด์ถัดไป">
                 <i class="fa-solid fa-chevron-right"></i>
-            </button>
-            <button type="button" class="zoom-trigger-btn" id="zoomSlideBtn" aria-label="ขยายดูภาพ">
-                <i class="fa-solid fa-expand"></i> ขยายภาพ
             </button>
 
             <div class="carousel-footer">
