@@ -64,14 +64,32 @@
     <article id="project-1" class="bg-white border border-slate-200 border-b-4 border-b-ku-green p-6 sm:p-8 lg:p-10 shadow-sm">
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
 
-        <!-- Left: A4 Poster Frame -->
-        <div class="lg:col-span-5 flex justify-center">
+        <!-- Left: A4 Poster Frame + Menus -->
+        <div class="lg:col-span-5 flex flex-col items-center gap-4">
           <div class="w-full max-w-[420px] a4-frame bg-slate-50 border-2 border-dashed border-slate-300 flex items-center justify-center relative overflow-hidden group cursor-pointer" onclick="openLightbox('poster-1')">
             <img id="poster-1" src="901.jpg" alt="โครงการเกษตรน้องใหม่หัวใจ EDS" class="w-full h-full object-cover">
             <button type="button" aria-label="ขยายดูภาพ" class="absolute bottom-3 right-3 w-10 h-10 bg-slate-900/75 hover:bg-ku-green text-white flex items-center justify-center transition-colors shadow-md" onclick="event.stopPropagation(); openLightbox('poster-1')">
               <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M4 8V4m0 0h4M4 4l5 5m11-1V4m0 0h-4m4 0l-5 5M4 16v4m0 0h4m-4 0l5-5m11 5l-5-5m5 5v-4m0 4h-4" />
               </svg>
+            </button>
+          </div>
+
+          <!-- Project 1 Action Menus (Active) -->
+          <div class="w-full max-w-[420px] flex flex-col gap-2.5">
+            <button type="button" onclick="openProjectModal('hours', 1)" class="w-full px-4 py-3 bg-white border border-slate-300 hover:border-ku-green hover:bg-emerald-50/40 text-slate-900 text-sm font-semibold flex items-center justify-between transition-colors text-left">
+              <span class="flex items-center gap-2.5">
+                <span class="w-2 h-2 bg-ku-green inline-block shrink-0"></span>
+                ตรวจสอบการบันทึกชั่วโมงกิจกรรม
+              </span>
+              <span class="text-ku-green font-bold">→</span>
+            </button>
+            <button type="button" onclick="openProjectModal('gallery', 1)" class="w-full px-4 py-3 bg-white border border-slate-300 hover:border-ku-green hover:bg-emerald-50/40 text-slate-900 text-sm font-semibold flex items-center justify-between transition-colors text-left">
+              <span class="flex items-center gap-2.5">
+                <span class="w-2 h-2 bg-ku-green inline-block shrink-0"></span>
+                ภาพกิจกรรม
+              </span>
+              <span class="text-ku-green font-bold">→</span>
             </button>
           </div>
         </div>
@@ -176,24 +194,6 @@
               </span>
             </div>
           </div>
-
-          <!-- Project 1 Action Menus (Active) -->
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
-            <button type="button" onclick="openProjectModal('hours', 1)" class="w-full px-4 py-3 bg-white border border-slate-300 hover:border-ku-green hover:bg-emerald-50/40 text-slate-900 text-sm font-semibold flex items-center justify-between transition-colors text-left">
-              <span class="flex items-center gap-2.5">
-                <span class="w-2 h-2 bg-ku-green inline-block"></span>
-                ตรวจสอบการบันทึกชั่วโมงกิจกรรม
-              </span>
-              <span class="text-ku-green font-bold">→</span>
-            </button>
-            <button type="button" onclick="openProjectModal('gallery', 1)" class="w-full px-4 py-3 bg-white border border-slate-300 hover:border-ku-green hover:bg-emerald-50/40 text-slate-900 text-sm font-semibold flex items-center justify-between transition-colors text-left">
-              <span class="flex items-center gap-2.5">
-                <span class="w-2 h-2 bg-ku-green inline-block"></span>
-                ภาพกิจกรรม
-              </span>
-              <span class="text-ku-green font-bold">→</span>
-            </button>
-          </div>
         </div>
       </div>
     </article>
@@ -202,14 +202,32 @@
     <article id="project-2" class="bg-white border border-slate-200 border-b-4 border-b-ku-green p-6 sm:p-8 lg:p-10 shadow-sm">
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
 
-        <!-- Left: A4 Poster Frame -->
-        <div class="lg:col-span-5 flex justify-center">
+        <!-- Left: A4 Poster Frame + Menus -->
+        <div class="lg:col-span-5 flex flex-col items-center gap-4">
           <div class="w-full max-w-[420px] a4-frame bg-slate-50 border-2 border-dashed border-slate-300 flex items-center justify-center relative overflow-hidden group cursor-pointer" onclick="openLightbox('poster-2')">
             <img id="poster-2" src="902.jpg" alt="โครงการจัดการนวัตกรรมขยะอินทรีย์สู่ปุ๋ยคุณภาพสูงเพื่อฟาร์มยั่งยืน" class="w-full h-full object-cover">
             <button type="button" aria-label="ขยายดูภาพ" class="absolute bottom-3 right-3 w-10 h-10 bg-slate-900/75 hover:bg-ku-green text-white flex items-center justify-center transition-colors shadow-md" onclick="event.stopPropagation(); openLightbox('poster-2')">
               <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M4 8V4m0 0h4M4 4l5 5m11-1V4m0 0h-4m4 0l-5 5M4 16v4m0 0h4m-4 0l5-5m11 5l-5-5m5 5v-4m0 4h-4" />
               </svg>
+            </button>
+          </div>
+
+          <!-- Project 2 Action Menus (Locked / Not yet open) -->
+          <div class="w-full max-w-[420px] flex flex-col gap-2.5">
+            <button type="button" disabled aria-disabled="true" onclick="notifyLocked('ตรวจสอบการบันทึกชั่วโมงกิจกรรม', 2)" class="w-full px-4 py-3 bg-slate-100 border border-slate-200 text-slate-400 text-sm font-semibold flex items-center justify-between gap-2 cursor-not-allowed text-left">
+              <span class="flex items-center gap-2.5">
+                <span class="w-2 h-2 bg-slate-300 inline-block shrink-0"></span>
+                ตรวจสอบการบันทึกชั่วโมงกิจกรรม
+              </span>
+              <span class="text-[11px] font-medium px-2 py-0.5 bg-white border border-slate-200 text-slate-500 shrink-0">ยังไม่เปิดให้ตรวจสอบ</span>
+            </button>
+            <button type="button" disabled aria-disabled="true" onclick="notifyLocked('ภาพกิจกรรม', 2)" class="w-full px-4 py-3 bg-slate-100 border border-slate-200 text-slate-400 text-sm font-semibold flex items-center justify-between gap-2 cursor-not-allowed text-left">
+              <span class="flex items-center gap-2.5">
+                <span class="w-2 h-2 bg-slate-300 inline-block shrink-0"></span>
+                ภาพกิจกรรม
+              </span>
+              <span class="text-[11px] font-medium px-2 py-0.5 bg-white border border-slate-200 text-slate-500 shrink-0">ยังไม่เปิดให้ตรวจสอบ</span>
             </button>
           </div>
         </div>
@@ -319,24 +337,6 @@
               </span>
             </div>
           </div>
-
-          <!-- Project 2 Action Menus (Locked / Not yet open) -->
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
-            <button type="button" disabled aria-disabled="true" onclick="notifyLocked('ตรวจสอบการบันทึกชั่วโมงกิจกรรม', 2)" class="w-full px-4 py-3 bg-slate-100 border border-slate-200 text-slate-400 text-sm font-semibold flex items-center justify-between cursor-not-allowed text-left">
-              <span class="flex items-center gap-2.5">
-                <span class="w-2 h-2 bg-slate-300 inline-block"></span>
-                ตรวจสอบการบันทึกชั่วโมงกิจกรรม
-              </span>
-              <span class="text-[11px] font-medium px-2 py-0.5 bg-white border border-slate-200 text-slate-500">ยังไม่เปิดให้ตรวจสอบ</span>
-            </button>
-            <button type="button" disabled aria-disabled="true" onclick="notifyLocked('ภาพกิจกรรม', 2)" class="w-full px-4 py-3 bg-slate-100 border border-slate-200 text-slate-400 text-sm font-semibold flex items-center justify-between cursor-not-allowed text-left">
-              <span class="flex items-center gap-2.5">
-                <span class="w-2 h-2 bg-slate-300 inline-block"></span>
-                ภาพกิจกรรม
-              </span>
-              <span class="text-[11px] font-medium px-2 py-0.5 bg-white border border-slate-200 text-slate-500">ยังไม่เปิดให้ตรวจสอบ</span>
-            </button>
-          </div>
         </div>
       </div>
     </article>
@@ -345,14 +345,39 @@
     <article id="project-3" class="bg-white border border-slate-200 border-b-4 border-b-ku-green p-6 sm:p-8 lg:p-10 shadow-sm">
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
 
-        <!-- Left: A4 Poster Frame -->
-        <div class="lg:col-span-5 flex justify-center">
+        <!-- Left: A4 Poster Frame + Menus -->
+        <div class="lg:col-span-5 flex flex-col items-center gap-4">
           <div class="w-full max-w-[420px] a4-frame bg-slate-50 border-2 border-dashed border-slate-300 flex items-center justify-center relative overflow-hidden group cursor-pointer" onclick="openLightbox('poster-3')">
             <img id="poster-3" src="903.jpg" alt="โครงการถ่ายทอดความรู้ทางการเกษตรตามหลักปรัชญาเศรษฐกิจพอเพียงสู่โรงเรียน" class="w-full h-full object-cover">
             <button type="button" aria-label="ขยายดูภาพ" class="absolute bottom-3 right-3 w-10 h-10 bg-slate-900/75 hover:bg-ku-green text-white flex items-center justify-center transition-colors shadow-md" onclick="event.stopPropagation(); openLightbox('poster-3')">
               <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M4 8V4m0 0h4M4 4l5 5m11-1V4m0 0h-4m4 0l-5 5M4 16v4m0 0h4m-4 0l5-5m11 5l-5-5m5 5v-4m0 4h-4" />
               </svg>
+            </button>
+          </div>
+
+          <!-- Project 3 Action Menus (Locked / Not yet open) -->
+          <div class="w-full max-w-[420px] flex flex-col gap-2.5">
+            <button type="button" disabled aria-disabled="true" onclick="notifyLocked('ตรวจสอบการบันทึกชั่วโมงกิจกรรม', 3)" class="w-full px-4 py-3 bg-slate-100 border border-slate-200 text-slate-400 text-sm font-semibold flex items-center justify-between gap-2 cursor-not-allowed text-left">
+              <span class="flex items-center gap-2.5">
+                <span class="w-2 h-2 bg-slate-300 inline-block shrink-0"></span>
+                ตรวจสอบการบันทึกชั่วโมงกิจกรรม
+              </span>
+              <span class="text-[11px] font-medium px-2 py-0.5 bg-white border border-slate-200 text-slate-500 shrink-0">ยังไม่เปิดให้ตรวจสอบ</span>
+            </button>
+            <button type="button" disabled aria-disabled="true" onclick="notifyLocked('ภาพกิจกรรม', 3)" class="w-full px-4 py-3 bg-slate-100 border border-slate-200 text-slate-400 text-sm font-semibold flex items-center justify-between gap-2 cursor-not-allowed text-left">
+              <span class="flex items-center gap-2.5">
+                <span class="w-2 h-2 bg-slate-300 inline-block shrink-0"></span>
+                ภาพกิจกรรม
+              </span>
+              <span class="text-[11px] font-medium px-2 py-0.5 bg-white border border-slate-200 text-slate-500 shrink-0">ยังไม่เปิดให้ตรวจสอบ</span>
+            </button>
+            <button type="button" disabled aria-disabled="true" onclick="notifyLocked('ค้นหาเกียรติบัตร', 3)" class="w-full px-4 py-3 bg-slate-100 border border-slate-200 text-slate-400 text-sm font-semibold flex items-center justify-between gap-2 cursor-not-allowed text-left">
+              <span class="flex items-center gap-2.5">
+                <span class="w-2 h-2 bg-slate-300 inline-block shrink-0"></span>
+                ค้นหาเกียรติบัตร
+              </span>
+              <span class="text-[11px] font-medium px-2 py-0.5 bg-white border border-slate-200 text-slate-500 shrink-0">ยังไม่เปิดให้ตรวจสอบ</span>
             </button>
           </div>
         </div>
@@ -478,22 +503,6 @@
                 <span class="text-ku-green font-bold">✓</span> เกียรติบัตร
               </span>
             </div>
-          </div>
-
-          <!-- Project 3 Action Menus (Locked / Not yet open) -->
-          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-1">
-            <button type="button" disabled aria-disabled="true" onclick="notifyLocked('ตรวจสอบการบันทึกชั่วโมงกิจกรรม', 3)" class="w-full px-4 py-3 bg-slate-100 border border-slate-200 text-slate-400 text-sm font-semibold flex flex-col items-start justify-between gap-1.5 cursor-not-allowed text-left">
-              <span>ตรวจสอบการบันทึกชั่วโมงกิจกรรม</span>
-              <span class="text-[11px] font-medium px-2 py-0.5 bg-white border border-slate-200 text-slate-500">ยังไม่เปิดให้ตรวจสอบ</span>
-            </button>
-            <button type="button" disabled aria-disabled="true" onclick="notifyLocked('ภาพกิจกรรม', 3)" class="w-full px-4 py-3 bg-slate-100 border border-slate-200 text-slate-400 text-sm font-semibold flex flex-col items-start justify-between gap-1.5 cursor-not-allowed text-left">
-              <span>ภาพกิจกรรม</span>
-              <span class="text-[11px] font-medium px-2 py-0.5 bg-white border border-slate-200 text-slate-500">ยังไม่เปิดให้ตรวจสอบ</span>
-            </button>
-            <button type="button" disabled aria-disabled="true" onclick="notifyLocked('ค้นหาเกียรติบัตร', 3)" class="w-full px-4 py-3 bg-slate-100 border border-slate-200 text-slate-400 text-sm font-semibold flex flex-col items-start justify-between gap-1.5 cursor-not-allowed text-left">
-              <span>ค้นหาเกียรติบัตร</span>
-              <span class="text-[11px] font-medium px-2 py-0.5 bg-white border border-slate-200 text-slate-500">ยังไม่เปิดให้ตรวจสอบ</span>
-            </button>
           </div>
         </div>
       </div>
