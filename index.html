@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>KU KPS | ชุมนุมฟาร์มนิสิทต</title>
+    <title>KU KPS | ชุมนุมฟาร์มนิสิต</title>
 
     <link href="https://fonts.googleapis.com/css2?family=Mitr:wght@200;300;500;700&display=swap" rel="stylesheet">
     <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
@@ -322,8 +322,8 @@
             inset: 0;
             background: linear-gradient(
                 to top,
-                rgba(15, 23, 42, 0.82) 0%,
-                rgba(15, 23, 42, 0.16) 45%,
+                rgba(15, 23, 42, 0.48) 0%,
+                rgba(15, 23, 42, 0.12) 38%,
                 rgba(15, 23, 42, 0) 100%
             );
             pointer-events: none;
@@ -344,18 +344,28 @@
             max-width: min(640px, calc(100% - 48px));
             z-index: 2;
             pointer-events: none;
+            opacity: 0;
+            transform: translateY(10px);
+            transition: opacity 0.6s ease 0.15s, transform 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.15s;
+        }
+
+        .announcement-slide.is-active .slide-overlay-text {
+            opacity: 1;
+            transform: translateY(0);
         }
 
         .slide-caption-pill {
             display: inline-block;
-            background: rgba(15, 23, 42, 0.78);
-            border-left: 3px solid var(--primary-neon);
-            color: #ffffff;
+            background: rgba(15, 23, 42, 0.36);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            border-left: 2px solid rgba(0, 255, 136, 0.75);
+            color: rgba(255, 255, 255, 0.95);
             font-family: 'Prompt', sans-serif;
-            font-size: clamp(0.85rem, 1.35vw, 1.05rem);
-            font-weight: 500;
-            padding: 8px 16px;
-            letter-spacing: 0.3px;
+            font-size: clamp(0.8rem, 1.25vw, 0.95rem);
+            font-weight: 300;
+            padding: 6px 14px;
+            letter-spacing: 0.6px;
         }
 
         .zoom-trigger-btn {
@@ -549,7 +559,7 @@
             }
             .slide-caption-pill {
                 font-size: 0.78rem;
-                padding: 6px 10px;
+                padding: 5px 11px;
             }
             .zoom-trigger-btn {
                 top: 12px;
@@ -932,13 +942,13 @@
 
     </header>
 
-    <!-- ✨ CAROUSEL แบนเนอร์ภาพ 16:9 (7 สไลด์, เลื่อนอัตโนมัติทุก 5 วินาที, มีข้อความสั้น & สัญลักษณ์ขยายมุมขวาบน) ✨ -->
+    <!-- ✨ CAROUSEL แบนเนอร์ภาพ 16:9 (7 สไลด์, เลื่อนอัตโนมัติทุก 5 วินาที, มีข้อความบางสมูท & สัญลักษณ์ขยายมุมขวาบน) ✨ -->
     <section class="carousel-wrap" aria-label="แบนเนอร์ประชาสัมพันธ์ชุมนุมฟาร์มนิสิต">
         <div class="carousel-box" id="carouselBox">
             <div class="carousel-viewport" id="carouselViewport">
 
-                <div class="announcement-slide is-active" data-caption="ระบบค้นหาตารางสอบ ภาคต้น 2569">
-                    <img class="announcement-slide-bg" src="0107.jpg" alt="ระบบค้นหาตารางสอบ ภาคต้น 2569">
+                <div class="announcement-slide is-active" data-caption="Happy New Year 2027">
+                    <img class="announcement-slide-bg" src="0107.jpg" alt="Happy New Year 2027">
                     <div class="slide-overlay-text">
                         <span class="slide-caption-pill">Happy New Year 2027</span>
                     </div>
