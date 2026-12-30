@@ -71,65 +71,50 @@
         }
 
         /* ========================= */
-        /* ✨ LOGIN BUTTON */
+        /* ✨ LOGIN BUTTON (ย้ายลงด้านล่าง) */
         /* ========================= */
-        .login-btn-wrap {
-            position: absolute;
-            top: 25px;
-            right: 25px;
-            z-index: 999;
-            animation: fadeInDown 1s cubic-bezier(0.2,1,0.2,1);
-        }
-
-        @keyframes fadeInDown {
-            from { opacity: 0; transform: translateY(-20px); filter: blur(5px); }
-            to { opacity: 1; transform: translateY(0); filter: blur(0); }
+        .login-section-wrap {
+            max-width: 1250px;
+            margin: 0 auto 32px;
+            padding: 0 20px;
+            display: flex;
+            justify-content: center;
+            animation: fadeInUp 1.2s 0.85s both;
         }
 
         .login-btn {
             display: inline-flex;
             align-items: center;
             justify-content: center;
-            gap: 10px;
-            padding: 10px 24px;
-            background: rgba(255, 255, 255, 0.7);
-            backdrop-filter: blur(10px);
-            border: 1px solid rgba(0, 255, 136, 0.4);
-            color: var(--text-dark);
+            gap: 12px;
+            min-width: 240px;
+            padding: 14px 36px;
+            background: var(--text-dark);
+            border: 1px solid var(--text-dark);
+            color: #ffffff;
             font-family: 'Prompt', sans-serif;
             font-weight: 500;
-            font-size: 0.95rem;
+            font-size: 1rem;
             text-decoration: none;
-            transition: 0.4s cubic-bezier(0.2,1,0.2,1);
-            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+            transition: 0.35s cubic-bezier(0.2,1,0.2,1);
+            box-shadow: 0 8px 24px rgba(15, 23, 42, 0.12);
         }
 
         .login-btn:hover {
-            background: var(--text-dark);
+            background: var(--ku-green);
             color: var(--primary-neon);
-            border-color: var(--text-dark);
+            border-color: var(--ku-green);
             transform: translateY(-3px);
-            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+            box-shadow: 0 14px 30px rgba(0, 102, 51, 0.2);
         }
 
         .login-btn i {
-            font-size: 1.1rem;
+            font-size: 1.05rem;
             transition: 0.3s;
         }
 
         .login-btn:hover i {
-            transform: translateX(3px);
-        }
-
-        @media (max-width: 768px) {
-            .login-btn-wrap {
-                top: 15px;
-                right: 15px;
-            }
-            .login-btn {
-                padding: 8px 16px;
-                font-size: 0.85rem;
-            }
+            transform: translateX(4px);
         }
 
         .hero-header{
@@ -672,12 +657,12 @@
         }
 
         /* ========================= */
-        /* ✨ CHECK PROJECT BANNER (REDESIGNED) */
+        /* ✨ CHECK PROJECT BANNER (ไว้ที่เดิม ใต้ 3 การ์ดหลัก) */
         /* ========================= */
 
         .check-project-wrap{
             max-width: 1250px;
-            margin: 10px auto 32px;
+            margin: 10px auto 36px;
             padding: 0 20px;
             animation: fadeInUp 1.2s 0.8s both;
         }
@@ -809,7 +794,7 @@
         .extra-services{
             max-width: 1250px;
             margin: 0 auto;
-            padding: 0 20px 48px;
+            padding: 0 20px 36px;
             display: grid;
             grid-template-columns: repeat(3, 1fr);
             gap: 20px;
@@ -934,7 +919,6 @@
             transform: translateX(4px);
         }
 
-        /* การ์ดสำหรับ Admin (High-Contrast Dark Tile) */
         .mini-card.admin-card{
             background: #0f172a;
             border-color: #1e293b;
@@ -981,6 +965,105 @@
             color: var(--primary-neon);
         }
 
+        /* ========================= */
+        /* ✨ MINI LOCATION MAP SECTION */
+        /* ========================= */
+        .location-map-wrap{
+            max-width: 1250px;
+            margin: 0 auto 36px;
+            padding: 0 20px;
+            animation: fadeInUp 1.2s 0.9s both;
+        }
+
+        .location-map-card{
+            background: rgba(255, 255, 255, 0.92);
+            backdrop-filter: blur(10px);
+            border: 1px solid #e2e8f0;
+            border-bottom: 3px solid var(--ku-green);
+            box-shadow: 0 10px 30px rgba(15, 23, 42, 0.04);
+            overflow: hidden;
+        }
+
+        .location-map-header{
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            padding: 18px 24px;
+            border-bottom: 1px solid #e2e8f0;
+            flex-wrap: wrap;
+        }
+
+        .location-map-meta{
+            display: flex;
+            align-items: flex-start;
+            gap: 14px;
+        }
+
+        .location-map-icon{
+            width: 42px;
+            height: 42px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(0, 102, 51, 0.08);
+            border: 1px solid rgba(0, 102, 51, 0.2);
+            color: var(--ku-green);
+            font-size: 1.15rem;
+            flex-shrink: 0;
+        }
+
+        .location-map-title{
+            font-family: 'Prompt', sans-serif;
+            font-size: 1rem;
+            font-weight: 600;
+            color: var(--text-dark);
+            line-height: 1.3;
+        }
+
+        .location-map-address{
+            font-family: 'Prompt', sans-serif;
+            font-size: 0.84rem;
+            color: #64748b;
+            font-weight: 300;
+            margin-top: 2px;
+        }
+
+        .location-map-link{
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 9px 16px;
+            background: #f8fafc;
+            border: 1px solid #cbd5e1;
+            color: var(--text-dark);
+            text-decoration: none;
+            font-family: 'Prompt', sans-serif;
+            font-size: 0.85rem;
+            font-weight: 500;
+            transition: all 0.25s ease;
+        }
+
+        .location-map-link:hover{
+            background: var(--ku-green);
+            color: var(--primary-neon);
+            border-color: var(--ku-green);
+        }
+
+        .location-map-frame-wrap{
+            position: relative;
+            width: 100%;
+            height: 250px;
+            background: #f1f5f9;
+        }
+
+        .location-map-frame{
+            width: 100%;
+            height: 100%;
+            border: 0;
+            display: block;
+        }
+
         @media(max-width:1024px){
             .main-portal{
                 grid-template-columns:1fr;
@@ -991,6 +1074,9 @@
             }
             .check-project-btn{
                 padding: 20px;
+            }
+            .location-map-frame-wrap{
+                height: 220px;
             }
         }
 
@@ -1029,13 +1115,6 @@
 <body>
 
     <div class="bg-blob"></div>
-
-    <!-- ✨ ปุ่มเข้าสู่ระบบ มุมขวาบน ✨ -->
-    <div class="login-btn-wrap">
-        <a href="login.html" class="login-btn">
-            เข้าสู่ระบบ <i class="fa-solid fa-arrow-right-to-bracket"></i>
-        </a>
-    </div>
 
     <div class="header-glow"></div>
 
@@ -1257,7 +1336,7 @@
 
     </div>
 
-    <!-- ✨ ปุ่มตรวจสอบการเลือกโครงการ (UI ใหม่) ✨ -->
+    <!-- ✨ ปุ่มตรวจสอบรายชื่อการเลือกโครงการ (ไว้ที่เดิม) ✨ -->
     <div class="check-project-wrap">
         <a href="https://script.google.com/macros/s/AKfycbyEHy1WcjXy-JSmdio4EqbUjDv-KIBfPB7JfayGtRgg2SX0gdRT68_uRpRoUZ5eRs7EoA/exec"
            class="check-project-btn">
@@ -1369,6 +1448,44 @@
         </a>
 
     </div>
+
+    <!-- ✨ ปุ่มเข้าสู่ระบบ (ย้ายลงมาด้านล่าง) ✨ -->
+    <div class="login-section-wrap">
+        <a href="login.html" class="login-btn">
+            เข้าสู่ระบบ <i class="fa-solid fa-arrow-right-to-bracket"></i>
+        </a>
+    </div>
+
+    <!-- ✨ แผนที่ขนาดเล็ก: ที่อยู่ชุมนุมฟาร์มนิสิต ✨ -->
+    <section class="location-map-wrap" aria-label="ที่อยู่ชุมนุมฟาร์มนิสิต">
+        <div class="location-map-card">
+            <div class="location-map-header">
+                <div class="location-map-meta">
+                    <div class="location-map-icon">
+                        <i class="fa-solid fa-location-dot"></i>
+                    </div>
+                    <div>
+                        <div class="location-map-title">ที่อยู่ชุมนุมฟาร์มนิสิต (ฟาร์มภาควิชาการพัฒนาทรัพยากรมนุษย์และชุมชน)</div>
+                        <div class="location-map-address">2XJJ+MQ2 ตำบล กำแพงแสน อำเภอกำแพงแสน นครปฐม 73140</div>
+                    </div>
+                </div>
+                <a href="https://maps.app.goo.gl/KBa2rs33fJNgLk419"
+                   target="_blank"
+                   rel="noopener noreferrer"
+                   class="location-map-link">
+                    เปิดใน Google Maps <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                </a>
+            </div>
+            <div class="location-map-frame-wrap">
+                <iframe
+                    class="location-map-frame"
+                    src="https://maps.google.com/maps?q=14.0316,99.9820&z=16&output=embed"
+                    loading="lazy"
+                    referrerpolicy="no-referrer-when-downgrade"
+                    title="แผนที่ที่ตั้งชุมนุมฟาร์มนิสิต"></iframe>
+            </div>
+        </div>
+    </section>
 
     <footer class="site-footer">
         <p>©2026 ชุมนุมฟาร์มนิสิต คณะศึกษาศาสตร์และพัฒนศาสตร์ มหาวิทยาลัยเกษตรศาสตร์ วิทยาเขตกำแพงแสน</p>
