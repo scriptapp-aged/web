@@ -258,12 +258,13 @@
         }
 
         /* ========================= */
-        /* ✨ SMOOTH IMAGE CAROUSEL (16:9, 7 SLIDES MAX, AUTO 3s) */
+        /* ✨ FULL-WIDTH IMAGE CAROUSEL (16:9, UNLIMITED SLIDES, AUTO 5s) */
         /* ========================= */
         .carousel-wrap {
-            max-width: 1050px;
-            margin: 20px auto 60px auto;
-            padding: 0 20px;
+            width: 100%;
+            max-width: none;
+            margin: 20px auto 64px auto;
+            padding: 0;
             animation: fadeInUp 1.2s 0.6s both;
         }
 
@@ -272,7 +273,7 @@
             width: 100%;
             background: rgba(255, 255, 255, 0.78);
             backdrop-filter: blur(12px);
-            border: 1px solid rgba(226, 232, 240, 0.95);
+            border-top: 1px solid rgba(226, 232, 240, 0.95);
             border-bottom: 3px solid var(--ku-green);
             box-shadow: 0 12px 35px rgba(0, 0, 0, 0.04);
             overflow: hidden;
@@ -282,9 +283,10 @@
             position: relative;
             width: 100%;
             aspect-ratio: 16 / 9;
+            max-height: 76vh;
             display: grid;
             align-items: stretch;
-            background: #f8fafc;
+            background: #0f172a;
         }
 
         .announcement-slide {
@@ -297,6 +299,7 @@
             transform: scale(0.99);
             visibility: hidden;
             pointer-events: none;
+            cursor: zoom-in;
             transition:
                 opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1),
                 transform 0.55s cubic-bezier(0.22, 1, 0.36, 1),
@@ -314,6 +317,20 @@
                 visibility 0s;
         }
 
+        .announcement-slide::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(
+                to top,
+                rgba(15, 23, 42, 0.82) 0%,
+                rgba(15, 23, 42, 0.22) 45%,
+                rgba(15, 23, 42, 0) 100%
+            );
+            pointer-events: none;
+            z-index: 1;
+        }
+
         .announcement-slide-bg {
             width: 100%;
             height: 100%;
@@ -321,12 +338,58 @@
             display: block;
         }
 
+        .slide-overlay-text {
+            position: absolute;
+            left: 28px;
+            bottom: 24px;
+            max-width: min(640px, calc(100% - 160px));
+            z-index: 2;
+            pointer-events: none;
+        }
+
+        .slide-caption-pill {
+            display: inline-block;
+            background: rgba(15, 23, 42, 0.78);
+            border-left: 3px solid var(--primary-neon);
+            color: #ffffff;
+            font-family: 'Prompt', sans-serif;
+            font-size: clamp(0.85rem, 1.35vw, 1.05rem);
+            font-weight: 500;
+            padding: 8px 16px;
+            letter-spacing: 0.3px;
+        }
+
+        .zoom-trigger-btn {
+            position: absolute;
+            right: 24px;
+            bottom: 24px;
+            z-index: 5;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 16px;
+            background: rgba(15, 23, 42, 0.82);
+            color: #ffffff;
+            border: 1px solid rgba(0, 255, 136, 0.55);
+            font-family: 'Prompt', sans-serif;
+            font-size: 0.85rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: 0.25s ease;
+        }
+
+        .zoom-trigger-btn:hover {
+            background: var(--ku-green);
+            color: var(--primary-neon);
+            border-color: var(--primary-neon);
+        }
+
         .carousel-btn {
             position: absolute;
             top: 50%;
             transform: translateY(-50%);
-            width: 44px;
-            height: 44px;
+            width: 50px;
+            height: 50px;
             background: rgba(255, 255, 255, 0.9);
             color: var(--text-dark);
             border: 1px solid #cbd5e1;
@@ -334,7 +397,7 @@
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 0.95rem;
+            font-size: 1rem;
             transition:
                 background-color 0.3s ease,
                 color 0.3s ease,
@@ -350,7 +413,7 @@
         }
 
         .carousel-btn.prev {
-            left: 16px;
+            left: 24px;
         }
 
         .carousel-btn.prev:hover {
@@ -358,7 +421,7 @@
         }
 
         .carousel-btn.next {
-            right: 16px;
+            right: 24px;
         }
 
         .carousel-btn.next:hover {
@@ -369,8 +432,8 @@
             display: flex;
             align-items: center;
             justify-content: space-between;
-            padding: 12px 20px;
-            background: rgba(255, 255, 255, 0.92);
+            padding: 12px 28px;
+            background: rgba(255, 255, 255, 0.94);
             border-top: 1px solid #e2e8f0;
             gap: 12px;
             flex-wrap: wrap;
@@ -387,10 +450,11 @@
             display: flex;
             gap: 8px;
             align-items: center;
+            flex-wrap: wrap;
         }
 
         .carousel-dot {
-            width: 22px;
+            width: 24px;
             height: 7px;
             background: #cbd5e1;
             border: none;
@@ -400,18 +464,115 @@
 
         .carousel-dot.active {
             background: var(--ku-green);
-            width: 38px;
+            width: 40px;
+        }
+
+        /* ========================= */
+        /* ✨ LIGHTBOX MODAL */
+        /* ========================= */
+        .lightbox-modal {
+            position: fixed;
+            inset: 0;
+            background: rgba(15, 23, 42, 0.92);
+            backdrop-filter: blur(8px);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 2000;
+            padding: 24px;
+        }
+
+        .lightbox-modal.is-open {
+            display: flex;
+        }
+
+        .lightbox-stage {
+            position: relative;
+            max-width: min(1280px, 95vw);
+            max-height: 88vh;
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .lightbox-img {
+            max-width: 100%;
+            max-height: 78vh;
+            width: auto;
+            height: auto;
+            object-fit: contain;
+            border: 1px solid rgba(0, 255, 136, 0.45);
+            background: #020617;
+        }
+
+        .lightbox-bar {
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            background: rgba(15, 23, 42, 0.95);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            padding: 10px 16px;
+            color: #ffffff;
+            font-family: 'Prompt', sans-serif;
+            font-size: 0.92rem;
+        }
+
+        .lightbox-controls {
+            display: flex;
+            gap: 8px;
+        }
+
+        .lightbox-btn {
+            background: rgba(255, 255, 255, 0.1);
+            color: #ffffff;
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            padding: 8px 14px;
+            cursor: pointer;
+            font-family: 'Prompt', sans-serif;
+            font-size: 0.85rem;
+            transition: 0.2s;
+        }
+
+        .lightbox-btn:hover {
+            background: var(--ku-green);
+            color: var(--primary-neon);
+            border-color: var(--primary-neon);
         }
 
         @media (max-width: 768px) {
+            .carousel-viewport {
+                max-height: none;
+            }
+            .slide-overlay-text {
+                left: 14px;
+                bottom: 14px;
+                max-width: calc(100% - 125px);
+            }
+            .slide-caption-pill {
+                font-size: 0.78rem;
+                padding: 6px 10px;
+            }
+            .zoom-trigger-btn {
+                right: 14px;
+                bottom: 14px;
+                padding: 8px 12px;
+                font-size: 0.78rem;
+            }
             .carousel-btn {
-                width: 34px;
-                height: 34px;
-                left: 8px;
+                width: 38px;
+                height: 38px;
+                left: 12px;
             }
             .carousel-btn.next {
                 left: auto;
-                right: 8px;
+                right: 12px;
+            }
+            .carousel-footer {
+                padding: 12px 16px;
             }
         }
 
@@ -738,11 +899,11 @@
             <div class="countdown-section">
 
                 <div class="countdown-project-label">
-                    วันสอบกลางภาค ภาคปลาย ปีการศึกษา 2569
+                    วันสอบไล่ ภาคต้น 2569
                 </div>
 
                 <div class="countdown-date-label">
-                    16 - 24 มกราคม 2570 | อย่าลืมอ่านหนังสือกันนะ!!!!
+                    19 - 30 ตุลาคม 2569 | อย่าลืมอ่านหนังสือกันนะ!!!!
                 </div>
 
                 <div class="countdown-grid">
@@ -775,37 +936,44 @@
 
     </header>
 
-    <!-- ✨ CAROUSEL แบนเนอร์ภาพ (16:9, 7 สไลด์ เลื่อนอัตโนมัติทุก 5 วินาที) ✨ -->
+    <!-- ✨ CAROUSEL แบนเนอร์ภาพขนาดเต็ม (16:9, โชว์ทุกสไลด์อัตโนมัติ, มีข้อความสั้น & กดขยายได้) ✨ -->
     <section class="carousel-wrap" aria-label="แบนเนอร์ประชาสัมพันธ์ชุมนุมฟาร์มนิสิต">
         <div class="carousel-box" id="carouselBox">
             <div class="carousel-viewport" id="carouselViewport">
 
-                <div class="announcement-slide is-active">
-                    <img class="announcement-slide-bg" src="0107.jpg" alt="แบนเนอร์ที่ 1">
+                <div class="announcement-slide is-active" data-caption="ระบบค้นหาตารางสอบ ภาคต้น 2569">
+                    <img class="announcement-slide-bg" src="ระบบตารางสอบ.png" alt="ระบบค้นหาตารางสอบ ภาคต้น 2569">
+                    <div class="slide-overlay-text">
+                        <span class="slide-caption-pill">ระบบค้นหาตารางสอบ ภาคต้น 2569</span>
+                    </div>
                 </div>
 
-                <div class="announcement-slide">
-                    <img class="announcement-slide-bg" src="0106.jpg" alt="แบนเนอร์ที่ 2">
+                <div class="announcement-slide" data-caption="กิจกรรมและโครงการชุมนุมฟาร์มนิสิต">
+                    <img class="announcement-slide-bg" src="slide2.jpg" alt="กิจกรรมและโครงการชุมนุมฟาร์มนิสิต">
+                    <div class="slide-overlay-text">
+                        <span class="slide-caption-pill">กิจกรรมและโครงการชุมนุมฟาร์มนิสิต</span>
+                    </div>
                 </div>
 
-                <div class="announcement-slide">
-                    <img class="announcement-slide-bg" src="0101.jpg" alt="แบนเนอร์ที่ 3">
+                <div class="announcement-slide" data-caption="การจัดการพื้นที่และห้องประชุม">
+                    <img class="announcement-slide-bg" src="slide3.jpg" alt="การจัดการพื้นที่และห้องประชุม">
+                    <div class="slide-overlay-text">
+                        <span class="slide-caption-pill">การจัดการพื้นที่และห้องประชุม</span>
+                    </div>
                 </div>
 
-                <div class="announcement-slide">
-                    <img class="announcement-slide-bg" src="0102.jpg" alt="แบนเนอร์ที่ 4">
+                <div class="announcement-slide" data-caption="แปลงเกษตรและนวัตกรรมสิ่งแวดล้อม">
+                    <img class="announcement-slide-bg" src="slide4.jpg" alt="แปลงเกษตรและนวัตกรรมสิ่งแวดล้อม">
+                    <div class="slide-overlay-text">
+                        <span class="slide-caption-pill">แปลงเกษตรและนวัตกรรมสิ่งแวดล้อม</span>
+                    </div>
                 </div>
 
-                <div class="announcement-slide">
-                    <img class="announcement-slide-bg" src="0103.jpg" alt="แบนเนอร์ที่ 5">
-                </div>
-
-                <div class="announcement-slide">
-                    <img class="announcement-slide-bg" src="0104.jpg" alt="แบนเนอร์ที่ 6">
-                </div>
-
-                <div class="announcement-slide">
-                    <img class="announcement-slide-bg" src="0105.jpg" alt="แบนเนอร์ที่ 7">
+                <div class="announcement-slide" data-caption="ประชาสัมพันธ์ข่าวสารประจำปี 2569">
+                    <img class="announcement-slide-bg" src="slide5.jpg" alt="ประชาสัมพันธ์ข่าวสารประจำปี 2569">
+                    <div class="slide-overlay-text">
+                        <span class="slide-caption-pill">ประชาสัมพันธ์ข่าวสารประจำปี 2569</span>
+                    </div>
                 </div>
 
             </div>
@@ -816,21 +984,37 @@
             <button type="button" class="carousel-btn next" id="nextSlide" aria-label="สไลด์ถัดไป">
                 <i class="fa-solid fa-chevron-right"></i>
             </button>
+            <button type="button" class="zoom-trigger-btn" id="zoomSlideBtn" aria-label="ขยายดูภาพ">
+                <i class="fa-solid fa-expand"></i> ขยายภาพ
+            </button>
 
             <div class="carousel-footer">
-                <div class="carousel-counter" id="carouselCounter">รายการที่ 1 / 7</div>
-                <div class="carousel-dots" id="carouselDots">
-                    <button type="button" class="carousel-dot active" data-index="0" aria-label="สไลด์ที่ 1"></button>
-                    <button type="button" class="carousel-dot" data-index="1" aria-label="สไลด์ที่ 2"></button>
-                    <button type="button" class="carousel-dot" data-index="2" aria-label="สไลด์ที่ 3"></button>
-                    <button type="button" class="carousel-dot" data-index="3" aria-label="สไลด์ที่ 4"></button>
-                    <button type="button" class="carousel-dot" data-index="4" aria-label="สไลด์ที่ 5"></button>
-                    <button type="button" class="carousel-dot" data-index="4" aria-label="สไลด์ที่ 6"></button>
-                    <button type="button" class="carousel-dot" data-index="4" aria-label="สไลด์ที่ 7"></button>
-                </div>
+                <div class="carousel-counter" id="carouselCounter">สไลด์ที่ 1 / 5</div>
+                <div class="carousel-dots" id="carouselDots"></div>
             </div>
         </div>
     </section>
+
+    <!-- ✨ LIGHTBOX ขยายภาพ ✨ -->
+    <div class="lightbox-modal" id="lightboxModal" role="dialog" aria-modal="true" aria-label="ดูภาพขนาดขยาย">
+        <div class="lightbox-stage">
+            <img class="lightbox-img" id="lightboxImg" src="" alt="">
+            <div class="lightbox-bar">
+                <span id="lightboxCaption"></span>
+                <div class="lightbox-controls">
+                    <button type="button" class="lightbox-btn" id="lightboxPrev" aria-label="ภาพก่อนหน้า">
+                        <i class="fa-solid fa-chevron-left"></i>
+                    </button>
+                    <button type="button" class="lightbox-btn" id="lightboxNext" aria-label="ภาพถัดไป">
+                        <i class="fa-solid fa-chevron-right"></i>
+                    </button>
+                    <button type="button" class="lightbox-btn" id="lightboxClose" aria-label="ปิดหน้าต่าง">
+                        <i class="fa-solid fa-xmark"></i> ปิด
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
 
     <div class="main-portal">
 
@@ -1007,7 +1191,7 @@
     <script>
         function startCountdown(){
 
-            const target = new Date("Jan 16, 2027 08:30:00").getTime();
+            const target = new Date("Oct 19, 2026 08:30:00").getTime();
 
             const timer = setInterval(()=>{
 
@@ -1030,7 +1214,7 @@
 
                     clearInterval(timer);
                     document.querySelector('.countdown-section').innerHTML = 
-                        "<div class='countdown-project-label'>ขอให้โชคดีในการสอบทุกคน ✌️</div>";
+                        "<div class='countdown-project-label'>ถึงเวลาสอบไล่แล้ว! ขอให้โชคดีในการสอบทุกคน ✌️</div>";
                 }
 
             }, 1000);
@@ -1038,18 +1222,56 @@
 
         startCountdown();
 
-        // Smooth Image Carousel (16:9, 5 slides max, auto-advance every 5 seconds)
+        // Full-Width Image Carousel (16:9, unlimited slides, auto 5s, caption + lightbox)
         (function initImageCarousel(){
             const AUTO_INTERVAL_MS = 5000;
             const box = document.getElementById('carouselBox');
-            const slides = Array.from(document.querySelectorAll('#carouselViewport .announcement-slide')).slice(0, 5);
+            const slides = Array.from(document.querySelectorAll('#carouselViewport .announcement-slide'));
             const prevBtn = document.getElementById('prevSlide');
             const nextBtn = document.getElementById('nextSlide');
-            const dots = Array.from(document.querySelectorAll('#carouselDots .carousel-dot'));
+            const zoomBtn = document.getElementById('zoomSlideBtn');
+            const dotsContainer = document.getElementById('carouselDots');
             const counterEl = document.getElementById('carouselCounter');
+
+            const modal = document.getElementById('lightboxModal');
+            const modalImg = document.getElementById('lightboxImg');
+            const modalCaption = document.getElementById('lightboxCaption');
+            const modalPrev = document.getElementById('lightboxPrev');
+            const modalNext = document.getElementById('lightboxNext');
+            const modalClose = document.getElementById('lightboxClose');
+
+            if (slides.length === 0) return;
 
             let currentIndex = 0;
             let timerId = null;
+
+            const dots = slides.map((_, i) => {
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = 'carousel-dot' + (i === 0 ? ' active' : '');
+                btn.setAttribute('aria-label', `สไลด์ที่ ${i + 1}`);
+                btn.addEventListener('click', () => {
+                    showSlide(i);
+                    startAutoPlay();
+                });
+                dotsContainer.appendChild(btn);
+                return btn;
+            });
+
+            function getSlideData(index){
+                const slide = slides[index];
+                const img = slide.querySelector('img');
+                const caption = slide.getAttribute('data-caption') || (img ? img.alt : '');
+                return { src: img ? img.src : '', alt: img ? img.alt : '', caption };
+            }
+
+            function syncLightbox(){
+                if (!modal.classList.contains('is-open')) return;
+                const data = getSlideData(currentIndex);
+                modalImg.src = data.src;
+                modalImg.alt = data.alt;
+                modalCaption.textContent = `${data.caption} (${currentIndex + 1}/${slides.length})`;
+            }
 
             function showSlide(index){
                 const total = slides.length;
@@ -1064,6 +1286,7 @@
                 });
 
                 counterEl.textContent = `สไลด์ที่ ${currentIndex + 1} / ${total}`;
+                syncLightbox();
             }
 
             function stopAutoPlay(){
@@ -1075,7 +1298,20 @@
 
             function startAutoPlay(){
                 stopAutoPlay();
-                timerId = setInterval(() => showSlide(currentIndex + 1), AUTO_INTERVAL_MS);
+                if (slides.length > 1 && !modal.classList.contains('is-open')) {
+                    timerId = setInterval(() => showSlide(currentIndex + 1), AUTO_INTERVAL_MS);
+                }
+            }
+
+            function openLightbox(){
+                stopAutoPlay();
+                modal.classList.add('is-open');
+                syncLightbox();
+            }
+
+            function closeLightbox(){
+                modal.classList.remove('is-open');
+                startAutoPlay();
             }
 
             prevBtn.addEventListener('click', () => {
@@ -1088,14 +1324,25 @@
                 startAutoPlay();
             });
 
-            dots.forEach((dot) => {
-                dot.addEventListener('click', () => {
-                    const idx = Number(dot.getAttribute('data-index'));
-                    if (!Number.isNaN(idx)) {
-                        showSlide(idx);
-                        startAutoPlay();
-                    }
-                });
+            zoomBtn.addEventListener('click', openLightbox);
+
+            slides.forEach((slide) => {
+                slide.addEventListener('click', openLightbox);
+            });
+
+            modalPrev.addEventListener('click', () => showSlide(currentIndex - 1));
+            modalNext.addEventListener('click', () => showSlide(currentIndex + 1));
+            modalClose.addEventListener('click', closeLightbox);
+
+            modal.addEventListener('click', (e) => {
+                if (e.target === modal) closeLightbox();
+            });
+
+            document.addEventListener('keydown', (e) => {
+                if (!modal.classList.contains('is-open')) return;
+                if (e.key === 'Escape') closeLightbox();
+                if (e.key === 'ArrowLeft') showSlide(currentIndex - 1);
+                if (e.key === 'ArrowRight') showSlide(currentIndex + 1);
             });
 
             box.addEventListener('mouseenter', stopAutoPlay);
@@ -1111,6 +1358,7 @@
                 }
             });
 
+            showSlide(0);
             startAutoPlay();
         })();
     </script>
