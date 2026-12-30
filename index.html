@@ -71,27 +71,19 @@
         }
 
         /* ========================= */
-        /* ✨ LOGIN BUTTON (ย้ายไปไว้แถบบนส่วนบริการเสริม) */
+        /* ✨ LOGIN BUTTON (แบบเดิม มุมขวาบน) */
         /* ========================= */
-        .extra-services-toolbar {
-            max-width: 1250px;
-            margin: 0 auto 16px;
-            padding: 0 20px;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 16px;
-            flex-wrap: wrap;
-            animation: fadeInUp 1s 0.9s both;
+        .login-btn-wrap {
+            position: absolute;
+            top: 25px;
+            right: 25px;
+            z-index: 999;
+            animation: fadeInDown 1s cubic-bezier(0.2,1,0.2,1);
         }
 
-        .extra-services-heading {
-            font-family: 'Prompt', sans-serif;
-            font-size: 0.9rem;
-            font-weight: 600;
-            letter-spacing: 1.5px;
-            color: #64748b;
-            text-transform: uppercase;
+        @keyframes fadeInDown {
+            from { opacity: 0; transform: translateY(-20px); filter: blur(5px); }
+            to { opacity: 1; transform: translateY(0); filter: blur(0); }
         }
 
         .login-btn {
@@ -99,33 +91,45 @@
             align-items: center;
             justify-content: center;
             gap: 10px;
-            padding: 10px 22px;
-            background: var(--text-dark);
-            border: 1px solid var(--text-dark);
-            color: #ffffff;
+            padding: 10px 24px;
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(0, 255, 136, 0.4);
+            color: var(--text-dark);
             font-family: 'Prompt', sans-serif;
             font-weight: 500;
-            font-size: 0.9rem;
+            font-size: 0.95rem;
             text-decoration: none;
-            transition: 0.35s cubic-bezier(0.2,1,0.2,1);
-            box-shadow: 0 6px 18px rgba(15, 23, 42, 0.08);
+            transition: 0.4s cubic-bezier(0.2,1,0.2,1);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
         }
 
         .login-btn:hover {
-            background: var(--ku-green);
+            background: var(--text-dark);
             color: var(--primary-neon);
-            border-color: var(--ku-green);
-            transform: translateY(-2px);
-            box-shadow: 0 12px 24px rgba(0, 102, 51, 0.18);
+            border-color: var(--text-dark);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
         }
 
         .login-btn i {
-            font-size: 1rem;
+            font-size: 1.1rem;
             transition: 0.3s;
         }
 
         .login-btn:hover i {
             transform: translateX(3px);
+        }
+
+        @media (max-width: 768px) {
+            .login-btn-wrap {
+                top: 15px;
+                right: 15px;
+            }
+            .login-btn {
+                padding: 8px 16px;
+                font-size: 0.85rem;
+            }
         }
 
         .hero-header{
@@ -581,7 +585,7 @@
         }
 
         /* ========================= */
-        /* ✨ MAIN PORTAL (คงเดิม 100%) */
+        /* ✨ MAIN PORTAL */
         /* ========================= */
 
         .main-portal{
@@ -799,7 +803,7 @@
         }
 
         /* ========================= */
-        /* ✨ EXTRA SERVICES CARDS (UI ใหม่) */
+        /* ✨ EXTRA SERVICES CARDS */
         /* ========================= */
 
         .extra-services{
@@ -977,7 +981,7 @@
         }
 
         /* ========================= */
-        /* ✨ MINI LOCATION MAP SECTION (สถานที่ด้านซ้าย / แผนที่จัตุรัสขยายเป็น 380px ด้านขวา) */
+        /* ✨ MINI LOCATION MAP SECTION */
         /* ========================= */
         .location-map-wrap{
             max-width: 1250px;
@@ -987,9 +991,6 @@
         }
 
         .location-map-card{
-            display: grid;
-            grid-template-columns: 1fr 380px;
-            align-items: stretch;
             background: rgba(255, 255, 255, 0.92);
             backdrop-filter: blur(10px);
             border: 1px solid #e2e8f0;
@@ -998,12 +999,14 @@
             overflow: hidden;
         }
 
-        .location-map-info{
+        .location-map-header{
             display: flex;
-            flex-direction: column;
+            align-items: center;
             justify-content: space-between;
-            gap: 18px;
-            padding: 28px 32px;
+            gap: 16px;
+            padding: 18px 24px;
+            border-bottom: 1px solid #e2e8f0;
+            flex-wrap: wrap;
         }
 
         .location-map-meta{
@@ -1013,46 +1016,45 @@
         }
 
         .location-map-icon{
-            width: 46px;
-            height: 46px;
+            width: 42px;
+            height: 42px;
             display: flex;
             align-items: center;
             justify-content: center;
             background: rgba(0, 102, 51, 0.08);
             border: 1px solid rgba(0, 102, 51, 0.2);
             color: var(--ku-green);
-            font-size: 1.25rem;
+            font-size: 1.15rem;
             flex-shrink: 0;
         }
 
         .location-map-title{
             font-family: 'Prompt', sans-serif;
-            font-size: 1.1rem;
+            font-size: 1rem;
             font-weight: 600;
             color: var(--text-dark);
-            line-height: 1.35;
+            line-height: 1.3;
         }
 
         .location-map-address{
             font-family: 'Prompt', sans-serif;
-            font-size: 0.9rem;
+            font-size: 0.84rem;
             color: #64748b;
             font-weight: 300;
-            margin-top: 6px;
+            margin-top: 2px;
         }
 
         .location-map-link{
             display: inline-flex;
             align-items: center;
-            align-self: flex-start;
             gap: 8px;
-            padding: 10px 18px;
+            padding: 9px 16px;
             background: #f8fafc;
             border: 1px solid #cbd5e1;
             color: var(--text-dark);
             text-decoration: none;
             font-family: 'Prompt', sans-serif;
-            font-size: 0.88rem;
+            font-size: 0.85rem;
             font-weight: 500;
             transition: all 0.25s ease;
         }
@@ -1065,11 +1067,9 @@
 
         .location-map-frame-wrap{
             position: relative;
-            width: 380px;
-            aspect-ratio: 1 / 1;
-            border-left: 1px solid #e2e8f0;
+            width: 100%;
+            height: 250px;
             background: #f1f5f9;
-            flex-shrink: 0;
         }
 
         .location-map-frame{
@@ -1090,15 +1090,8 @@
             .check-project-btn{
                 padding: 20px;
             }
-            .location-map-card{
-                grid-template-columns: 1fr;
-            }
             .location-map-frame-wrap{
-                width: 100%;
-                max-width: 420px;
-                margin: 0 24px 24px;
-                border-left: 0;
-                border: 1px solid #e2e8f0;
+                height: 220px;
             }
         }
 
@@ -1138,6 +1131,13 @@
 
     <div class="bg-blob"></div>
 
+    <!-- ✨ ปุ่มเข้าสู่ระบบ มุมขวาบน (แบบเดิม) ✨ -->
+    <div class="login-btn-wrap">
+        <a href="login.html" class="login-btn">
+            เข้าสู่ระบบ <i class="fa-solid fa-arrow-right-to-bracket"></i>
+        </a>
+    </div>
+
     <div class="header-glow"></div>
 
     <header class="hero-header">
@@ -1149,7 +1149,7 @@
             </div>
 
             <h1 class="main-title">
-                ชุมนุมฟาร์มนิสิต
+                ชุมนุมฟาร์มนิสิต ศษ.พ.
             </h1>
 
             <p style="
@@ -1165,11 +1165,11 @@
             <div class="countdown-section">
 
                 <div class="countdown-project-label">
-                    วันสอบไล่ ภาคต้น 2569
+                    วันสอบกลางภาค ภาคปลาย 2569
                 </div>
 
                 <div class="countdown-date-label">
-                    19 - 30 ตุลาคม 2569 | อย่าลืมอ่านหนังสือกันนะ!!!!
+                    16 - 24 มกราคม 2570 | อย่าลืมอ่านหนังสือกันนะ!!!!
                 </div>
 
                 <div class="countdown-grid">
@@ -1202,7 +1202,7 @@
 
     </header>
 
-    <!-- ✨ CAROUSEL แบนเนอร์ภาพ 16:9 (7 สไลด์, เลื่อนอัตโนมัติทุก 5 วินาที, พื้นหลังดำอ่อนๆ & ตัวหนังสือขนาดกลาง) ✨ -->
+    <!-- ✨ CAROUSEL แบนเนอร์ภาพ 16:9 (7 สไลด์, เลื่อนอัตโนมัติทุก 5 วินาที) ✨ -->
     <section class="carousel-wrap" aria-label="แบนเนอร์ประชาสัมพันธ์ชุมนุมฟาร์มนิสิต">
         <div class="carousel-box" id="carouselBox">
             <div class="carousel-viewport" id="carouselViewport">
@@ -1217,42 +1217,42 @@
                 <div class="announcement-slide" data-caption="กิจกรรมและโครงการชุมนุมฟาร์มนิสิต">
                     <img class="announcement-slide-bg" src="0106.jpg" alt="กิจกรรมและโครงการชุมนุมฟาร์มนิสิต">
                     <div class="slide-overlay-text">
-                        <span class="slide-caption-pill">กิจกรรมและโครงการชุมนุมฟาร์มนิสิต</span>
+                        <span class="slide-caption-pill">โครงการถ่ายทอดความรู้ทางเศรษฐกิจพอเพียงสู่โรงเรียน</span>
                     </div>
                 </div>
 
                 <div class="announcement-slide" data-caption="การจัดการพื้นที่และห้องประชุม">
                     <img class="announcement-slide-bg" src="0101.jpg" alt="การจัดการพื้นที่และห้องประชุม">
                     <div class="slide-overlay-text">
-                        <span class="slide-caption-pill">การจัดการพื้นที่และห้องประชุม</span>
+                        <span class="slide-caption-pill">ประกาศหน่วยกิจกรรมโครงการเกษตรน้องใหม่หัวใจ EDS</span>
                     </div>
                 </div>
 
                 <div class="announcement-slide" data-caption="แปลงเกษตรและนวัตกรรมสิ่งแวดล้อม">
                     <img class="announcement-slide-bg" src="0102.jpg" alt="แปลงเกษตรและนวัตกรรมสิ่งแวดล้อม">
                     <div class="slide-overlay-text">
-                        <span class="slide-caption-pill">แปลงเกษตรและนวัตกรรมสิ่งแวดล้อม</span>
+                        <span class="slide-caption-pill">ประกาศหน่วยกิจกรรมโครงการเกษตรน้องใหม่หัวใจ EDS</span>
                     </div>
                 </div>
 
                 <div class="announcement-slide" data-caption="ประชาสัมพันธ์ข่าวสารประจำปี 2569">
                     <img class="announcement-slide-bg" src="0103.jpg" alt="ประชาสัมพันธ์ข่าวสารประจำปี 2569">
                     <div class="slide-overlay-text">
-                        <span class="slide-caption-pill">ประชาสัมพันธ์ข่าวสารประจำปี 2569</span>
+                        <span class="slide-caption-pill">ประกาศหน่วยกิจกรรมโครงการเกษตรน้องใหม่หัวใจ EDS</span>
                     </div>
                 </div>
 
                 <div class="announcement-slide" data-caption="การเพาะเห็ดและปุ๋ยอินทรีย์คุณภาพสูง">
                     <img class="announcement-slide-bg" src="0104.jpg" alt="การเพาะเห็ดและปุ๋ยอินทรีย์คุณภาพสูง">
                     <div class="slide-overlay-text">
-                        <span class="slide-caption-pill">การเพาะเห็ดและปุ๋ยอินทรีย์คุณภาพสูง</span>
+                        <span class="slide-caption-pill">รายชื่อนิสิตชั้นปีที่ 1-2 จำแนกตามโครงการ</span>
                     </div>
                 </div>
 
                 <div class="announcement-slide" data-caption="เครือข่ายนิสิตเกษตรและสิ่งแวดล้อมศึกษา">
                     <img class="announcement-slide-bg" src="0105.jpg" alt="เครือข่ายนิสิตเกษตรและสิ่งแวดล้อมศึกษา">
                     <div class="slide-overlay-text">
-                        <span class="slide-caption-pill">เครือข่ายนิสิตเกษตรและสิ่งแวดล้อมศึกษา</span>
+                        <span class="slide-caption-pill">ไลน์กลุ่มแต่ละโครงการ</span>
                     </div>
                 </div>
 
@@ -1296,7 +1296,7 @@
         </div>
     </div>
 
-    <!-- ✨ MAIN PORTAL (คงเดิม) ✨ -->
+    <!-- ✨ MAIN PORTAL ✨ -->
     <div class="main-portal">
 
         <a href="people.html" class="card">
@@ -1358,7 +1358,7 @@
 
     </div>
 
-    <!-- ✨ ปุ่มตรวจสอบรายชื่อการเลือกโครงการ (ไว้ที่เดิม) ✨ -->
+    <!-- ✨ ปุ่มตรวจสอบรายชื่อการเลือกโครงการ ✨ -->
     <div class="check-project-wrap">
         <a href="https://script.google.com/macros/s/AKfycbyEHy1WcjXy-JSmdio4EqbUjDv-KIBfPB7JfayGtRgg2SX0gdRT68_uRpRoUZ5eRs7EoA/exec"
            class="check-project-btn">
@@ -1380,15 +1380,7 @@
         </a>
     </div>
 
-    <!-- ✨ แถบบนของบริการเสริม + ปุ่มเข้าสู่ระบบ ✨ -->
-    <div class="extra-services-toolbar">
-        <span class="extra-services-heading">บริการเสริมและระบบจัดการ</span>
-        <a href="login.html" class="login-btn">
-            เข้าสู่ระบบ <i class="fa-solid fa-arrow-right-to-bracket"></i>
-        </a>
-    </div>
-
-    <!-- ✨ EXTRA SERVICES CARDS (UI ใหม่) ✨ -->
+    <!-- ✨ EXTRA SERVICES CARDS ✨ -->
     <div class="extra-services">
 
         <a href="academic-calendar.html" class="mini-card">
@@ -1479,16 +1471,16 @@
 
     </div>
 
-    <!-- ✨ แผนที่กรอบจัตุรัสด้านขวา (ขยายเป็น 380px) / รายละเอียดสถานที่ด้านซ้าย ✨ -->
+    <!-- ✨ แผนที่ขนาดเล็ก: ที่อยู่ชุมนุมฟาร์มนิสิต ✨ -->
     <section class="location-map-wrap" aria-label="ที่อยู่ชุมนุมฟาร์มนิสิต">
         <div class="location-map-card">
-            <div class="location-map-info">
+            <div class="location-map-header">
                 <div class="location-map-meta">
                     <div class="location-map-icon">
                         <i class="fa-solid fa-location-dot"></i>
                     </div>
                     <div>
-                        <div class="location-map-title">ที่อยู่ชุมนุมฟาร์มนิสิต — ฟาร์มภาควิชาการพัฒนาทรัพยากรมนุษย์และชุมชน</div>
+                        <div class="location-map-title">ที่อยู่ชุมนุมฟาร์มนิสิต (ฟาร์มภาควิชาการพัฒนาทรัพยากรมนุษย์และชุมชน) มหาวิทยาลัยเกษตรศาสตร์ วิทยาเขตกำแพงแสน อ.กำแพงแสน จ.นครปฐม </div>
                         <div class="location-map-address">2XJJ+MQ2 ตำบล กำแพงแสน อำเภอกำแพงแสน นครปฐม 73140</div>
                     </div>
                 </div>
@@ -1518,7 +1510,7 @@
     <script>
         function startCountdown(){
 
-            const target = new Date("Oct 19, 2026 08:30:00").getTime();
+            const target = new Date("Jan 16, 2027 08:30:00").getTime();
 
             const timer = setInterval(()=>{
 
@@ -1541,7 +1533,7 @@
 
                     clearInterval(timer);
                     document.querySelector('.countdown-section').innerHTML = 
-                        "<div class='countdown-project-label'>ถึงเวลาสอบไล่แล้ว! ขอให้โชคดีในการสอบทุกคน ✌️</div>";
+                        "<div class='countdown-project-label'>ขอให้โชคดีในการสอบทุกคน ✌️</div>";
                 }
 
             }, 1000);
