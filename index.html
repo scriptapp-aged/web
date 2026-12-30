@@ -258,13 +258,13 @@
         }
 
         /* ========================= */
-        /* ✨ FULL-WIDTH IMAGE CAROUSEL (16:9, UNLIMITED SLIDES, AUTO 5s) */
+        /* ✨ CONTAINED 16:9 IMAGE CAROUSEL (UNLIMITED SLIDES, AUTO 5s) */
         /* ========================= */
         .carousel-wrap {
             width: 100%;
-            max-width: none;
+            max-width: 1250px;
             margin: 20px auto 64px auto;
-            padding: 0;
+            padding: 0 20px;
             animation: fadeInUp 1.2s 0.6s both;
         }
 
@@ -273,7 +273,7 @@
             width: 100%;
             background: rgba(255, 255, 255, 0.78);
             backdrop-filter: blur(12px);
-            border-top: 1px solid rgba(226, 232, 240, 0.95);
+            border: 1px solid rgba(226, 232, 240, 0.95);
             border-bottom: 3px solid var(--ku-green);
             box-shadow: 0 12px 35px rgba(0, 0, 0, 0.04);
             overflow: hidden;
@@ -339,9 +339,9 @@
 
         .slide-overlay-text {
             position: absolute;
-            left: 28px;
-            bottom: 24px;
-            max-width: min(640px, calc(100% - 64px));
+            left: 24px;
+            bottom: 20px;
+            max-width: min(640px, calc(100% - 48px));
             z-index: 2;
             pointer-events: none;
         }
@@ -360,18 +360,18 @@
 
         .zoom-trigger-btn {
             position: absolute;
-            top: 20px;
-            right: 20px;
+            top: 18px;
+            right: 18px;
             z-index: 5;
-            width: 44px;
-            height: 44px;
+            width: 42px;
+            height: 42px;
             display: inline-flex;
             align-items: center;
             justify-content: center;
             background: rgba(15, 23, 42, 0.82);
             color: #ffffff;
             border: 1px solid rgba(0, 255, 136, 0.55);
-            font-size: 1rem;
+            font-size: 0.95rem;
             cursor: pointer;
             transition: 0.25s ease;
         }
@@ -386,8 +386,8 @@
             position: absolute;
             top: 50%;
             transform: translateY(-50%);
-            width: 50px;
-            height: 50px;
+            width: 46px;
+            height: 46px;
             background: rgba(255, 255, 255, 0.9);
             color: var(--text-dark);
             border: 1px solid #cbd5e1;
@@ -411,7 +411,7 @@
         }
 
         .carousel-btn.prev {
-            left: 24px;
+            left: 18px;
         }
 
         .carousel-btn.prev:hover {
@@ -419,7 +419,7 @@
         }
 
         .carousel-btn.next {
-            right: 24px;
+            right: 18px;
         }
 
         .carousel-btn.next:hover {
@@ -430,7 +430,7 @@
             display: flex;
             align-items: center;
             justify-content: space-between;
-            padding: 12px 28px;
+            padding: 12px 22px;
             background: rgba(255, 255, 255, 0.94);
             border-top: 1px solid #e2e8f0;
             gap: 12px;
@@ -932,7 +932,7 @@
 
     </header>
 
-    <!-- ✨ CAROUSEL แบนเนอร์ภาพ 16:9 (โชว์ทุกสไลด์อัตโนมัติ, มีข้อความสั้น & สัญลักษณ์ขยายมุมขวาบน) ✨ -->
+    <!-- ✨ CAROUSEL แบนเนอร์ภาพ 16:9 (กรอบพอดีหน้าเว็บ, โชว์ทุกสไลด์อัตโนมัติ, มีข้อความสั้น & สัญลักษณ์ขยายมุมขวาบน) ✨ -->
     <section class="carousel-wrap" aria-label="แบนเนอร์ประชาสัมพันธ์ชุมนุมฟาร์มนิสิต">
         <div class="carousel-box" id="carouselBox">
             <div class="carousel-viewport" id="carouselViewport">
@@ -1218,7 +1218,7 @@
 
         startCountdown();
 
-        // Full-Width Image Carousel (16:9, unlimited slides, auto 5s, caption + lightbox)
+        // Contained 16:9 Image Carousel (unlimited slides, auto 5s, caption + lightbox)
         (function initImageCarousel(){
             const AUTO_INTERVAL_MS = 5000;
             const box = document.getElementById('carouselBox');
