@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="th" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>เส้นทางการดำเนินงานของชุมนุมฟาร์มนิสิต ปีการศึกษา 2569</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Kanit, Sarabun & Mali/Mitr for bold display -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600;700;800;900&family=Sarabun:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Sarabun', 'sans-serif'],
+                        display: ['Kanit', 'sans-serif'],
+                    },
+                    colors: {
+                        ku: {
+                            DEFAULT: '#006837',
+                            dark: '#004d29',
+                            light: '#e6f4ec',
+                            accent: '#76b82a',
+                        },
+                        navy: '#0f172a'
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #ffffff;
+            background-image: radial-gradient(#e2e8f0 1.25px, transparent 1.25px);
+            background-size: 24px 24px;
+            color: #0f172a;
+        }
+        /* เส้นแกนกลางของ Timeline */
+        .timeline-line {
+            background: linear-gradient(to bottom, #006837, #76b82a, #004d29);
+        }
+        /* แอนิเมชันเมื่อปรากฏ */
+        .fade-in-up {
+            animation: fadeInUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+            opacity: 0;
+            transform: translateY(20px);
+        }
+        @keyframes fadeInUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        .countdown-box {
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.06), 0 8px 10px -6px rgba(0, 0, 0, 0.04);
+            border-bottom: 3px solid #006837;
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-ku-light selection:text-ku-dark min-h-screen flex flex-col">
+
+    <!-- Top Right Login Button (ตามแบบตัวอย่าง) -->
+    <div class="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 flex justify-end">
+        <button onclick="openLoginModal()" class="inline-flex items-center space-x-2 px-5 py-2.5 bg-white border border-slate-200 rounded-md shadow-sm hover:shadow-md hover:border-ku text-slate-800 font-display text-sm font-semibold transition-all">
+            <span>เข้าสู่ระบบ</span>
+            <i class="fa-solid fa-right-to-bracket text-ku"></i>
+        </button>
+    </div>
+
+    <!-- Hero Section (สไตล์ตามภาพตัวอย่าง) -->
+    <header class="pt-10 pb-12 sm:pt-14 sm:pb-16 px-4 sm:px-6 lg:px-8 text-center">
+        <div class="max-w-4xl mx-auto">
+            <!-- Top Badge -->
+            <div class="inline-block bg-slate-50/90 border border-slate-200/80 px-5 py-2 rounded-sm mb-6 shadow-xs">
+                <span class="font-display text-xs sm:text-sm font-bold tracking-[0.18em] text-ku uppercase">
+                    Kasetsart University Kamphaeng Saen Campus
+                </span>
+            </div>
+
+            <!-- Main Bold Title -->
+            <h1 class="font-display text-3xl sm:text-5xl lg:text-6xl font-black text-navy tracking-tight leading-tight mb-3">
+                เส้นทางการดำเนินงานของชุมนุมฟาร์มนิสิต ปีการศึกษา 2569
+            </h1>
+
+            <!-- Subtitle -->
+            <p class="font-display text-xs sm:text-sm font-medium tracking-[0.22em] text-slate-500 uppercase mb-10">
+                Faculty of Education and Development Sciences
+            </p>
+
+            <!-- Countdown Header -->
+            <div class="mb-6">
+                <h2 class="font-display text-lg sm:text-xl font-bold text-ku mb-1">
+                    วันสอบกลางภาค ภาคปลาย 2569
+                </h2>
+                <p class="text-sm sm:text-base text-slate-500 font-medium">
+                    16 - 24 มกราคม 2570 | อย่าลืมอ่านหนังสือกันนะ!!!!
+                </p>
+            </div>
+
+            <!-- Live Countdown Boxes -->
+            <div class="flex flex-wrap justify-center gap-3 sm:gap-4 mb-12">
+                <div class="countdown-box bg-white w-20 sm:w-24 py-4 rounded-sm flex flex-col items-center justify-center">
+                    <span id="cd-days" class="font-display text-3xl sm:text-4xl font-black text-navy leading-none">15</span>
+                    <span class="font-display text-[10px] sm:text-xs font-bold tracking-widest text-slate-400 mt-2 uppercase">Days</span>
+                </div>
+                <div class="countdown-box bg-white w-20 sm:w-24 py-4 rounded-sm flex flex-col items-center justify-center">
+                    <span id="cd-hours" class="font-display text-3xl sm:text-4xl font-black text-navy leading-none">16</span>
+                    <span class="font-display text-[10px] sm:text-xs font-bold tracking-widest text-slate-400 mt-2 uppercase">Hours</span>
+                </div>
+                <div class="countdown-box bg-white w-20 sm:w-24 py-4 rounded-sm flex flex-col items-center justify-center">
+                    <span id="cd-mins" class="font-display text-3xl sm:text-4xl font-black text-navy leading-none">43</span>
+                    <span class="font-display text-[10px] sm:text-xs font-bold tracking-widest text-slate-400 mt-2 uppercase">Mins</span>
+                </div>
+                <div class="countdown-box bg-white w-20 sm:w-24 py-4 rounded-sm flex flex-col items-center justify-center">
+                    <span id="cd-secs" class="font-display text-3xl sm:text-4xl font-black text-navy leading-none">09</span>
+                    <span class="font-display text-[10px] sm:text-xs font-bold tracking-widest text-slate-400 mt-2 uppercase">Secs</span>
+                </div>
+            </div>
+
+            <!-- Featured Banner Card (จำลองแบนเนอร์โครงการด้านล่างเหมือนในภาพ) -->
+            <div class="relative max-w-4xl mx-auto rounded-2xl overflow-hidden shadow-xl border border-slate-200 bg-gradient-to-r from-sky-400 via-sky-300 to-emerald-400 p-6 sm:p-10 text-left">
+                <!-- Expand icon button top right -->
+                <button onclick="document.getElementById('roadmap').scrollIntoView({behavior: 'smooth'})" class="absolute top-4 right-4 w-9 h-9 rounded-lg bg-slate-900/70 hover:bg-slate-900 text-white flex items-center justify-center transition-colors" title="เลื่อนลงไปดูเส้นทางการดำเนินงาน">
+                    <i class="fa-solid fa-expand text-sm"></i>
+                </button>
+                <div class="flex flex-wrap items-center gap-3 mb-4">
+                    <span class="px-3 py-1 bg-ku text-white font-display font-bold text-xs rounded-md shadow-sm">KU</span>
+                    <span class="px-3 py-1 bg-white/90 text-slate-800 font-display font-semibold text-xs rounded-md shadow-sm">คณะศึกษาศาสตร์และพัฒนศาสตร์</span>
+                </div>
+                <h3 class="font-display text-3xl sm:text-4xl font-black text-white drop-shadow-md mb-2">
+                    เส้นทางการดำเนินงาน ปีการศึกษา 2569
+                </h3>
+                <p class="text-white/95 font-display text-sm sm:text-base max-w-xl drop-shadow-sm mb-5">
+                    "ปลูกปัญญา สร้างนวัตกรรม สืบสานวิถีเกษตรยั่งยืน" ติดตาม 6 ก้าวสำคัญของชุมนุมฟาร์มนิสิต ศษ.พ. ตลอดทั้งปีการศึกษา
+                </p>
+                <a href="#roadmap" class="inline-flex items-center space-x-2 px-5 py-2.5 bg-ku hover:bg-ku-dark text-white font-display font-semibold text-sm rounded-xl shadow-md transition-all">
+                    <span>ดูรายละเอียด Timeline</span>
+                    <i class="fa-solid fa-arrow-down"></i>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Roadmap Section -->
+    <main id="roadmap" class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-24 flex-1 w-full">
+        
+        <div class="text-center mb-10">
+            <h2 class="font-display text-2xl sm:text-3xl font-bold text-navy mb-2">Roadmap ชุมนุมฟาร์มนิสิต 2569</h2>
+            <p class="text-slate-500 text-sm sm:text-base">เลือกดูแผนการดำเนินงานแยกตามภาคการศึกษา</p>
+        </div>
+
+        <!-- Filter Tabs -->
+        <div class="flex flex-wrap items-center justify-center gap-2 sm:gap-3 mb-12">
+            <button onclick="filterTimeline('all')" id="btn-all" class="filter-btn active px-5 py-2.5 rounded-full font-display text-sm font-medium transition-all bg-ku text-white shadow-md">
+                <i class="fa-solid fa-layer-group mr-1.5"></i> ทั้งหมดตลอดปี
+            </button>
+            <button onclick="filterTimeline('sem1')" id="btn-sem1" class="filter-btn px-5 py-2.5 rounded-full font-display text-sm font-medium transition-all bg-white text-slate-600 border border-slate-200 hover:border-ku hover:text-ku">
+                <i class="fa-solid fa-sun mr-1.5 text-amber-500"></i> ภาคการศึกษาต้น (มิ.ย. - ต.ค.)
+            </button>
+            <button onclick="filterTimeline('sem2')" id="btn-sem2" class="filter-btn px-5 py-2.5 rounded-full font-display text-sm font-medium transition-all bg-white text-slate-600 border border-slate-200 hover:border-ku hover:text-ku">
+                <i class="fa-solid fa-cloud-sun mr-1.5 text-sky-500"></i> ภาคการศึกษาปลาย (พ.ย. - พ.ค.)
+            </button>
+        </div>
+
+        <!-- Timeline Container -->
+        <div class="relative">
+            <!-- Vertical Line (Desktop: center, Mobile: left) -->
+            <div class="timeline-line absolute left-5 md:left-1/2 transform md:-translate-x-1/2 top-0 bottom-0 w-1.5 rounded-full opacity-25"></div>
+
+            <!-- Timeline Items Container (Rendered via JS) -->
+            <div id="timeline-items" class="space-y-10 md:space-y-14"></div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer id="contact" class="bg-white border-t border-slate-200 py-8 px-4 sm:px-6 lg:px-8">
+        <div class="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
+            <div>
+                <h5 class="font-display font-bold text-navy text-base">ชุมนุมฟาร์มนิสิต ศษ.พ.</h5>
+                <p class="text-xs text-slate-500">คณะศึกษาศาสตร์และพัฒนศาสตร์ มหาวิทยาลัยเกษตรศาสตร์ วิทยาเขตกำแพงแสน</p>
+            </div>
+            <div class="flex items-center space-x-3">
+                <a href="javascript:void(0)" onclick="showToast('คัดลอกลิงก์ Facebook ชุมนุมฟาร์มนิสิต ศษ.พ. แล้ว')" class="w-9 h-9 rounded-full bg-slate-100 text-slate-600 hover:bg-ku hover:text-white flex items-center justify-center transition-colors">
+                    <i class="fa-brands fa-facebook-f text-sm"></i>
+                </a>
+                <a href="javascript:void(0)" onclick="showToast('คัดลอกช่องทาง Instagram ชุมนุมฟาร์มนิสิต ศษ.พ. แล้ว')" class="w-9 h-9 rounded-full bg-slate-100 text-slate-600 hover:bg-ku hover:text-white flex items-center justify-center transition-colors">
+                    <i class="fa-brands fa-instagram text-sm"></i>
+                </a>
+                <a href="javascript:void(0)" onclick="showToast('คัดลอกอีเมลติดต่อชุมนุมแล้ว')" class="w-9 h-9 rounded-full bg-slate-100 text-slate-600 hover:bg-ku hover:text-white flex items-center justify-center transition-colors">
+                    <i class="fa-solid fa-envelope text-sm"></i>
+                </a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Detail Modal -->
+    <div id="detailModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm">
+        <div class="bg-white rounded-2xl max-w-lg w-full shadow-2xl overflow-hidden border border-slate-100">
+            <div id="modalHeader" class="p-6 text-white relative">
+                <button onclick="closeModal()" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-black/20 hover:bg-black/30 flex items-center justify-center text-white transition-colors">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+                <div id="modalBadge" class="inline-block px-3 py-1 rounded-full bg-white/20 text-xs font-display font-medium mb-2"></div>
+                <h3 id="modalTitle" class="font-display text-2xl font-bold leading-snug"></h3>
+            </div>
+            <div class="p-6 space-y-4">
+                <div>
+                    <h4 class="text-xs font-display font-semibold text-slate-400 uppercase tracking-wider mb-1">รายละเอียดกิจกรรม</h4>
+                    <p id="modalDesc" class="text-slate-700 text-sm leading-relaxed"></p>
+                </div>
+                <div>
+                    <h4 class="text-xs font-display font-semibold text-slate-400 uppercase tracking-wider mb-2">กิจกรรมสำคัญ (Key Activities)</h4>
+                    <ul id="modalList" class="space-y-2 text-sm text-slate-700"></ul>
+                </div>
+                <div class="pt-4 border-t border-slate-100 flex items-center justify-between gap-2 flex-wrap">
+                    <span id="modalOutput" class="text-xs font-medium text-ku bg-ku-light px-3 py-1.5 rounded-lg border border-ku/20"></span>
+                    <button onclick="closeModal()" class="px-5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-display text-sm font-medium transition-colors">
+                        ปิดหน้าต่าง
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Login Modal -->
+    <div id="loginModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm">
+        <div class="bg-white rounded-2xl max-w-sm w-full shadow-2xl p-6 border border-slate-100 relative">
+            <button onclick="closeLoginModal()" class="absolute top-4 right-4 text-slate-400 hover:text-slate-700">
+                <i class="fa-solid fa-xmark text-lg"></i>
+            </button>
+            <div class="text-center mb-6">
+                <div class="w-12 h-12 rounded-xl bg-ku-light text-ku flex items-center justify-center mx-auto mb-3 text-xl">
+                    <i class="fa-solid fa-user-lock"></i>
+                </div>
+                <h3 class="font-display text-xl font-bold text-navy">เข้าสู่ระบบสมาชิก</h3>
+                <p class="text-xs text-slate-500 mt-1">สำหรับคณะกรรมการและสมาชิกชุมนุมฟาร์มนิสิต ศษ.พ.</p>
+            </div>
+            <form onsubmit="handleLogin(event)" class="space-y-4">
+                <div>
+                    <label class="block text-xs font-display font-medium text-slate-700 mb-1">รหัสนิสิต / ชื่อผู้ใช้</label>
+                    <input type="text" required placeholder="เช่น 6940XXXXXX" class="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:border-ku">
+                </div>
+                <div>
+                    <label class="block text-xs font-display font-medium text-slate-700 mb-1">รหัสผ่าน</label>
+                    <input type="password" required placeholder="••••••••" class="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:border-ku">
+                </div>
+                <button type="submit" class="w-full py-2.5 bg-ku hover:bg-ku-dark text-white font-display font-semibold text-sm rounded-xl transition-colors shadow-sm">
+                    เข้าสู่ระบบ
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Custom Toast Notification -->
+    <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 hidden bg-navy text-white px-5 py-3 rounded-xl shadow-xl text-sm font-display flex items-center space-x-2">
+        <i class="fa-solid fa-circle-check text-ku-accent"></i>
+        <span id="toastText">ดำเนินการเรียบร้อย</span>
+    </div>
+
+    <script>
+        // ระบบนับถอยหลังสู่วันสอบกลางภาค ภาคปลาย 2569 (16 มกราคม 2570 เวลา 08:30 น.)
+        const targetDate = new Date('2027-01-16T08:30:00+07:00').getTime();
+
+        function updateCountdown() {
+            const now = new Date().getTime();
+            const distance = targetDate - now;
+
+            if (distance < 0) {
+                document.getElementById('cd-days').textContent = '00';
+                document.getElementById('cd-hours').textContent = '00';
+                document.getElementById('cd-mins').textContent = '00';
+                document.getElementById('cd-secs').textContent = '00';
+                return;
+            }
+
+            const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+            document.getElementById('cd-days').textContent = String(days).padStart(2, '0');
+            document.getElementById('cd-hours').textContent = String(hours).padStart(2, '0');
+            document.getElementById('cd-mins').textContent = String(minutes).padStart(2, '0');
+            document.getElementById('cd-secs').textContent = String(seconds).padStart(2, '0');
+        }
+        updateCountdown();
+        setInterval(updateCountdown, 1000);
+
+        // ข้อมูลเส้นทางการดำเนินงาน ปีการศึกษา 2569
+        const roadmapData = [
+            {
+                id: 1,
+                semester: 'sem1',
+                phase: 'ระยะที่ 1: เตรียมความพร้อม',
+                period: 'มิถุนายน – กรกฎาคม 2569',
+                title: 'ต้อนรับสมาชิกใหม่ & ปฐมนิเทศฟาร์ม',
+                summary: 'เปิดรับสมัครนิสิตรุ่นใหม่ ประชุมวางแผนยุทธศาสตร์ และเตรียมพื้นที่แปลงเกษตรอินทรีย์',
+                icon: 'fa-solid fa-door-open',
+                colorClass: 'from-ku to-emerald-700',
+                badgeColor: 'bg-ku-light text-ku-dark',
+                activities: [
+                    'กิจกรรมออกบูธเปิดรับสมัครสมาชิกใหม่ (Club Fair 2569)',
+                    'ประชุมใหญ่สามัญเลือกตั้งคณะกรรมการและแบ่งฝ่ายงาน',
+                    'ลงพื้นที่ Big Cleaning และปรับปรุงสภาพดินแปลงปลูก',
+                    'อบรมพื้นฐานความปลอดภัยและหลักการเกษตรอินทรีย์'
+                ],
+                output: 'ได้สมาชิกใหม่พร้อมแผนปฏิบัติการประจำปี'
+            },
+            {
+                id: 2,
+                semester: 'sem1',
+                phase: 'ระยะที่ 2: เพาะปลูก & พัฒนาระบบ',
+                period: 'สิงหาคม – กันยายน 2569',
+                title: 'ลงแปลงเพาะกล้า & Smart Farm Workshop',
+                summary: 'เริ่มต้นฤดูเพาะปลูกผักสลัดและพืชผักสวนครัว พร้อมติดตั้งระบบรดน้ำอัตโนมัติเบื้องต้น',
+                icon: 'fa-solid fa-sprout',
+                colorClass: 'from-emerald-600 to-teal-700',
+                badgeColor: 'bg-emerald-50 text-emerald-800',
+                activities: [
+                    'Workshop การปรุงดินปลูกและการทำน้ำหมักชีวภาพ',
+                    'ลงเมล็ดพันธุ์ผักสลัดอินทรีย์ (กรีนโอ๊ค, เรดโอ๊ค, คอส)',
+                    'กิจกรรมบูรณาการติดตั้งระบบน้ำหยดและเซนเซอร์วัดความชื้น',
+                    'จัดตารางเวรดูแลรดน้ำและบันทึกการเจริญเติบโต'
+                ],
+                output: 'แปลงทดลอง Smart Farm พร้อมใช้งานจริง'
+            },
+            {
+                id: 3,
+                semester: 'sem1',
+                phase: 'ระยะที่ 3: เก็บเกี่ยว & แปรรูป',
+                period: 'ตุลาคม 2569',
+                title: 'Farm Market ครั้งที่ 1 & สรุปผลภาคต้น',
+                summary: 'เก็บเกี่ยวผลผลิตรอบแรก จัดจำหน่ายในมหาวิทยาลัย และประเมินผลการดำเนินงานภาคเรียนต้น',
+                icon: 'fa-solid fa-store',
+                colorClass: 'from-amber-500 to-orange-600',
+                badgeColor: 'bg-amber-50 text-amber-800',
+                activities: [
+                    'เก็บเกี่ยวและคัดเกรดผักอินทรีย์ปลอดสารพิษ',
+                    'เปิดตลาดนัด "Farm-to-Campus Market ครั้งที่ 1"',
+                    'Workshop การแปรรูปผลผลิตทางการเกษตรเบื้องต้น',
+                    'ประชุมถอดบทเรียนและสรุปงบประมาณภาคการศึกษาต้น'
+                ],
+                output: 'สร้างรายได้หมุนเวียนและประสบการณ์การตลาด'
+            },
+            {
+                id: 4,
+                semester: 'sem2',
+                phase: 'ระยะที่ 4: บริการวิชาการ & ชุมชน',
+                period: 'พฤศจิกายน – ธันวาคม 2569',
+                title: 'ฟาร์มนิสิตอาสา ปันสุขสู่ชุมชน',
+                summary: 'ออกค่ายอาสาถ่ายทอดองค์ความรู้เกษตรอินทรีย์ การเพาะเห็ด และทำปุ๋ยหมักให้กับชุมชนรอบรั้วมหาวิทยาลัย',
+                icon: 'fa-solid fa-hand-holding-heart',
+                colorClass: 'from-sky-600 to-blue-700',
+                badgeColor: 'bg-sky-50 text-sky-800',
+                activities: [
+                    'โครงการค่ายเกษตรอาสาพัฒนาโรงเรียนชุมชน',
+                    'มอบเมล็ดพันธุ์และก้อนเชื้อเห็ดนางฟ้าให้ครัวเรือนต้นแบบ',
+                    'กิจกรรมศึกษาดูงานศูนย์เรียนรู้เกษตรทฤษฎีใหม่',
+                    'กิจกรรมสัมพันธ์สานสายใยพี่น้องชาวฟาร์มนิสิต'
+                ],
+                output: 'เครือข่ายความร่วมมือกับชุมชนและโรงเรียน'
+            },
+            {
+                id: 5,
+                semester: 'sem2',
+                phase: 'ระยะที่ 5: นิทรรศการ & เปิดบ้าน',
+                period: 'มกราคม – มีนาคม 2570',
+                title: 'เกษตรกำแพงแสนแฟร์ & Open House',
+                summary: 'ร่วมจัดแสดงนิทรรศการนวัตกรรมเกษตรในงานวันเกษตรแฟร์และงาน Open House ของคณะ',
+                icon: 'fa-solid fa-award',
+                colorClass: 'from-ku to-ku-dark',
+                badgeColor: 'bg-ku-light text-ku-dark',
+                activities: [
+                    'จัดแสดงนิทรรศการ "เกษตรรุ่นใหม่หัวใจยั่งยืน"',
+                    'เปิดพื้นที่ให้ผู้สนใจทดลองเพาะต้นอ่อนทานตะวันกลับบ้าน',
+                    'จำหน่ายผลผลิตรอบใหญ่ (ผักสลัด, เห็ด, ผลิตภัณฑ์แปรรูป)',
+                    'เสวนาแลกเปลี่ยนประสบการณ์กับศิษย์เก่าและเกษตรกรต้นแบบ'
+                ],
+                output: 'เผยแพร่ภาพลักษณ์และนวัตกรรมของชุมนุมสู่สาธารณะ'
+            },
+            {
+                id: 6,
+                semester: 'sem2',
+                phase: 'ระยะที่ 6: ส่งต่อ & ประเมินผล',
+                period: 'เมษายน – พฤษภาคม 2570',
+                title: 'สรุปโครงการ & ส่งมอบงานรุ่นต่อไป',
+                summary: 'จัดทำรายงานสรุปผลประจำปีการศึกษา 2569 ดูแลแปลงช่วงปิดภาคเรียน และส่งมอบงานให้คณะกรรมการรุ่นปี 2570',
+                icon: 'fa-solid fa-flag-checkered',
+                colorClass: 'from-slate-700 to-navy',
+                badgeColor: 'bg-slate-100 text-slate-800',
+                activities: [
+                    'จัดทำรายงานสรุปผลโครงการและบัญชีรายรับ-รายจ่ายประจำปี',
+                    'คืนสภาพแปลงและปรับปรุงอุปกรณ์เครื่องมือการเกษตร',
+                    'พิธีขอบคุณสมาชิกและมอบเกียรติบัตรผู้บำเพ็ญประโยชน์',
+                    'ส่งมอบงานและองค์ความรู้ให้คณะกรรมการบริหารชุดใหม่ (ปี 2570)'
+                ],
+                output: 'คลังข้อมูลและการส่งต่ออย่างยั่งยืนสู่ปีการศึกษา 2570'
+            }
+        ];
+
+        const container = document.getElementById('timeline-items');
+
+        function renderTimeline(filter = 'all') {
+            container.innerHTML = '';
+            const filteredData = filter === 'all' 
+                ? roadmapData 
+                : roadmapData.filter(item => item.semester === filter);
+
+            filteredData.forEach((item, index) => {
+                const isEven = index % 2 === 0;
+                const delay = index * 90;
+
+                const html = `
+                    <div class="relative flex flex-col md:flex-row items-start md:items-center fade-in-up" style="animation-delay: ${delay}ms">
+                        <div class="absolute left-5 md:left-1/2 transform -translate-x-1/2 w-10 h-10 rounded-full bg-gradient-to-br ${item.colorClass} text-white flex items-center justify-center shadow-md border-4 border-white z-10 mt-1 md:mt-0">
+                            <i class="${item.icon} text-sm"></i>
+                        </div>
+
+                        <div class="w-full md:w-1/2 pl-14 md:pl-0 ${isEven ? 'md:pr-12 md:text-right' : 'md:ml-auto md:pl-12 md:text-left'}">
+                            <div onclick="openModal(${item.id})" class="group bg-white rounded-xl p-6 shadow-sm hover:shadow-lg border border-slate-200 hover:border-ku transition-all duration-300 cursor-pointer relative overflow-hidden">
+                                <div class="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r ${item.colorClass}"></div>
+                                
+                                <div class="flex flex-wrap items-center gap-2 mb-3 ${isEven ? 'md:justify-end' : 'md:justify-start'}">
+                                    <span class="px-3 py-1 rounded-full text-xs font-display font-semibold ${item.badgeColor}">
+                                        ${item.period}
+                                    </span>
+                                    <span class="text-xs font-display text-slate-400 font-medium">${item.phase}</span>
+                                </div>
+
+                                <h3 class="font-display text-xl font-bold text-navy group-hover:text-ku transition-colors mb-2">
+                                    ${item.title}
+                                </h3>
+                                <p class="text-sm text-slate-600 leading-relaxed mb-4">
+                                    ${item.summary}
+                                </p>
+
+                                <div class="inline-flex items-center text-xs font-display font-semibold text-ku">
+                                    <span>คลิกดูรายละเอียดกิจกรรม</span>
+                                    <i class="fa-solid fa-arrow-right ml-1.5 transform group-hover:translate-x-1 transition-transform"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+                container.insertAdjacentHTML('beforeend', html);
+            });
+        }
+
+        function filterTimeline(filter) {
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                btn.classList.remove('bg-ku', 'text-white', 'shadow-md');
+                btn.classList.add('bg-white', 'text-slate-600', 'border', 'border-slate-200');
+            });
+            const activeBtn = document.getElementById(`btn-${filter}`);
+            activeBtn.classList.remove('bg-white', 'text-slate-600', 'border', 'border-slate-200');
+            activeBtn.classList.add('bg-ku', 'text-white', 'shadow-md');
+            renderTimeline(filter);
+        }
+
+        function openModal(id) {
+            const item = roadmapData.find(x => x.id === id);
+            if (!item) return;
+            document.getElementById('modalHeader').className = `p-6 text-white relative bg-gradient-to-br ${item.colorClass}`;
+            document.getElementById('modalBadge').textContent = `${item.phase} • ${item.period}`;
+            document.getElementById('modalTitle').textContent = item.title;
+            document.getElementById('modalDesc').textContent = item.summary;
+            document.getElementById('modalOutput').innerHTML = `<i class="fa-solid fa-circle-check mr-1"></i> ${item.output}`;
+            document.getElementById('modalList').innerHTML = item.activities.map(act => `
+                <li class="flex items-start space-x-2.5">
+                    <i class="fa-solid fa-leaf text-ku mt-1 text-xs"></i>
+                    <span>${act}</span>
+                </li>
+            `).join('');
+            document.getElementById('detailModal').classList.remove('hidden');
+            document.getElementById('detailModal').classList.add('flex');
+        }
+
+        function closeModal() {
+            document.getElementById('detailModal').classList.add('hidden');
+            document.getElementById('detailModal').classList.remove('flex');
+        }
+
+        function openLoginModal() {
+            document.getElementById('loginModal').classList.remove('hidden');
+            document.getElementById('loginModal').classList.add('flex');
+        }
+
+        function closeLoginModal() {
+            document.getElementById('loginModal').classList.add('hidden');
+            document.getElementById('loginModal').classList.remove('flex');
+        }
+
+        function handleLogin(e) {
+            e.preventDefault();
+            closeLoginModal();
+            showToast('เข้าสู่ระบบสำเร็จ (โหมดสาธิต)');
+        }
+
+        document.getElementById('detailModal').addEventListener('click', (e) => {
+            if (e.target.id === 'detailModal') closeModal();
+        });
+        document.getElementById('loginModal').addEventListener('click', (e) => {
+            if (e.target.id === 'loginModal') closeLoginModal();
+        });
+
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toastText').textContent = msg;
+            toast.classList.remove('hidden');
+            setTimeout(() => toast.classList.add('hidden'), 3000);
+        }
+
+        renderTimeline('all');
+    </script>
+</body>
+</html>
