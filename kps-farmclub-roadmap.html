@@ -6,7 +6,7 @@
     <title>เส้นทางการดำเนินงานของชุมนุมฟาร์มนิสิต ปีการศึกษา 2569</title>
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Google Fonts: Kanit, Sarabun & Mali/Mitr for bold display -->
+    <!-- Google Fonts: Kanit & Sarabun -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600;700;800;900&family=Sarabun:wght@300;400;500;600&display=swap" rel="stylesheet">
@@ -45,7 +45,18 @@
         .timeline-line {
             background: linear-gradient(to bottom, #006837, #76b82a, #004d29);
         }
-        /* แอนิเมชันสลับซ้าย-ขวาแบบไว (Fast Alternating Slide) */
+        /* สไตล์การ์ด Roadmap */
+        .roadmap-card {
+            background: rgba(255, 255, 255, 0.96);
+            backdrop-filter: blur(8px);
+            box-shadow: 0 10px 30px -10px rgba(15, 23, 42, 0.08);
+            transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.25s ease, border-color 0.25s ease;
+        }
+        .roadmap-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 20px 35px -12px rgba(0, 104, 55, 0.16);
+        }
+        /* แอนิเมชันสลับซ้าย-ขวาแบบไว */
         .slide-in-left {
             animation: slideInLeft 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
             opacity: 0;
@@ -68,56 +79,14 @@
                 transform: translateX(0);
             }
         }
-        .countdown-box {
-            transform: translateY(20px);
-        }
-        @keyframes fadeInUp {
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
     </style>
 </head>
 <body class="antialiased selection:bg-ku-light selection:text-ku-dark min-h-screen flex flex-col">
 
-    <!-- Hero Section (ปรับดีไซน์ชื่อระบบใหม่ให้ทันสมัยขึ้น ไม่มีปุ่มเข้าสู่ระบบ) -->
-    <header class="relative pt-14 pb-12 sm:pt-20 sm:pb-16 px-4 sm:px-6 lg:px-8 text-center overflow-hidden">
-        <!-- แสงฟุ้งตกแต่งพื้นหลังบางๆ -->
-        <div class="pointer-events-none absolute -top-24 left-1/2 -translate-x-1/2 w-[38rem] h-[18rem] bg-gradient-to-r from-ku/10 via-ku-accent/15 to-sky-400/10 blur-3xl rounded-full"></div>
-
+    <!-- Header Section: เหลือไว้เฉพาะกรอบแบนเนอร์สีฟ้า -->
+    <header class="relative pt-10 pb-10 sm:pt-14 sm:pb-12 px-4 sm:px-6 lg:px-8 text-center">
         <div class="relative max-w-4xl mx-auto">
-            <!-- Top Badge -->
-            <div class="inline-flex items-center gap-2 bg-white/90 border border-ku/20 px-4 py-1.5 rounded-full mb-7 shadow-sm">
-                <span class="w-2 h-2 rounded-full bg-ku animate-pulse"></span>
-                <span class="font-display text-xs sm:text-sm font-semibold tracking-[0.14em] text-ku uppercase">
-                    Kasetsart University Kamphaeng Saen Campus
-                </span>
-            </div>
-
-            <!-- Main Bold Title (Modern Gradient Accent) -->
-            <h1 class="font-display text-3xl sm:text-5xl lg:text-6xl font-black text-navy tracking-tight leading-[1.2] mb-4">
-                เส้นทางการดำเนินงานของ
-                <span class="block mt-1 bg-gradient-to-r from-ku via-emerald-600 to-ku-accent bg-clip-text text-transparent">
-                    ชุมนุมฟาร์มนิสิต ปีการศึกษา 2569
-                </span>
-            </h1>
-
-            <!-- Decorative Divider -->
-            <div class="flex items-center justify-center gap-3 my-5">
-                <span class="h-px w-12 bg-slate-200"></span>
-                <i class="fa-solid fa-seedling text-ku text-sm"></i>
-                <span class="h-px w-12 bg-slate-200"></span>
-            </div>
-
-            <!-- Subtitle -->
-            <p class="font-display text-xs sm:text-sm font-medium tracking-[0.22em] text-slate-500 uppercase mb-10">
-                Faculty of Education and Development Sciences
-            </p>
-
-            <!-- Featured Banner Card (จำลองแบนเนอร์โครงการด้านล่างเหมือนในภาพ) -->
             <div class="relative max-w-4xl mx-auto rounded-2xl overflow-hidden shadow-xl border border-slate-200 bg-gradient-to-r from-sky-400 via-sky-300 to-emerald-400 p-6 sm:p-10 text-left">
-                <!-- Expand icon button top right -->
                 <button onclick="document.getElementById('roadmap').scrollIntoView({behavior: 'smooth'})" class="absolute top-4 right-4 w-9 h-9 rounded-lg bg-slate-900/70 hover:bg-slate-900 text-white flex items-center justify-center transition-colors" title="เลื่อนลงไปดูเส้นทางการดำเนินงาน">
                     <i class="fa-solid fa-expand text-sm"></i>
                 </button>
@@ -125,11 +94,11 @@
                     <span class="px-3 py-1 bg-ku text-white font-display font-bold text-xs rounded-md shadow-sm">KU</span>
                     <span class="px-3 py-1 bg-white/90 text-slate-800 font-display font-semibold text-xs rounded-md shadow-sm">คณะศึกษาศาสตร์และพัฒนศาสตร์</span>
                 </div>
-                <h3 class="font-display text-3xl sm:text-4xl font-black text-white drop-shadow-md mb-2">
+                <h1 class="font-display text-3xl sm:text-4xl font-black text-white drop-shadow-md mb-2">
                     เส้นทางการดำเนินงาน ปีการศึกษา 2569
-                </h3>
+                </h1>
                 <p class="text-white/95 font-display text-sm sm:text-base max-w-xl drop-shadow-sm mb-5">
-                    "ปลูกปัญญา สร้างนวัตกรรม สืบสานวิถีเกษตรยั่งยืน" ติดตาม 10 ก้าวสำคัญของชุมนุมฟาร์มนิสิต ศษ.พ. ตลอดทั้งปีการศึกษา
+                    "ปลูกปัญญา สร้างนวัตกรรม สืบสานวิถีเกษตรยั่งยืน" ติดตามก้าวสำคัญของชุมนุมฟาร์มนิสิต ศษ.พ. ปีการศึกษา 2569
                 </p>
                 <a href="#roadmap" class="inline-flex items-center space-x-2 px-5 py-2.5 bg-ku hover:bg-ku-dark text-white font-display font-semibold text-sm rounded-xl shadow-md transition-all">
                     <span>ดูรายละเอียด Timeline</span>
@@ -139,14 +108,13 @@
         </div>
     </header>
 
-    <!-- Main Roadmap Section (เอาหัวข้อ Roadmap และปุ่มกรองออก) -->
+    <!-- Main Roadmap Section -->
     <main id="roadmap" class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 pb-24 flex-1 w-full">
-        <!-- Timeline Container -->
         <div class="relative">
-            <!-- Vertical Line (Desktop: center, Mobile: left) -->
+            <!-- Vertical Line -->
             <div class="timeline-line absolute left-5 md:left-1/2 transform md:-translate-x-1/2 top-4 bottom-4 w-1 rounded-full opacity-40"></div>
 
-            <!-- Timeline Items Container (Rendered via JS) -->
+            <!-- Timeline Items Container -->
             <div id="timeline-items" class="space-y-10 md:space-y-16"></div>
         </div>
     </main>
@@ -188,7 +156,7 @@
                     <p id="modalDesc" class="text-slate-700 text-sm leading-relaxed"></p>
                 </div>
                 <div>
-                    <h4 class="text-xs font-display font-semibold text-slate-400 uppercase tracking-wider mb-2">กิจกรรมสำคัญ (Key Activities)</h4>
+                    <h4 class="text-xs font-display font-semibold text-slate-400 uppercase tracking-wider mb-2">กำหนดการและสถานที่</h4>
                     <ul id="modalList" class="space-y-2 text-sm text-slate-700"></ul>
                 </div>
                 <div class="pt-4 border-t border-slate-100 flex items-center justify-between gap-2 flex-wrap">
@@ -212,183 +180,32 @@
         const roadmapData = [
             {
                 id: 1,
-                semester: 'sem1',
-                phase: 'เส้นทางที่ 1: เตรียมความพร้อม',
-                period: 'มิถุนายน 2569',
-                title: 'ต้อนรับสมาชิกใหม่ & ปฐมนิเทศฟาร์ม',
-                summary: 'เปิดรับสมัครนิสิตรุ่นใหม่ ประชุมวางแผนยุทธศาสตร์ และเลือกตั้งคณะกรรมการบริหารชุดใหม่',
-                icon: 'fa-solid fa-door-open',
+                phase: 'แต่งตั้งคณะกรรมการ',
+                period: '26 มีนาคม 2569',
+                title: 'แต่งตั้งคณะกรรมการสโมสรนิสิตคณะศึกษาศาสตร์และพัฒนศาสตร์ ปีการศึกษา 2569 (ชุมนุมฟาร์มนิสิต)',
+                summary: 'แต่งตั้งคณะกรรมการสโมสรนิสิตคณะศึกษาศาสตร์และพัฒนศาสตร์ ปีการศึกษา 2569 (ชุมนุมฟาร์มนิสิต)',
+                icon: 'fa-solid fa-award',
                 colorClass: 'from-ku to-emerald-700',
                 badgeColor: 'bg-ku-light text-ku-dark',
                 activities: [
-                    'กิจกรรมออกบูธเปิดรับสมัครสมาชิกใหม่ (Club Fair 2569)',
-                    'ประชุมใหญ่สามัญเลือกตั้งคณะกรรมการและแบ่งฝ่ายงาน',
-                    'ปฐมนิเทศแนะนำพื้นที่แปลงเกษตรอินทรีย์และกฎความปลอดภัย',
-                    'จัดตั้งกลุ่มปฏิบัติการย่อยประจำแปลงปลูก'
+                    '26 มีนาคม 2569 แต่งตั้งคณะกรรมการสโมสรนิสิตคณะศึกษาศาสตร์และพัฒนศาสตร์ ปีการศึกษา 2569 (ชุมนุมฟาร์มนิสิต)'
                 ],
-                output: 'ได้สมาชิกใหม่พร้อมแผนปฏิบัติการประจำปี'
+                output: 'คณะกรรมการชุมนุมฟาร์มนิสิต ปีการศึกษา 2569'
             },
             {
                 id: 2,
-                semester: 'sem1',
-                phase: 'เส้นทางที่ 2: ปรับปรุงพื้นที่',
-                period: 'กรกฎาคม 2569',
-                title: 'Big Cleaning & ปรับปรุงดินแปลงปลูก',
-                summary: 'ลงพื้นที่พัฒนาแปลงเกษตร กำจัดวัชพืช หมักปุ๋ยอินทรีย์ และวางผังระบบแปลงปลูกประจำปี',
-                icon: 'fa-solid fa-trowel',
-                colorClass: 'from-lime-600 to-emerald-700',
-                badgeColor: 'bg-lime-50 text-lime-800',
-                activities: [
-                    'กิจกรรม Big Cleaning Day ทำความสะอาดโรงเรือนและลานกิจกรรม',
-                    'Workshop การปรุงดินปลูกและการทำน้ำหมักชีวภาพ (EM)',
-                    'วางผังแปลงปลูกผักอินทรีย์และแปลงพืชสมุนไพร',
-                    'ตรวจซ่อมแซมเครื่องมือและอุปกรณ์การเกษตร'
-                ],
-                output: 'พื้นที่แปลงปลูกและปุ๋ยอินทรีย์พร้อมสำหรับเพาะปลูก'
-            },
-            {
-                id: 3,
-                semester: 'sem1',
-                phase: 'เส้นทางที่ 3: เริ่มเพาะปลูก',
-                period: 'สิงหาคม 2569',
-                title: 'ลงแปลงเพาะกล้า & โรงเรือนผักสลัด',
-                summary: 'เริ่มต้นฤดูเพาะปลูกผักสลัดและพืชผักสวนครัวอินทรีย์รุ่นแรก พร้อมจัดตารางเวรดูแล',
-                icon: 'fa-solid fa-seedling',
+                phase: 'โครงการสัมนา',
+                period: '27-29 มีนาคม 2569',
+                title: 'โครงการสัมนากิจการนิสิตและผู้นำนิสิต คณะศึกษาศาสตร์และพัฒนศาสตร์ ปีการศึกษา 2569',
+                summary: '27 มีนาคม 2569 ณ ห้องสัมนา คณะศึกษาศาสตร์และพัฒนศาสตร์<br>28-29 มีนาคม 2569 ณ Talay Hotel and Villa Cha-am จังหวัดเพชรบุรี',
+                icon: 'fa-solid fa-users',
                 colorClass: 'from-emerald-600 to-teal-700',
                 badgeColor: 'bg-emerald-50 text-emerald-800',
                 activities: [
-                    'เพาะเมล็ดพันธุ์ผักสลัดอินทรีย์ (กรีนโอ๊ค, เรดโอ๊ค, คอส)',
-                    'ย้ายกล้าลงแปลงปลูกและคลุมดินด้วยฟางข้าว',
-                    'จัดตารางเวรนิสิตรดน้ำและบำรุงรักษาประจำวัน',
-                    'บันทึกข้อมูลการเจริญเติบโตและตรวจโรคพืชเบื้องต้น'
+                    '27 มีนาคม 2569 ณ ห้องสัมนา คณะศึกษาศาสตร์และพัฒนศาสตร์',
+                    '28-29 มีนาคม 2569 ณ Talay Hotel and Villa Cha-am จังหวัดเพชรบุรี'
                 ],
-                output: 'แปลงผักสลัดอินทรีย์รุ่นแรกเติบโตแข็งแรง'
-            },
-            {
-                id: 4,
-                semester: 'sem1',
-                phase: 'เส้นทางที่ 4: นวัตกรรมเกษตร',
-                period: 'กันยายน 2569',
-                title: 'Smart Farm & ระบบน้ำอัตโนมัติ',
-                summary: 'บูรณาการเทคโนโลยีทางการเกษตร ติดตั้งระบบรดน้ำหยดและเซนเซอร์วัดความชื้นในดิน',
-                icon: 'fa-solid fa-microchip',
-                colorClass: 'from-teal-600 to-cyan-700',
-                badgeColor: 'bg-teal-50 text-teal-800',
-                activities: [
-                    'อบรมเชิงปฏิบัติการ IoT สำหรับการเกษตรเบื้องต้น',
-                    'ติดตั้งระบบน้ำหยดและเครื่องตั้งเวลารดน้ำอัตโนมัติ',
-                    'ทดลองเก็บข้อมูลความชื้นและอุณหภูมิในโรงเรือน',
-                    'พัฒนาสื่อการเรียนรู้การเกษตรสมัยใหม่'
-                ],
-                output: 'แปลงทดลอง Smart Farm พร้อมใช้งานจริง'
-            },
-            {
-                id: 5,
-                semester: 'sem1',
-                phase: 'เส้นทางที่ 5: เก็บเกี่ยว & การตลาด',
-                period: 'ตุลาคม 2569',
-                title: 'Farm Market ครั้งที่ 1 & สรุปภาคต้น',
-                summary: 'เก็บเกี่ยวผลผลิตรอบแรก จัดจำหน่ายในมหาวิทยาลัย และประเมินผลการดำเนินงานภาคเรียนต้น',
-                icon: 'fa-solid fa-store',
-                colorClass: 'from-amber-500 to-orange-600',
-                badgeColor: 'bg-amber-50 text-amber-800',
-                activities: [
-                    'เก็บเกี่ยวและคัดเกรดผักอินทรีย์ปลอดสารพิษ',
-                    'เปิดตลาดนัด "Farm-to-Campus Market ครั้งที่ 1"',
-                    'Workshop การแปรรูปผลผลิตทางการเกษตรเบื้องต้น',
-                    'ประชุมถอดบทเรียนและสรุปงบประมาณภาคการศึกษาต้น'
-                ],
-                output: 'สร้างรายได้หมุนเวียนและประสบการณ์การตลาด'
-            },
-            {
-                id: 6,
-                semester: 'sem2',
-                phase: 'เส้นทางที่ 6: บริการวิชาการ',
-                period: 'พฤศจิกายน 2569',
-                title: 'ฟาร์มนิสิตอาสา ปันสุขสู่ชุมชน',
-                summary: 'ออกค่ายอาสาถ่ายทอดองค์ความรู้เกษตรอินทรีย์ การเพาะเห็ด และทำปุ๋ยหมักให้กับชุมชนรอบมหาวิทยาลัย',
-                icon: 'fa-solid fa-hand-holding-heart',
-                colorClass: 'from-sky-600 to-blue-700',
-                badgeColor: 'bg-sky-50 text-sky-800',
-                activities: [
-                    'โครงการค่ายเกษตรอาสาพัฒนาโรงเรียนชุมชน',
-                    'มอบเมล็ดพันธุ์และก้อนเชื้อเห็ดนางฟ้าให้ครัวเรือนต้นแบบ',
-                    'สอนการทำแปลงผักสวนครัวพื้นที่จำกัด',
-                    'สร้างเครือข่ายแลกเปลี่ยนความรู้กับปราชญ์ชาวบ้าน'
-                ],
-                output: 'เครือข่ายความร่วมมือกับชุมชนและโรงเรียน'
-            },
-            {
-                id: 7,
-                semester: 'sem2',
-                phase: 'เส้นทางที่ 7: ทัศนศึกษา & สานสัมพันธ์',
-                period: 'ธันวาคม 2569',
-                title: 'ศึกษาดูงานศูนย์เรียนรู้ & สานสายใย',
-                summary: 'พานิสิตศึกษาดูงานเกษตรทฤษฎีใหม่และฟาร์มต้นแบบ พร้อมกิจกรรมกระชับความสัมพันธ์ในชุมนุม',
-                icon: 'fa-solid fa-bus',
-                colorClass: 'from-indigo-600 to-blue-800',
-                badgeColor: 'bg-indigo-50 text-indigo-800',
-                activities: [
-                    'ศึกษาดูงานศูนย์เรียนรู้เกษตรทฤษฎีใหม่และฟาร์มเกษตรอินทรีย์',
-                    'กิจกรรม Workshop แลกเปลี่ยนแนวคิดเกษตรกรรุ่นใหม่',
-                    'กิจกรรมสัมพันธ์ "สานสายใยพี่น้องชาวฟาร์มนิสิต"',
-                    'วางแผนเตรียมงานนิทรรศการประจำปี'
-                ],
-                output: 'ได้แรงบันดาลใจและความสามัคคีในองค์กร'
-            },
-            {
-                id: 8,
-                semester: 'sem2',
-                phase: 'เส้นทางที่ 8: นิทรรศการ & เปิดบ้าน',
-                period: 'มกราคม – กุมภาพันธ์ 2570',
-                title: 'เกษตรกำแพงแสนแฟร์ & Open House',
-                summary: 'ร่วมจัดแสดงนิทรรศการนวัตกรรมเกษตรในงานวันเกษตรแฟร์และงานเปิดบ้านคณะศึกษาศาสตร์ฯ',
-                icon: 'fa-solid fa-award',
-                colorClass: 'from-ku to-ku-dark',
-                badgeColor: 'bg-ku-light text-ku-dark',
-                activities: [
-                    'จัดแสดงนิทรรศการ "เกษตรรุ่นใหม่หัวใจยั่งยืน"',
-                    'เปิดพื้นที่ให้นักเรียนและผู้สนใจทดลองเพาะต้นอ่อนทานตะวัน',
-                    'จำหน่ายผลผลิตรอบใหญ่ (ผักสลัด, เห็ด, ผลิตภัณฑ์แปรรูป)',
-                    'เสวนาแลกเปลี่ยนประสบการณ์กับศิษย์เก่าและเกษตรกรต้นแบบ'
-                ],
-                output: 'เผยแพร่ภาพลักษณ์และนวัตกรรมของชุมนุมสู่สาธารณะ'
-            },
-            {
-                id: 9,
-                semester: 'sem2',
-                phase: 'เส้นทางที่ 9: แปรรูป & ตลาดนัดรอบสอง',
-                period: 'มีนาคม 2570',
-                title: 'Farm Market ครั้งที่ 2 & พัฒนาผลิตภัณฑ์',
-                summary: 'ต่อยอดผลผลิตทางการเกษตรสู่ผลิตภัณฑ์แปรรูปที่มีมูลค่าเพิ่ม และจัดจำหน่ายในเทศกาลส่งท้ายปี',
-                icon: 'fa-solid fa-basket-shopping',
-                colorClass: 'from-purple-600 to-fuchsia-700',
-                badgeColor: 'bg-purple-50 text-purple-800',
-                activities: [
-                    'แปรรูปผักและสมุนไพร (เช่น น้ำสลัดโฮมเมด, ชาสมุนไพร)',
-                    'ออกแบบบรรจุภัณฑ์ที่เป็นมิตรต่อสิ่งแวดล้อม (Eco-Packaging)',
-                    'เปิดบูธ "Farm Market ครั้งที่ 2" ประจำภาคการศึกษาปลาย',
-                    'สรุปผลกำไรเพื่อเป็นทุนหมุนเวียนและทุนการศึกษา'
-                ],
-                output: 'ผลิตภัณฑ์ต้นแบบของชุมนุมและรายได้สมทบกองทุน'
-            },
-            {
-                id: 10,
-                semester: 'sem2',
-                phase: 'เส้นทางที่ 10: ส่งต่อ & ประเมินผล',
-                period: 'เมษายน – พฤษภาคม 2570',
-                title: 'สรุปโครงการ & ส่งมอบงานรุ่นต่อไป',
-                summary: 'จัดทำรายงานสรุปผลประจำปีการศึกษา 2569 คืนสภาพแปลง และส่งมอบงานให้คณะกรรมการรุ่นปี 2570',
-                icon: 'fa-solid fa-flag-checkered',
-                colorClass: 'from-slate-700 to-navy',
-                badgeColor: 'bg-slate-100 text-slate-800',
-                activities: [
-                    'จัดทำรายงานสรุปผลโครงการและบัญชีรายรับ-รายจ่ายประจำปี',
-                    'คืนสภาพแปลงและปรับปรุงอุปกรณ์เครื่องมือการเกษตร',
-                    'พิธีขอบคุณสมาชิกและมอบเกียรติบัตรผู้บำเพ็ญประโยชน์',
-                    'ส่งมอบงานและองค์ความรู้ให้คณะกรรมการบริหารชุดใหม่ (ปี 2570)'
-                ],
-                output: 'คลังข้อมูลและการส่งต่ออย่างยั่งยืนสู่ปีการศึกษา 2570'
+                output: 'สัมนากิจการนิสิตและผู้นำนิสิต ปีการศึกษา 2569'
             }
         ];
 
@@ -399,7 +216,7 @@
 
             roadmapData.forEach((item, index) => {
                 const isEven = index % 2 === 0;
-                const delay = index * 35; // ไวขึ้นเพื่อให้สลับซ้าย-ขวาต่อเนื่องทันใจ
+                const delay = index * 35;
                 const stepNumber = String(item.id).padStart(2, '0');
                 const animClass = isEven ? 'slide-in-left' : 'slide-in-right';
 
@@ -421,13 +238,13 @@
 
                                 <div class="relative z-10">
                                     <div class="flex flex-wrap items-center gap-2 mb-3 ${isEven ? 'md:justify-end' : 'md:justify-start'}">
-                                        <span class="px-3 py-1 rounded-full text-xs font-display font-semibold ${item.badgeColor} shadow-xs">
+                                        <span class="px-3 py-1 rounded-full text-xs font-display font-semibold ${item.badgeColor}">
                                             <i class="fa-regular fa-calendar mr-1"></i>${item.period}
                                         </span>
-                                        <span class="text-xs font-display text-slate-400 font-semibold tracking-wide uppercase">${item.phase}</span>
+                                        <span class="text-xs font-display text-slate-400 font-semibold tracking-wide">${item.phase}</span>
                                     </div>
 
-                                    <h3 class="font-display text-xl sm:text-2xl font-bold text-navy group-hover:text-ku transition-colors mb-2.5">
+                                    <h3 class="font-display text-lg sm:text-xl font-bold text-navy group-hover:text-ku transition-colors mb-2.5 leading-snug">
                                         ${item.title}
                                     </h3>
                                     <p class="text-sm text-slate-600 leading-relaxed mb-5">
@@ -435,7 +252,7 @@
                                     </p>
 
                                     <div class="inline-flex items-center px-3.5 py-1.5 rounded-full bg-slate-50 group-hover:bg-ku group-hover:text-white text-xs font-display font-semibold text-ku transition-all">
-                                        <span>ดูรายละเอียดกิจกรรม</span>
+                                        <span>ดูรายละเอียด</span>
                                         <i class="fa-solid fa-arrow-right ml-1.5 transform group-hover:translate-x-1 transition-transform"></i>
                                     </div>
                                 </div>
@@ -453,7 +270,7 @@
             document.getElementById('modalHeader').className = `p-6 text-white relative bg-gradient-to-br ${item.colorClass}`;
             document.getElementById('modalBadge').textContent = `${item.phase} • ${item.period}`;
             document.getElementById('modalTitle').textContent = item.title;
-            document.getElementById('modalDesc').textContent = item.summary;
+            document.getElementById('modalDesc').innerHTML = item.summary;
             document.getElementById('modalOutput').innerHTML = `<i class="fa-solid fa-circle-check mr-1"></i> ${item.output}`;
             document.getElementById('modalList').innerHTML = item.activities.map(act => `
                 <li class="flex items-start space-x-2.5">
