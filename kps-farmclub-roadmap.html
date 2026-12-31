@@ -192,6 +192,21 @@
                     <ul id="modalList" class="space-y-2 text-sm text-slate-700"></ul>
                 </div>
                 <div class="pt-4 border-t border-slate-100 flex items-center justify-between gap-2 flex-wrap">
+                    <span id="modalOutput" class="text-xs font-display font-medium text-ku-dark bg-ku-light px-3 py-1.5 rounded-full"></span>
+                    <button onclick="closeModal()" class="px-4 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 text-sm font-display font-medium rounded-xl transition-colors">
+                        ปิดหน้าต่าง
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 hidden bg-slate-900 text-white px-5 py-3 rounded-full shadow-xl flex items-center gap-2 text-sm font-display">
+        <i class="fa-solid fa-circle-check text-ku-accent"></i>
+        <span id="toastText"></span>
+    </div>
+
     <script>
         // ข้อมูลเส้นทางการดำเนินงาน ปีการศึกษา 2569
         const roadmapData = [
@@ -384,11 +399,8 @@
 
             roadmapData.forEach((item, index) => {
                 const isEven = index % 2 === 0;
-                const delay = index * 100;
-                const stepNumber = String(item.id).padStart(2, '0');
-            filteredData.forEach((item, index) => {
-                const isEven = index % 2 === 0;
                 const delay = index * 35; // ไวขึ้นเพื่อให้สลับซ้าย-ขวาต่อเนื่องทันใจ
+                const stepNumber = String(item.id).padStart(2, '0');
                 const animClass = isEven ? 'slide-in-left' : 'slide-in-right';
 
                 const html = `
