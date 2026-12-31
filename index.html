@@ -259,6 +259,36 @@
             display: block;
         }
 
+        .slide-caption-overlay {
+            position: absolute;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            padding: 36px 24px 16px;
+            background: linear-gradient(
+                to top,
+                rgba(15, 23, 42, 0.72) 0%,
+                rgba(15, 23, 42, 0.28) 55%,
+                rgba(15, 23, 42, 0) 100%
+            );
+            color: #ffffff;
+            font-family: 'Prompt', sans-serif;
+            font-size: clamp(0.95rem, 1.8vw, 1.25rem);
+            font-weight: 500;
+            text-align: left;
+            letter-spacing: 0.3px;
+            text-shadow: 0 2px 8px rgba(0, 0, 0, 0.5);
+            pointer-events: none;
+            z-index: 2;
+        }
+
+        @media (max-width: 768px) {
+            .slide-caption-overlay {
+                padding: 28px 14px 10px;
+                font-size: 0.85rem;
+            }
+        }
+
         .zoom-trigger-btn {
             position: absolute;
             top: 14px;
@@ -1075,30 +1105,37 @@
 
                 <div class="announcement-slide is-active" data-caption="Happy New Year 2027">
                     <img class="announcement-slide-bg" src="0107.jpg" alt="Happy New Year 2027">
+                    <div class="slide-caption-overlay">Happy New Year 2027</div>
                 </div>
 
                 <div class="announcement-slide" data-caption="โครงการถ่ายทอดความรู้ทางเศรษฐกิจพอเพียงสู่โรงเรียน">
                     <img class="announcement-slide-bg" src="0106.jpg" alt="กิจกรรมและโครงการชุมนุมฟาร์มนิสิต">
+                    <div class="slide-caption-overlay">โครงการถ่ายทอดความรู้ทางเศรษฐกิจพอเพียงสู่โรงเรียน</div>
                 </div>
 
                 <div class="announcement-slide" data-caption="ประกาศหน่วยกิจกรรมโครงการเกษตรน้องใหม่หัวใจ EDS">
                     <img class="announcement-slide-bg" src="0101.jpg" alt="การจัดการพื้นที่และห้องประชุม">
+                    <div class="slide-caption-overlay">ประกาศหน่วยกิจกรรมโครงการเกษตรน้องใหม่หัวใจ EDS</div>
                 </div>
 
                 <div class="announcement-slide" data-caption="ประกาศหน่วยกิจกรรมโครงการเกษตรน้องใหม่หัวใจ EDS">
                     <img class="announcement-slide-bg" src="0102.jpg" alt="แปลงเกษตรและนวัตกรรมสิ่งแวดล้อม">
+                    <div class="slide-caption-overlay">ประกาศหน่วยกิจกรรมโครงการเกษตรน้องใหม่หัวใจ EDS</div>
                 </div>
 
                 <div class="announcement-slide" data-caption="ประกาศหน่วยกิจกรรมโครงการเกษตรน้องใหม่หัวใจ EDS">
                     <img class="announcement-slide-bg" src="0103.jpg" alt="ประชาสัมพันธ์ข่าวสารประจำปี 2569">
+                    <div class="slide-caption-overlay">ประกาศหน่วยกิจกรรมโครงการเกษตรน้องใหม่หัวใจ EDS</div>
                 </div>
 
                 <div class="announcement-slide" data-caption="รายชื่อนิสิตชั้นปีที่ 1-2 จำแนกตามโครงการ">
                     <img class="announcement-slide-bg" src="0104.jpg" alt="การเพาะเห็ดและปุ๋ยอินทรีย์คุณภาพสูง">
+                    <div class="slide-caption-overlay">รายชื่อนิสิตชั้นปีที่ 1-2 จำแนกตามโครงการ</div>
                 </div>
 
                 <div class="announcement-slide" data-caption="ไลน์กลุ่มแต่ละโครงการ">
                     <img class="announcement-slide-bg" src="0105.jpg" alt="เครือข่ายนิสิตเกษตรและสิ่งแวดล้อมศึกษา">
+                    <div class="slide-caption-overlay">ไลน์กลุ่มแต่ละโครงการ</div>
                 </div>
 
             </div>
