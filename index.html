@@ -375,76 +375,6 @@
         }
 
         /* ========================= */
-        /* ✨ ORG MEMBER STATS 2569 (ไม่มีกรอบ + ตัวเลขนับช้าๆ) */
-        /* ========================= */
-        .org-stats-wrap {
-            max-width: 900px;
-            margin: 10px auto 72px auto;
-            padding: 0 20px;
-            text-align: center;
-            animation: fadeInUp 1.1s 0.7s both;
-        }
-
-        .org-stats-heading {
-            font-family: 'Prompt', sans-serif;
-            font-size: clamp(1.35rem, 2.5vw, 1.75rem);
-            font-weight: 600;
-            color: var(--text-dark);
-            letter-spacing: 0.5px;
-            margin-bottom: 32px;
-        }
-
-        .org-stats-grid {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 24px;
-            align-items: center;
-        }
-
-        .org-stat-item {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            text-align: center;
-        }
-
-        .org-stat-number {
-            font-family: 'Prompt', sans-serif;
-            font-size: clamp(4.2rem, 9vw, 6.2rem);
-            font-weight: 700;
-            line-height: 0.95;
-            color: var(--ku-green);
-            letter-spacing: -2px;
-            margin-bottom: 12px;
-            font-variant-numeric: tabular-nums;
-        }
-
-        .org-stat-label {
-            font-family: 'Prompt', sans-serif;
-            font-size: 1.1rem;
-            font-weight: 500;
-            color: var(--text-dark);
-        }
-
-        .org-stat-sub {
-            font-family: 'Prompt', sans-serif;
-            font-size: 0.78rem;
-            font-weight: 300;
-            color: #64748b;
-            margin-top: 2px;
-            letter-spacing: 1px;
-            text-transform: uppercase;
-        }
-
-        @media (max-width: 640px) {
-            .org-stats-grid {
-                grid-template-columns: 1fr;
-                gap: 32px;
-            }
-        }
-
-        /* ========================= */
         /* ✨ LIGHTBOX MODAL */
         /* ========================= */
         .lightbox-modal {
@@ -1359,23 +1289,6 @@
 
     </header>
 
-    <!-- ✨ จำนวนสมาชิกองค์กร 2569 (ไม่มีกรอบ + ตัวเลขนับช้าๆ) ✨ -->
-    <section class="org-stats-wrap" aria-label="จำนวนสมาชิกองค์กร 2569">
-        <h2 class="org-stats-heading">จำนวนสมาชิกองค์กร 2569</h2>
-        <div class="org-stats-grid">
-            <div class="org-stat-item">
-                <div class="org-stat-number js-count-up" data-target="2" data-duration="2400" data-delay="0">0</div>
-                <div class="org-stat-label">อาจารย์ที่ปรึกษา</div>
-                <div class="org-stat-sub">Advisor</div>
-            </div>
-            <div class="org-stat-item">
-                <div class="org-stat-number js-count-up" data-target="10" data-duration="3400" data-delay="350">0</div>
-                <div class="org-stat-label">คณะกรรมการองค์กร</div>
-                <div class="org-stat-sub">Organization Committee</div>
-            </div>
-        </div>
-    </section>
-
     <!-- ✨ LIGHTBOX ขยายภาพ ✨ -->
     <div class="lightbox-modal" id="lightboxModal" role="dialog" aria-modal="true" aria-label="ดูภาพขนาดขยาย">
         <div class="lightbox-stage">
@@ -1809,53 +1722,6 @@
 
             showSlide(0);
             startAutoPlay();
-        })();
-
-        // Slow count-up animation for Org Member Stats 2569
-        (function initCountUp(){
-            const counters = document.querySelectorAll('.js-count-up');
-            if (!counters.length) return;
-
-            const animateCounter = (el) => {
-                const target = parseInt(el.getAttribute('data-target'), 10) || 0;
-                const duration = parseInt(el.getAttribute('data-duration'), 10) || 3000;
-                const delay = parseInt(el.getAttribute('data-delay'), 10) || 0;
-
-                setTimeout(() => {
-                    const startTime = performance.now();
-
-                    const step = (now) => {
-                        const progress = Math.min((now - startTime) / duration, 1);
-                        // ชะลอปลายแบบนุ่มนวล เห็นจังหวะการนับชัดขึ้น
-                        const eased = 1 - Math.pow(1 - progress, 2.2);
-                        const value = Math.floor(eased * target);
-                        el.textContent = progress < 1 ? Math.min(value, target) : target;
-
-                        if (progress < 1) {
-                            requestAnimationFrame(step);
-                        } else {
-                            el.textContent = target;
-                        }
-                    };
-
-                    requestAnimationFrame(step);
-                }, delay);
-            };
-
-            if ('IntersectionObserver' in window) {
-                const observer = new IntersectionObserver((entries, obs) => {
-                    entries.forEach((entry) => {
-                        if (entry.isIntersecting) {
-                            animateCounter(entry.target);
-                            obs.unobserve(entry.target);
-                        }
-                    });
-                }, { threshold: 0.35 });
-
-                counters.forEach((el) => observer.observe(el));
-            } else {
-                counters.forEach(animateCounter);
-            }
         })();
     </script>
 
