@@ -196,356 +196,135 @@
         }
 
         /* ========================= */
-        /* ✨ CONTAINED 16:9 IMAGE CAROUSEL (CLEAN STYLE) */
+        /* ✨ QUICK BANNER CARDS (4 COLUMNS ABOVE MAIN PORTAL) */
         /* ========================= */
-        .carousel-wrap {
-            width: 100%;
+        .quick-banner-wrap {
             max-width: 1250px;
-            margin: 24px auto 12px auto;
+            margin: 0 auto 56px auto;
             padding: 0 20px;
-            animation: fadeInUp 1.2s 0.2s both;
+            animation: fadeInUp 1.1s 0.75s both;
         }
 
-        .carousel-box {
-            position: relative;
-            width: 100%;
-            background: transparent;
-            border: none;
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.06);
-            overflow: hidden;
+        .quick-banner-header {
+            display: flex;
+            align-items: flex-end;
+            border-bottom: 2px solid var(--ku-green);
+            margin-bottom: 20px;
         }
 
-        .carousel-viewport {
-            position: relative;
-            width: 100%;
-            aspect-ratio: 16 / 9;
-            display: grid;
-            align-items: stretch;
-            background: #0f172a;
-        }
-
-        .announcement-slide {
-            grid-area: 1 / 1;
-            position: relative;
-            width: 100%;
-            height: 100%;
-            overflow: hidden;
-            opacity: 0;
-            transform: scale(0.99);
-            visibility: hidden;
-            pointer-events: none;
-            cursor: zoom-in;
-            transition:
-                opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1),
-                transform 0.55s cubic-bezier(0.22, 1, 0.36, 1),
-                visibility 0s linear 0.55s;
-        }
-
-        .announcement-slide.is-active {
-            opacity: 1;
-            transform: scale(1);
-            visibility: visible;
-            pointer-events: auto;
-            transition:
-                opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1),
-                transform 0.55s cubic-bezier(0.22, 1, 0.36, 1),
-                visibility 0s;
-        }
-
-        .announcement-slide-bg {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            display: block;
-        }
-
-        .slide-caption-overlay {
-            position: absolute;
-            left: 0;
-            right: 0;
-            bottom: 0;
-            padding: 36px 24px 16px;
-            background: linear-gradient(
-                to top,
-                rgba(15, 23, 42, 0.72) 0%,
-                rgba(15, 23, 42, 0.28) 55%,
-                rgba(15, 23, 42, 0) 100%
-            );
+        .quick-banner-title {
+            background: var(--ku-green);
             color: #ffffff;
             font-family: 'Prompt', sans-serif;
-            font-size: clamp(0.95rem, 1.8vw, 1.25rem);
+            font-size: clamp(0.95rem, 1.8vw, 1.1rem);
             font-weight: 500;
-            text-align: left;
+            padding: 10px 24px;
             letter-spacing: 0.3px;
-            text-shadow: 0 2px 8px rgba(0, 0, 0, 0.5);
-            pointer-events: none;
-            z-index: 2;
+            display: inline-block;
         }
 
-        @media (max-width: 768px) {
-            .slide-caption-overlay {
-                padding: 28px 14px 10px;
-                font-size: 0.85rem;
-            }
-        }
-
-        .zoom-trigger-btn {
-            position: absolute;
-            top: 14px;
-            right: 14px;
-            z-index: 5;
-            width: 36px;
-            height: 36px;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            background: rgba(0, 0, 0, 0.45);
-            color: #ffffff;
-            border: 1px solid rgba(255, 255, 255, 0.5);
-            border-radius: 50% !important;
-            font-size: 0.85rem;
-            cursor: pointer;
-            opacity: 0;
-            transition: 0.25s ease;
-        }
-
-        .carousel-box:hover .zoom-trigger-btn {
-            opacity: 1;
-        }
-
-        .zoom-trigger-btn:hover {
-            background: rgba(0, 0, 0, 0.75);
-            border-color: #ffffff;
-        }
-
-        .carousel-btn {
-            position: absolute;
-            top: 50%;
-            transform: translateY(-50%);
-            width: 36px;
-            height: 36px;
-            background: rgba(0, 0, 0, 0.42);
-            color: #ffffff;
-            border: 2px solid #ffffff;
-            border-radius: 50% !important;
-            cursor: pointer;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 0.9rem;
-            transition: background-color 0.25s ease, transform 0.25s ease;
-            z-index: 5;
-        }
-
-        .carousel-btn:hover {
-            background: rgba(0, 0, 0, 0.72);
-            transform: translateY(-50%) scale(1.06);
-        }
-
-        .carousel-btn.prev {
-            left: 14px;
-        }
-
-        .carousel-btn.next {
-            right: 14px;
-        }
-
-        .carousel-dots {
-            display: flex;
-            gap: 10px;
-            align-items: center;
-            justify-content: center;
-            margin-top: 16px;
-        }
-
-        .carousel-dot {
-            width: 10px;
-            height: 10px;
-            background: #9ca3af;
-            border: none;
-            border-radius: 50% !important;
-            cursor: pointer;
-            padding: 0;
-            transition: background-color 0.25s ease, transform 0.25s ease;
-        }
-
-        .carousel-dot.active {
-            background: #111827;
-            transform: scale(1.1);
-        }
-
-        /* ========================= */
-        /* ✨ ORG MEMBER STATS 2569 (ไม่มีกรอบ + ตัวเลขนับช้าๆ) */
-        /* ========================= */
-        .org-stats-wrap {
-            max-width: 900px;
-            margin: 10px auto 72px auto;
-            padding: 0 20px;
-            text-align: center;
-            animation: fadeInUp 1.1s 0.7s both;
-        }
-
-        .org-stats-heading {
-            font-family: 'Prompt', sans-serif;
-            font-size: clamp(1.35rem, 2.5vw, 1.75rem);
-            font-weight: 600;
-            color: var(--text-dark);
-            letter-spacing: 0.5px;
-            margin-bottom: 32px;
-        }
-
-        .org-stats-grid {
+        .quick-banner-grid {
             display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 24px;
-            align-items: center;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 14px;
         }
 
-        .org-stat-item {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            text-align: center;
-        }
-
-        .org-stat-number {
-            font-family: 'Prompt', sans-serif;
-            font-size: clamp(4.2rem, 9vw, 6.2rem);
-            font-weight: 700;
-            line-height: 0.95;
-            color: var(--ku-green);
-            letter-spacing: -2px;
-            margin-bottom: 12px;
-            font-variant-numeric: tabular-nums;
-        }
-
-        .org-stat-label {
-            font-family: 'Prompt', sans-serif;
-            font-size: 1.1rem;
-            font-weight: 500;
-            color: var(--text-dark);
-        }
-
-        .org-stat-sub {
-            font-family: 'Prompt', sans-serif;
-            font-size: 0.78rem;
-            font-weight: 300;
-            color: #64748b;
-            margin-top: 2px;
-            letter-spacing: 1px;
-            text-transform: uppercase;
-        }
-
-        @media (max-width: 640px) {
-            .org-stats-grid {
-                grid-template-columns: 1fr;
-                gap: 32px;
-            }
-        }
-
-        /* ========================= */
-        /* ✨ LIGHTBOX MODAL */
-        /* ========================= */
-        .lightbox-modal {
-            position: fixed;
-            inset: 0;
-            background: rgba(15, 23, 42, 0.92);
-            backdrop-filter: blur(8px);
-            display: none;
-            align-items: center;
-            justify-content: center;
-            z-index: 2000;
-            padding: 24px;
-        }
-
-        .lightbox-modal.is-open {
-            display: flex;
-        }
-
-        .lightbox-stage {
+        .quick-banner-card {
             position: relative;
-            max-width: min(1280px, 95vw);
-            max-height: 88vh;
-            width: 100%;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 12px;
-        }
-
-        .lightbox-img {
-            max-width: 100%;
-            max-height: 78vh;
-            width: auto;
-            height: auto;
-            object-fit: contain;
-            border: 1px solid rgba(0, 255, 136, 0.45);
-            background: #020617;
-        }
-
-        .lightbox-bar {
-            width: 100%;
             display: flex;
             align-items: center;
             justify-content: space-between;
-            gap: 12px;
-            background: rgba(15, 23, 42, 0.95);
-            border: 1px solid rgba(255, 255, 255, 0.15);
-            padding: 10px 16px;
+            padding: 20px 18px;
+            min-height: 112px;
+            text-decoration: none;
             color: #ffffff;
-            font-family: 'Prompt', sans-serif;
-            font-size: 0.92rem;
+            overflow: hidden;
+            background: linear-gradient(135deg, #004d26 0%, #006633 55%, #0a8f50 100%);
+            box-shadow: 0 8px 22px rgba(0, 102, 51, 0.14);
+            transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s ease;
         }
 
-        .lightbox-controls {
-            display: flex;
-            gap: 8px;
+        .quick-banner-card:nth-child(2) {
+            background: linear-gradient(135deg, #065f46 0%, #059669 60%, #10b981 100%);
         }
 
-        .lightbox-btn {
+        .quick-banner-card:nth-child(3) {
+            background: linear-gradient(135deg, #0f172a 0%, #005c38 60%, #008a52 100%);
+        }
+
+        .quick-banner-card:nth-child(4) {
+            background: linear-gradient(135deg, #064e3b 0%, #047857 55%, #16a34a 100%);
+        }
+
+        .quick-banner-card::before {
+            content: '';
+            position: absolute;
+            right: -18px;
+            top: -18px;
+            width: 110px;
+            height: 110px;
+            border-radius: 50% !important;
             background: rgba(255, 255, 255, 0.1);
-            color: #ffffff;
-            border: 1px solid rgba(255, 255, 255, 0.25);
-            padding: 8px 14px;
-            cursor: pointer;
+            pointer-events: none;
+        }
+
+        .quick-banner-card::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            width: 100%;
+            height: 4px;
+            background: var(--primary-neon);
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 0.3s ease;
+        }
+
+        .quick-banner-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 14px 30px rgba(0, 102, 51, 0.24);
+        }
+
+        .quick-banner-card:hover::after {
+            transform: scaleX(1);
+        }
+
+        .quick-banner-label {
+            position: relative;
+            z-index: 2;
             font-family: 'Prompt', sans-serif;
-            font-size: 0.85rem;
-            transition: 0.2s;
+            font-size: clamp(1.05rem, 1.5vw, 1.28rem);
+            font-weight: 700;
+            background: rgba(255, 255, 255, 0.92);
+            color: var(--ku-green);
+            padding: 6px 14px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+            line-height: 1.2;
         }
 
-        .lightbox-btn:hover {
-            background: var(--ku-green);
-            color: var(--primary-neon);
-            border-color: var(--primary-neon);
+        .quick-banner-icon {
+            position: relative;
+            z-index: 2;
+            font-size: 2.35rem;
+            color: rgba(255, 255, 255, 0.92);
+            margin-left: 10px;
+            transition: transform 0.3s ease;
         }
 
-        @media (max-width: 768px) {
-            .zoom-trigger-btn {
-                top: 10px;
-                right: 10px;
-                width: 32px;
-                height: 32px;
-                font-size: 0.8rem;
-                opacity: 1;
+        .quick-banner-card:hover .quick-banner-icon {
+            transform: scale(1.12) rotate(-4deg);
+        }
+
+        @media (max-width: 1024px) {
+            .quick-banner-grid {
+                grid-template-columns: repeat(2, 1fr);
             }
-            .carousel-btn {
-                width: 32px;
-                height: 32px;
-                font-size: 0.8rem;
-                left: 10px;
-            }
-            .carousel-btn.next {
-                left: auto;
-                right: 10px;
-            }
-            .carousel-dots {
-                margin-top: 12px;
-                gap: 8px;
-            }
-            .carousel-dot {
-                width: 8px;
-                height: 8px;
+        }
+
+        @media (max-width: 560px) {
+            .quick-banner-grid {
+                grid-template-columns: 1fr;
             }
         }
 
@@ -1098,7 +877,7 @@
 
     <div class="header-glow"></div>
 
-    <!-- ✨ CAROUSEL แบนเนอร์ภาพ 16:9 (8 สไลด์, เลื่อนอัตโนมัติทุก 5 วินาที) ✨ -->
+    <!-- ✨ CAROUSEL แบนเนอร์ภาพ 16:9 (7 สไลด์, เลื่อนอัตโนมัติทุก 5 วินาที) ✨ -->
     <section class="carousel-wrap" aria-label="แบนเนอร์ประชาสัมพันธ์ชุมนุมฟาร์มนิสิต">
         <div class="carousel-box" id="carouselBox">
             <div class="carousel-viewport" id="carouselViewport">
@@ -1106,11 +885,6 @@
                 <div class="announcement-slide is-active" data-caption="Happy New Year 2027">
                     <img class="announcement-slide-bg" src="0107.jpg" alt="Happy New Year 2027">
                     <div class="slide-caption-overlay">Happy New Year 2027</div>
-                </div>
-
-                <div class="announcement-slide" data-caption="น้อมส่งเสด็จสู่สวรรคาลัย สมเด็จพระบรมราชชนนีพันปีหลวง">
-                    <img class="announcement-slide-bg" src="0108.jpg" alt="กิจกรรมและโครงการชุมนุมฟาร์มนิสิต">
-                    <div class="slide-caption-overlay">น้อมส่งเสด็จสู่สวรรคาลัย สมเด็จพระบรมราชชนนีพันปีหลวง</div>
                 </div>
 
                 <div class="announcement-slide" data-caption="โครงการถ่ายทอดความรู้ทางเศรษฐกิจพอเพียงสู่โรงเรียน">
@@ -1258,6 +1032,33 @@
             </div>
         </div>
     </div>
+
+    <!-- ✨ แถบการ์ดทางลัด 4 ช่อง (เหนือการ์ดหลักเดิม) ✨ -->
+    <section class="quick-banner-wrap" aria-label="สารสนเทศนิสิต">
+        <div class="quick-banner-header">
+            <div class="quick-banner-title">
+                สารสนเทศนิสิต
+            </div>
+        </div>
+        <div class="quick-banner-grid">
+            <a href="#" class="quick-banner-card">
+                <span class="quick-banner-label">คู่มือนิสิต</span>
+                <i class="fa-solid fa-book-open-reader quick-banner-icon"></i>
+            </a>
+            <a href="https://my.ku.th/myku/myku?intent=/" target="_blank" rel="noopener noreferrer" class="quick-banner-card">
+                <span class="quick-banner-label">MYKU</span>
+                <i class="fa-solid fa-graduation-cap quick-banner-icon"></i>
+            </a>
+            <a href="https://ead.kps.ku.ac.th/2025/" target="_blank" rel="noopener noreferrer" class="quick-banner-card">
+                <span class="quick-banner-label">กองบริหารการศึกษา มก.กพส.</span>
+                <i class="fa-solid fa-building-columns quick-banner-icon"></i>
+            </a>
+            <a href="https://www.studentloan.or.th/mourning.html" target="_blank" rel="noopener noreferrer" class="quick-banner-card">
+                <span class="quick-banner-label">กองทุนกู้ยืมเงินเพื่อการศึกษา</span>
+                <i class="fa-solid fa-hand-holding-dollar quick-banner-icon"></i>
+            </a>
+        </div>
+    </section>
 
     <!-- ✨ MAIN PORTAL ✨ -->
     <div class="main-portal">
