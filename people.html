@@ -566,6 +566,18 @@
         .trim();
     }
 
+    // ฟังก์ชันแปลงลิงก์ Google Drive ให้เป็นลิงก์รูปภาพที่แสดงผลได้โดยตรง
+    function formatImageUrl(url) {
+      if (!url) return '';
+      const trimmed = url.trim();
+      // รองรับลิงก์รูปแบบ /file/d/FILE_ID/view หรือ ?id=FILE_ID
+      const match = trimmed.match(/\/file\/d\/([a-zA-Z0-9_-]+)/) || trimmed.match(/[?&]id=([a-zA-Z0-9_-]+)/);
+      if (trimmed.includes('drive.google.com') && match && match[1]) {
+        return `https://drive.google.com/thumbnail?id=${match[1]}&sz=w600`;
+      }
+      return trimmed;
+    }
+
     // ดึงข้อมูลจาก Google Sheets ทันทีที่เปิดหน้าเว็บ
     async function fetchSheetData() {
       try {
@@ -624,17 +636,16 @@
       const normName = normalizeName(name);
       const sheetData = sheetContacts[normName] || {};
 
-      // ดึงรูปภาพจากการ์ดที่คลิก (ถ้าในชีทไม่มีลิงก์รูปภาพ)
-      let cardImgSrc = '';
-      if (window.event && window.event.currentTarget) {
-        const card = window.event.currentTarget.closest('.group');
-        if (card) {
-          const img = card.querySelector('img');
-          if (img) cardImgSrc = img.src;
-        }
-      }
+      // แสดงภาพตามลิงก์ในชีทเป็นหลัก (รองรับการแปลงลิงก์ Google Drive อัตโนมัติ)
       const modalPhotoEl = document.getElementById('modalPhoto');
-      modalPhotoEl.src = sheetData.photo || cardImgSrc || 'https://placehold.co/300x400/e6f0eb/006633?text=Photo';
+      const sheetPhotoUrl = formatImageUrl(sheetData.photo);
+      
+      // หากไม่มีลิงก์ในชีท หรือลิงก์โหลดไม่ได้ จะใช้รูปจาก Placeholder หรือการ์ดแทน
+      if (sheetPhotoUrl) {
+        modalPhotoEl.src = sheetPhotoUrl;
+      } else {
+        modalPhotoEl.src = 'https://placehold.co/300x400/e6f0eb/006633?text=No+Photo';
+      }
 
       // แสดงข้อมูลชั้นปี
       const yearEl = document.getElementById('modalYear');
