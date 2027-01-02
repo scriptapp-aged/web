@@ -431,32 +431,65 @@
   <!-- =========================================
        MODAL (POPUP) STRUCTURE
        ========================================= -->
-  <div id="contactModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm transition-opacity">
-    <div class="bg-white rounded-3xl w-full max-w-md p-6 sm:p-8 shadow-2xl border border-slate-100 relative modal-animate">
+  <div id="contactModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm transition-opacity overflow-y-auto">
+    <div class="bg-white rounded-3xl w-full max-w-lg p-6 sm:p-8 shadow-2xl border border-slate-100 relative modal-animate my-8">
       
       <!-- ปุ่มปิด Modal -->
-      <button onclick="closeContactModal()" class="absolute top-5 right-5 w-8 h-8 rounded-full bg-slate-100 text-slate-500 hover:bg-red-50 hover:text-red-500 flex items-center justify-center transition-colors">
+      <button onclick="closeContactModal()" class="absolute top-5 right-5 w-8 h-8 rounded-full bg-slate-100 text-slate-500 hover:bg-red-50 hover:text-red-500 flex items-center justify-center transition-colors z-10">
         <i data-lucide="x" class="w-5 h-5"></i>
       </button>
 
-      <!-- ส่วนหัว Modal -->
-      <div class="mb-6 pr-8">
-        <span id="modalPosition" class="inline-block px-3 py-1 rounded-full bg-ku-pale text-ku text-xs font-semibold mb-2">
-          ตำแหน่ง
-        </span>
-        <h3 id="modalName" class="text-2xl font-bold text-slate-900">ชื่อ - นามสกุล</h3>
+      <!-- ส่วนหัว Modal: ภาพนิสิต + ชื่อ-นามสกุล + ตำแหน่ง -->
+      <div class="flex flex-col sm:flex-row items-center sm:items-start gap-5 mb-6 pr-0 sm:pr-6 text-center sm:text-left">
+        <div class="w-24 h-32 sm:w-28 sm:h-36 rounded-2xl overflow-hidden bg-slate-100 ring-2 ring-ku/20 shadow-md shrink-0">
+          <img id="modalPhoto" src="https://placehold.co/300x400/e6f0eb/006633?text=Photo" 
+               onerror="this.src='https://placehold.co/300x400/e6f0eb/006633?text=Photo'"
+               alt="ภาพนิสิต" class="w-full h-full object-cover object-top">
+        </div>
+        <div class="flex-grow min-w-0 pt-1">
+          <span id="modalPosition" class="inline-block px-3 py-1 rounded-full bg-ku-pale text-ku text-xs font-semibold mb-2">
+            ตำแหน่ง
+          </span>
+          <h3 id="modalName" class="text-xl sm:text-2xl font-bold text-slate-900 leading-snug mb-1">ชื่อ - นามสกุล</h3>
+          <p id="modalYear" class="text-sm font-medium text-emerald-700 inline-flex items-center gap-1.5 hidden">
+            <i data-lucide="graduation-cap" class="w-4 h-4"></i>
+            <span>ชั้นปีที่ -</span>
+          </p>
+        </div>
+      </div>
+
+      <!-- ข้อมูลสังกัด / การศึกษา -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 mb-4">
+        <div class="p-3 rounded-2xl bg-slate-50 border border-slate-100">
+          <p class="text-[11px] text-slate-500 font-medium mb-0.5 flex items-center gap-1.5">
+            <i data-lucide="building-2" class="w-3.5 h-3.5 text-ku"></i> สังกัด / คณะ
+          </p>
+          <p id="modalFaculty" class="text-sm font-semibold text-slate-800">-</p>
+        </div>
+        <div class="p-3 rounded-2xl bg-slate-50 border border-slate-100">
+          <p class="text-[11px] text-slate-500 font-medium mb-0.5 flex items-center gap-1.5">
+            <i data-lucide="layers" class="w-3.5 h-3.5 text-ku"></i> ภาควิชา
+          </p>
+          <p id="modalDepartment" class="text-sm font-semibold text-slate-800">-</p>
+        </div>
+        <div class="p-3 rounded-2xl bg-slate-50 border border-slate-100 sm:col-span-2">
+          <p class="text-[11px] text-slate-500 font-medium mb-0.5 flex items-center gap-1.5">
+            <i data-lucide="book-open" class="w-3.5 h-3.5 text-ku"></i> สาขาวิชา
+          </p>
+          <p id="modalMajor" class="text-sm font-semibold text-slate-800">-</p>
+        </div>
       </div>
 
       <!-- รายการข้อมูลติดต่อ -->
-      <div class="space-y-3">
+      <div class="space-y-2.5">
         <!-- เบอร์โทรศัพท์ -->
-        <div class="flex items-center justify-between p-3.5 rounded-2xl bg-slate-50 border border-slate-100">
-          <div class="flex items-center gap-3.5 min-w-0">
-            <div class="w-10 h-10 rounded-xl bg-emerald-100 text-emerald-600 flex items-center justify-center shrink-0">
-              <i data-lucide="phone" class="w-5 h-5"></i>
+        <div class="flex items-center justify-between p-3 rounded-2xl bg-slate-50 border border-slate-100">
+          <div class="flex items-center gap-3 min-w-0">
+            <div class="w-9 h-9 rounded-xl bg-emerald-100 text-emerald-600 flex items-center justify-center shrink-0">
+              <i data-lucide="phone" class="w-4 h-4"></i>
             </div>
             <div class="min-w-0">
-              <p class="text-xs text-slate-500 font-medium">เบอร์โทรศัพท์</p>
+              <p class="text-[11px] text-slate-500 font-medium">เบอร์โทรศัพท์</p>
               <p id="modalPhone" class="text-sm font-semibold text-slate-800 truncate">ยังไม่มีข้อมูล</p>
             </div>
           </div>
@@ -466,13 +499,13 @@
         </div>
 
         <!-- อีเมล -->
-        <div class="flex items-center justify-between p-3.5 rounded-2xl bg-slate-50 border border-slate-100">
-          <div class="flex items-center gap-3.5 min-w-0">
-            <div class="w-10 h-10 rounded-xl bg-blue-100 text-blue-600 flex items-center justify-center shrink-0">
-              <i data-lucide="mail" class="w-5 h-5"></i>
+        <div class="flex items-center justify-between p-3 rounded-2xl bg-slate-50 border border-slate-100">
+          <div class="flex items-center gap-3 min-w-0">
+            <div class="w-9 h-9 rounded-xl bg-blue-100 text-blue-600 flex items-center justify-center shrink-0">
+              <i data-lucide="mail" class="w-4 h-4"></i>
             </div>
             <div class="min-w-0">
-              <p class="text-xs text-slate-500 font-medium">อีเมล</p>
+              <p class="text-[11px] text-slate-500 font-medium">อีเมล</p>
               <p id="modalEmail" class="text-sm font-semibold text-slate-800 truncate">ยังไม่มีข้อมูล</p>
             </div>
           </div>
@@ -546,13 +579,16 @@
         // ค้นหาตำแหน่งคอลัมน์จากแถวหัวตาราง (แถวที่ 0)
         const headers = rows[0].map(h => h.toLowerCase().trim());
         let nameIdx = headers.findIndex(h => h.includes('ชื่อ') || h.includes('name'));
+        let photoIdx = headers.findIndex(h => h.includes('รูป') || h.includes('ภาพ') || h.includes('photo') || h.includes('image') || h.includes('img'));
+        let facultyIdx = headers.findIndex(h => h.includes('คณะ') || h.includes('สังกัด') || h.includes('faculty'));
+        let deptIdx = headers.findIndex(h => h.includes('ภาควิชา') || h.includes('ภาค') || h.includes('department'));
+        let majorIdx = headers.findIndex(h => h.includes('สาขา') || h.includes('major'));
+        let yearIdx = headers.findIndex(h => h.includes('ชั้นปี') || h.includes('ปี') || h.includes('year'));
         let phoneIdx = headers.findIndex(h => h.includes('เบอร์') || h.includes('โทร') || h.includes('phone') || h.includes('tel'));
         let emailIdx = headers.findIndex(h => h.includes('อีเมล') || h.includes('เมล') || h.includes('email') || h.includes('mail'));
 
         // ค่าเริ่มต้นถ้าหาชื่อคอลัมน์ไม่เจอ
         if (nameIdx === -1) nameIdx = 0;
-        if (phoneIdx === -1) phoneIdx = 1;
-        if (emailIdx === -1) emailIdx = 2;
 
         // วนลูปเก็บข้อมูลแต่ละแถว
         for (let i = 1; i < rows.length; i++) {
@@ -561,10 +597,100 @@
           const normName = normalizeName(rawName);
           if (normName) {
             sheetContacts[normName] = {
-              phone: (row[phoneIdx] || '').trim(),
-              email: (row[emailIdx] || '').trim()
+              photo: photoIdx !== -1 ? (row[photoIdx] || '').trim() : '',
+              faculty: facultyIdx !== -1 ? (row[facultyIdx] || '').trim() : '',
+              department: deptIdx !== -1 ? (row[deptIdx] || '').trim() : '',
+              major: majorIdx !== -1 ? (row[majorIdx] || '').trim() : '',
+              year: yearIdx !== -1 ? (row[yearIdx] || '').trim() : '',
+              phone: phoneIdx !== -1 ? (row[phoneIdx] || '').trim() : '',
+              email: emailIdx !== -1 ? (row[emailIdx] || '').trim() : ''
             };
           }
+        }
+        console.log('โหลดข้อมูลจาก Google Sheets สำเร็จ:', Object.keys(sheetContacts).length, 'รายการ');
+      } catch (error) {
+        console.warn('ไม่สามารถดึงข้อมูลจาก Google Sheets ได้ (จะใช้ข้อมูลเริ่มต้นแทน):', error);
+      }
+    }
+
+    // เริ่มดึงข้อมูลเมื่อโหลดหน้าเว็บเสร็จ
+    window.addEventListener('DOMContentLoaded', fetchSheetData);
+
+    function openContactModal(name, position, defaultPhone, defaultEmail) {
+      document.getElementById('modalName').innerText = name;
+      document.getElementById('modalPosition').innerText = position;
+      
+      // ค้นหาข้อมูลจาก Google Sheets ก่อน
+      const normName = normalizeName(name);
+      const sheetData = sheetContacts[normName] || {};
+
+      // ดึงรูปภาพจากการ์ดที่คลิก (ถ้าในชีทไม่มีลิงก์รูปภาพ)
+      let cardImgSrc = '';
+      if (window.event && window.event.currentTarget) {
+        const card = window.event.currentTarget.closest('.group');
+        if (card) {
+          const img = card.querySelector('img');
+          if (img) cardImgSrc = img.src;
+        }
+      }
+      const modalPhotoEl = document.getElementById('modalPhoto');
+      modalPhotoEl.src = sheetData.photo || cardImgSrc || 'https://placehold.co/300x400/e6f0eb/006633?text=Photo';
+
+      // แสดงข้อมูลชั้นปี
+      const yearEl = document.getElementById('modalYear');
+      if (sheetData.year) {
+        const yearText = sheetData.year.includes('ปี') ? sheetData.year : `ชั้นปีที่ ${sheetData.year}`;
+        yearEl.querySelector('span').innerText = yearText;
+        yearEl.classList.remove('hidden');
+      } else {
+        yearEl.classList.add('hidden');
+      }
+
+      // แสดงข้อมูลสังกัด / คณะ, ภาควิชา, สาขา
+      document.getElementById('modalFaculty').innerText = sheetData.faculty || 'ยังไม่มีข้อมูล';
+      document.getElementById('modalDepartment').innerText = sheetData.department || 'ยังไม่มีข้อมูล';
+      document.getElementById('modalMajor').innerText = sheetData.major || 'ยังไม่มีข้อมูล';
+
+      // ข้อมูลติดต่อ
+      const phone = sheetData.phone || defaultPhone;
+      const email = sheetData.email || defaultEmail;
+
+      const phoneEl = document.getElementById('modalPhone');
+      const emailEl = document.getElementById('modalEmail');
+      const copyPhoneBtn = document.getElementById('copyPhoneBtn');
+      const copyEmailBtn = document.getElementById('copyEmailBtn');
+
+      // จัดการการแสดงผลเบอร์โทรศัพท์
+      if (phone && phone.trim() !== '') {
+        phoneEl.innerText = phone;
+        phoneEl.classList.remove('text-slate-400', 'italic');
+        phoneEl.classList.add('text-slate-800');
+        copyPhoneBtn.classList.remove('hidden');
+      } else {
+        phoneEl.innerText = 'ยังไม่มีข้อมูล';
+        phoneEl.classList.add('text-slate-400', 'italic');
+        phoneEl.classList.remove('text-slate-800');
+        copyPhoneBtn.classList.add('hidden');
+      }
+
+      // จัดการการแสดงผลอีเมล
+      if (email && email.trim() !== '') {
+        emailEl.innerText = email;
+        emailEl.classList.remove('text-slate-400', 'italic');
+        emailEl.classList.add('text-slate-800');
+        copyEmailBtn.classList.remove('hidden');
+      } else {
+        emailEl.innerText = 'ยังไม่มีข้อมูล';
+        emailEl.classList.add('text-slate-400', 'italic');
+        emailEl.classList.remove('text-slate-800');
+        copyEmailBtn.classList.add('hidden');
+      }
+      
+      const modal = document.getElementById('contactModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      lucide.createIcons();
+    }
         }
         console.log('โหลดข้อมูลจาก Google Sheets สำเร็จ:', Object.keys(sheetContacts).length, 'รายการ');
       } catch (error) {
