@@ -3,15 +3,15 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>คณะกรรมการฟาร์ม ปีการศึกษา 2569</title>
+  <title>แผนผังตำแหน่ง ชุมนุมฟาร์มนิสิต</title>
 
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
   
   <!-- Font: Prompt -->
-  <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
   
-  <!-- Lucide Icons (สำหรับไอคอนที่สวยงามและคมชัด) -->
+  <!-- Lucide Icons -->
   <script src="https://unpkg.com/lucide@latest"></script>
 
   <script>
@@ -35,7 +35,7 @@
   </script>
 
   <style>
-    /* พื้นหลังสไตล์ Clean Minimal พร้อมลายจุดแบบในภาพตัวอย่าง */
+    /* พื้นหลังสไตล์ Clean Minimal พร้อมลายจุด */
     body {
       background-color: #ffffff;
       background-image: radial-gradient(#e2e8f0 1.2px, transparent 1.2px);
@@ -43,12 +43,12 @@
       background-attachment: fixed;
     }
 
-    /* Glassmorphism Utility */
+    /* Glassmorphism Card */
     .glass-card {
-      background: rgba(255, 255, 255, 0.9);
+      background: rgba(255, 255, 255, 0.92);
       backdrop-filter: blur(12px);
       -webkit-backdrop-filter: blur(12px);
-      border: 1px solid rgba(226, 232, 240, 0.8);
+      border: 1px solid rgba(226, 232, 240, 0.85);
       box-shadow: 0 4px 20px -4px rgba(15, 23, 42, 0.04);
     }
 
@@ -72,12 +72,12 @@
 
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14 flex-grow w-full">
 
-    <!-- HERO HEADER SECTION (สไตล์มินิมอล จัดกึ่งกลางแบบในภาพตัวอย่าง) -->
+    <!-- HERO HEADER SECTION -->
     <header class="text-center py-12 sm:py-20 mb-8 px-4">
       <h1 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold text-slate-900 tracking-tight leading-tight">
         แผนผังตำแหน่ง <span class="text-ku">ชุมนุมฟาร์มนิสิต</span>
       </h1>
-      <p class="mt-4 text-xs sm:text-sm md:text-base text-slate-500 font-medium tracking-[0.08em] sm:tracking-[0.12em]">
+      <p class="mt-4 text-xs sm:text-sm md:text-base text-slate-500 font-medium tracking-[0.06em] sm:tracking-[0.12em]">
         คณะศึกษาศาสตร์และพัฒนศาสตร์ มหาวิทยาลัยเกษตรศาสตร์ วิทยาเขตกำแพงแสน
       </p>
       <div class="w-20 h-1 bg-ku mx-auto mt-6 rounded-full"></div>
@@ -152,7 +152,6 @@
 
       <div class="max-w-md mx-auto">
         <div class="group glass-card rounded-[2rem] p-5 border-2 border-ku/25 hover:border-ku/60 transition-all duration-300 relative">
-          <!-- Badge ตกแต่ง -->
           <div class="absolute -top-3.5 left-1/2 -translate-x-1/2 bg-gradient-to-r from-ku to-emerald-600 text-white px-5 py-1.5 rounded-full text-xs font-semibold shadow-md shadow-ku/25 tracking-wide flex items-center gap-1.5 z-10">
             <i data-lucide="crown" class="w-3.5 h-3.5"></i> ผู้นำชุมนุม
           </div>
@@ -188,7 +187,6 @@
       </div>
 
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-        
         <!-- รองประธานคนที่ 1 -->
         <div class="group glass-card rounded-3xl p-4 transition-all duration-300 flex flex-col">
           <div class="aspect-[3/4] w-full rounded-2xl overflow-hidden bg-slate-100 mb-4 ring-1 ring-slate-900/5">
@@ -259,7 +257,6 @@
             </button>
           </div>
         </div>
-
       </div>
     </section>
 
@@ -277,7 +274,6 @@
       </div>
 
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-        
         <!-- โครงการผัก -->
         <div class="group glass-card rounded-3xl p-4 transition-all duration-300 flex flex-col">
           <div class="aspect-[3/4] w-full rounded-2xl overflow-hidden bg-slate-100 mb-4 ring-1 ring-slate-900/5">
@@ -391,7 +387,6 @@
             </button>
           </div>
         </div>
-
       </div>
     </section>
 
@@ -411,7 +406,7 @@
   </footer>
 
   <!-- =========================================
-       MODAL (POPUP) STRUCTURE
+       MODAL (POPUP) STRUCTURE - แบบแบ่ง 2 ฝั่ง
        ========================================= -->
   <div id="contactModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 sm:p-6 bg-slate-900/70 backdrop-blur-sm transition-opacity overflow-y-auto">
     <div class="bg-white rounded-[2rem] w-full max-w-4xl shadow-2xl border border-slate-100 relative modal-animate my-auto overflow-hidden flex flex-col md:flex-row">
@@ -431,7 +426,7 @@
       <!-- ด้านขวา: ข้อมูลทั้งหมด -->
       <div class="w-full md:w-7/12 lg:w-[55%] p-6 sm:p-8 lg:p-10 flex flex-col justify-between bg-white">
         <div>
-          <!-- ตำแหน่ง, ชื่อ-นามสกุล, ชั้นปี -->
+          <!-- ตำแหน่ง, ชื่อ-นามสกุล -->
           <div class="mb-6 pr-8">
             <span id="modalPosition" class="inline-block px-3.5 py-1.5 rounded-full bg-ku-pale text-ku text-xs sm:text-sm font-semibold mb-3">
               ตำแหน่ง
@@ -443,7 +438,7 @@
             </p>
           </div>
 
-          <!-- ข้อมูลสังกัด / การศึกษา -->
+          <!-- ข้อมูลสังกัด / คณะ / สาขา -->
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-5">
             <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-100">
               <p class="text-xs text-slate-500 font-medium mb-1 flex items-center gap-1.5">
@@ -516,16 +511,13 @@
     // เรียกใช้งาน Lucide Icons
     lucide.createIcons();
 
-    // =========================================
-    // ระบบดึงข้อมูลอัตโนมัติจาก Google Sheets
-    // =========================================
+    // ตั้งค่า Google Sheets ID
     const SHEET_ID = '1MPWNlIESppH5dGo7SYOX1OyHkUCpQpPU6C7TCTAimy8';
     const CSV_URL = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/export?format=csv`;
     
-    // เก็บข้อมูลติดต่อที่ดึงมาจากชีท โดยใช้ชื่อเป็น Key
     let sheetContacts = {};
 
-    // ฟังก์ชันแปลง CSV เป็น Array (รองรับเครื่องหมายคอมม่าในข้อความ)
+    // แปลง CSV เป็น Array
     function parseCSV(str) {
       const arr = [];
       let quote = false;
@@ -544,7 +536,7 @@
       return arr;
     }
 
-    // ฟังก์ชันปรับรูปแบบชื่อให้เปรียบเทียบกันได้ง่ายขึ้น (ลบคำนำหน้า/เว้นวรรค)
+    // ปรับรูปแบบชื่อให้จับคู่ได้ง่ายขึ้น (ลบคำนำหน้าและเว้นวรรค)
     function normalizeName(name) {
       if (!name) return '';
       return name
@@ -553,11 +545,10 @@
         .trim();
     }
 
-    // ฟังก์ชันแปลงลิงก์ Google Drive ให้เป็นลิงก์รูปภาพที่แสดงผลได้โดยตรง
+    // แปลงลิงก์ Google Drive ให้แสดงรูปภาพได้โดยตรง
     function formatImageUrl(url) {
       if (!url) return '';
       const trimmed = url.trim();
-      // รองรับลิงก์รูปแบบ /file/d/FILE_ID/view หรือ ?id=FILE_ID
       const match = trimmed.match(/\/file\/d\/([a-zA-Z0-9_-]+)/) || trimmed.match(/[?&]id=([a-zA-Z0-9_-]+)/);
       if (trimmed.includes('drive.google.com') && match && match[1]) {
         return `https://drive.google.com/thumbnail?id=${match[1]}&sz=w600`;
@@ -565,7 +556,7 @@
       return trimmed;
     }
 
-    // ดึงข้อมูลจาก Google Sheets ทันทีที่เปิดหน้าเว็บ
+    // ดึงข้อมูลจาก Google Sheets
     async function fetchSheetData() {
       try {
         const response = await fetch(CSV_URL);
@@ -575,7 +566,7 @@
 
         if (rows.length < 2) return;
 
-        // ตรวจสอบว่าหัวข้ออยู่ในคอลัมน์ A (แนวตั้ง) ตามภาพที่ผู้ใช้ส่งมาหรือไม่
+        // ตรวจสอบกรณีหัวข้อเรียงในแนวตั้ง (คอลัมน์ A)
         const firstColLabels = rows.map(r => (r[0] || '').toLowerCase().trim());
         const findRowIndex = (keywords) => firstColLabels.findIndex(label => keywords.some(k => label.includes(k)));
 
@@ -588,7 +579,6 @@
         const phoneRowIdx = findRowIndex(['เบอร์', 'โทร']);
         const emailRowIdx = findRowIndex(['อีเมล', 'เมล']);
 
-        // กรณีหัวข้อเรียงในแนวตั้ง (คอลัมน์ A) และข้อมูลแต่ละคนอยู่คอลัมน์ B, C, D...
         if (nameRowIdx !== -1 && (photoRowIdx !== -1 || affilRowIdx !== -1 || phoneRowIdx !== -1)) {
           const maxCols = Math.max(...rows.map(r => r.length));
           for (let col = 1; col < maxCols; col++) {
@@ -646,26 +636,25 @@
     // เริ่มดึงข้อมูลเมื่อโหลดหน้าเว็บเสร็จ
     window.addEventListener('DOMContentLoaded', fetchSheetData);
 
+    // เปิด Popup แสดงข้อมูล
     function openContactModal(name, position, defaultPhone, defaultEmail) {
       document.getElementById('modalName').innerText = name;
       document.getElementById('modalPosition').innerText = position;
       
-      // ค้นหาข้อมูลจาก Google Sheets ก่อน
       const normName = normalizeName(name);
       const sheetData = sheetContacts[normName] || {};
 
-      // แสดงภาพตามลิงก์ในชีทเป็นหลัก (รองรับการแปลงลิงก์ Google Drive อัตโนมัติ)
+      // แสดงภาพตามลิงก์ในชีท
       const modalPhotoEl = document.getElementById('modalPhoto');
       const sheetPhotoUrl = formatImageUrl(sheetData.photo);
       
-      // หากไม่มีลิงก์ในชีท หรือลิงก์โหลดไม่ได้ จะใช้รูปจาก Placeholder หรือการ์ดแทน
       if (sheetPhotoUrl) {
         modalPhotoEl.src = sheetPhotoUrl;
       } else {
-        modalPhotoEl.src = 'https://placehold.co/300x400/e6f0eb/006633?text=No+Photo';
+        modalPhotoEl.src = 'https://placehold.co/600x800/e6f0eb/006633?text=No+Photo';
       }
 
-      // แสดงข้อมูลชั้นปี
+      // แสดงชั้นปี (ถ้ามี)
       const yearEl = document.getElementById('modalYear');
       if (sheetData.year) {
         const yearText = sheetData.year.includes('ปี') ? sheetData.year : `ชั้นปีที่ ${sheetData.year}`;
@@ -675,21 +664,15 @@
         yearEl.classList.add('hidden');
       }
 
-      // แสดงข้อมูลสังกัด / คณะ, ภาควิชา, สาขา
-      document.getElementById('modalFaculty').innerText = sheetData.faculty || 'ยังไม่มีข้อมูล';
+      // แสดงสังกัด / คณะ / สาขา
       document.getElementById('modalDepartment').innerText = sheetData.department || 'ยังไม่มีข้อมูล';
+      document.getElementById('modalFaculty').innerText = sheetData.faculty || 'ยังไม่มีข้อมูล';
       document.getElementById('modalMajor').innerText = sheetData.major || 'ยังไม่มีข้อมูล';
 
-      // ข้อมูลติดต่อ
+      // แสดงเบอร์โทรศัพท์
       const phone = sheetData.phone || defaultPhone;
-      const email = sheetData.email || defaultEmail;
-
       const phoneEl = document.getElementById('modalPhone');
-      const emailEl = document.getElementById('modalEmail');
       const copyPhoneBtn = document.getElementById('copyPhoneBtn');
-      const copyEmailBtn = document.getElementById('copyEmailBtn');
-
-      // จัดการการแสดงผลเบอร์โทรศัพท์
       if (phone && phone.trim() !== '') {
         phoneEl.innerText = phone;
         phoneEl.classList.remove('text-slate-400', 'italic');
@@ -702,7 +685,10 @@
         copyPhoneBtn.classList.add('hidden');
       }
 
-      // จัดการการแสดงผลอีเมล
+      // แสดงอีเมล
+      const email = sheetData.email || defaultEmail;
+      const emailEl = document.getElementById('modalEmail');
+      const copyEmailBtn = document.getElementById('copyEmailBtn');
       if (email && email.trim() !== '') {
         emailEl.innerText = email;
         emailEl.classList.remove('text-slate-400', 'italic');
@@ -727,7 +713,7 @@
       modal.classList.remove('flex');
     }
 
-    // ฟังก์ชันคัดลอกข้อความลงคลิปบอร์ด
+    // คัดลอกข้อความ
     function copyText(elementId, btnId) {
       const text = document.getElementById(elementId).innerText;
       const textarea = document.createElement('textarea');
@@ -737,7 +723,6 @@
       document.execCommand('copy');
       document.body.removeChild(textarea);
 
-      // แสดงสถานะคัดลอกสำเร็จชั่วคราว
       const btn = document.getElementById(btnId);
       const originalHTML = btn.innerHTML;
       btn.innerHTML = '<i data-lucide="check" class="w-4 h-4 text-emerald-600"></i>';
