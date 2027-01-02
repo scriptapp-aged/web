@@ -312,29 +312,29 @@
         // Google Sheet ID จากลิงก์ที่คุณให้มา
         const SHEET_ID = '1MPWNlIESppH5dGo7SYOX1OyHkUCpQpPU6C7TCTAimy8';
 
-        // กำหนดโครงสร้างตำแหน่งและชื่อแท็บใน Google Sheet
+        // กำหนดโครงสร้างตำแหน่ง โดยดึงข้อมูลจากชื่อชีทที่ตรงกับตำแหน่งนั้นๆ โดยตรง
         const ROLES_CONFIG = [
-            // อาจารย์ที่ปรึกษา 2 ท่าน (รองรับการตั้งชื่อชีททั้งแบบมีเลขและไม่มีเลข)
-            { id: 'advisor1', displayTitle: 'อาจารย์ที่ปรึกษา ท่านที่ 1', group: 'advisors', sheetNames: ['อาจารย์ที่ปรึกษา 1', 'อาจารย์ที่ปรึกษา1', 'อาจารย์ที่ปรึกษา'], rowIndex: 0 },
-            { id: 'advisor2', displayTitle: 'อาจารย์ที่ปรึกษา ท่านที่ 2', group: 'advisors', sheetNames: ['อาจารย์ที่ปรึกษา 2', 'อาจารย์ที่ปรึกษา2', 'อาจารย์ที่ปรึกษา'], rowIndex: 1 },
+            // อาจารย์ที่ปรึกษา 2 ท่าน
+            { id: 'advisor1', displayTitle: 'อาจารย์ที่ปรึกษา ท่านที่ 1', group: 'advisors', sheetName: 'อาจารย์ที่ปรึกษา 1' },
+            { id: 'advisor2', displayTitle: 'อาจารย์ที่ปรึกษา ท่านที่ 2', group: 'advisors', sheetName: 'อาจารย์ที่ปรึกษา 2' },
             
             // ประธานชุมนุม
-            { id: 'president', displayTitle: 'ประธานชุมนุม', group: 'president', sheetNames: ['ประธานชุมนุม', 'ประธาน'], rowIndex: 0 },
+            { id: 'president', displayTitle: 'ประธานชุมนุม', group: 'president', sheetName: 'ประธานชุมนุม' },
             
             // รองประธาน
-            { id: 'vp', displayTitle: 'รองประธานชุมนุม', group: 'vp', sheetNames: ['รองประธาน', 'รองประธานชุมนุม'], rowIndex: 0 },
+            { id: 'vp', displayTitle: 'รองประธาน', group: 'vp', sheetName: 'รองประธาน' },
             
             // เลขานุการ และ เหรัญญิก
-            { id: 'secretary', displayTitle: 'เลขานุการ', group: 'core', sheetNames: ['เลขานุการ', 'เลขา'], rowIndex: 0 },
-            { id: 'treasurer', displayTitle: 'เหรัญญิก', group: 'core', sheetNames: ['เหรัญญิก'], rowIndex: 0 },
+            { id: 'secretary', displayTitle: 'เลขานุการ', group: 'core', sheetName: 'เลขานุการ' },
+            { id: 'treasurer', displayTitle: 'เหรัญญิก', group: 'core', sheetName: 'เหรัญญิก' },
             
             // กรรมการ 1 - 6
-            { id: 'comm1', displayTitle: 'กรรมการ 1', group: 'committee', sheetNames: ['กรรมการ 1', 'กรรมการ1'], rowIndex: 0 },
-            { id: 'comm2', displayTitle: 'กรรมการ 2', group: 'committee', sheetNames: ['กรรมการ 2', 'กรรมการ2'], rowIndex: 0 },
-            { id: 'comm3', displayTitle: 'กรรมการ 3', group: 'committee', sheetNames: ['กรรมการ 3', 'กรรมการ3'], rowIndex: 0 },
-            { id: 'comm4', displayTitle: 'กรรมการ 4', group: 'committee', sheetNames: ['กรรมการ 4', 'กรรมการ4'], rowIndex: 0 },
-            { id: 'comm5', displayTitle: 'กรรมการ 5', group: 'committee', sheetNames: ['กรรมการ 5', 'กรรมการ5'], rowIndex: 0 },
-            { id: 'comm6', displayTitle: 'กรรมการ 6', group: 'committee', sheetNames: ['กรรมการ 6', 'กรรมการ6'], rowIndex: 0 },
+            { id: 'comm1', displayTitle: 'กรรมการ 1', group: 'committee', sheetName: 'กรรมการ 1' },
+            { id: 'comm2', displayTitle: 'กรรมการ 2', group: 'committee', sheetName: 'กรรมการ 2' },
+            { id: 'comm3', displayTitle: 'กรรมการ 3', group: 'committee', sheetName: 'กรรมการ 3' },
+            { id: 'comm4', displayTitle: 'กรรมการ 4', group: 'committee', sheetName: 'กรรมการ 4' },
+            { id: 'comm5', displayTitle: 'กรรมการ 5', group: 'committee', sheetName: 'กรรมการ 5' },
+            { id: 'comm6', displayTitle: 'กรรมการ 6', group: 'committee', sheetName: 'กรรมการ 6' },
         ];
 
         // ข้อมูลสำรองกรณีไม่สามารถดึงข้อมูลจาก Sheet ได้บางแท็บ
@@ -577,20 +577,11 @@
             }
 
             let successCount = 0;
-            const sheetCache = {};
 
             for (const role of ROLES_CONFIG) {
-                let parsed = null;
-                
-                for (const name of role.sheetNames) {
-                    if (sheetCache[name] === undefined) {
-                        sheetCache[name] = await fetchSheetData(name);
-                    }
-                    if (sheetCache[name]) {
-                        parsed = parseMemberRow(sheetCache[name], role.rowIndex);
-                        if (parsed) break;
-                    }
-                }
+                // ดึงข้อมูลจากชื่อชีทตามตำแหน่งโดยตรง
+                const table = await fetchSheetData(role.sheetName);
+                const parsed = table ? parseMemberRow(table, 0) : null;
 
                 if (parsed) {
                     successCount++;
