@@ -357,6 +357,114 @@
         let loadedMembers = {};
 
         /**
+         * แปลงลิงก์รูปภาพจาก Google Drive ให้เป็น Direct Link ที่แสดงบน <img> ได้
+         */
+        function formatImageUrl(url) {
+            if (!url || typeof url !== 'string') return '';
+            url = url.trim();
+            // รองรับรูปแบบ /file/d/FILE_ID/view หรือ ?id=FILE_ID
+            const driveMatch = url.match(/\/file\/d\/([a-zA-Z0-9_-]+)/) || url.match(/[?&]id=([a-zA-Z0-9_-]+)/);
+            if (driveMatch && driveMatch[1]) {
+                return `https://drive.google.com/thumbnail?id=${driveMatch[1]}&sz=w1000`;
+            }
+            return url;
+        }
+
+        /**
+         * ดึงข้อมูลจาก Google Sheet ตามชื่อแท็บ (Sheet Name) ผ่าน Google Visualization API
+         */
+        async function fetchSheetData(sheetName) {
+            try {
+                const url = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:json&sheet=${encodeURIComponent(sheetName)}`;
+                const response = await fetch(url);
+                if (!response.ok) return null;
+                
+                const text = await response.text();
+                // ตัด wrapper google.visualization.Query.setResponse(...) ออก
+                const jsonMatch = text.match(/google\.visualization\.Query\.setResponse\(([\s\S]+)\);/);
+                if (!jsonMatch || !jsonMatch[1]) return null;
+                
+                const json = JSON.parse(jsonMatch[1]);
+                if (json.status === 'error' || !json.table) return null;
+                
+                return json.table;
+            } catch (error) {
+                console.warn(`ไม่สามารถดึงข้อมูลจากชีท "${sheetName}":`, error);
+                return null;
+            }
+        }
+
+        /**
+         * แปลงข้อมูลจาก Google Visualization Table เป็น Object สมาชิก
+         * รองรับทั้งตารางแบบแนวนอน (หัวตารางอยู่แถวแรก) และแนวตั้ง (คอลัมน์ A เป็นชื่อหัวข้อ)
+         */
+        function parseMemberRow(table, rowIndex = 0) {
+            if (!table || !table.rows || table.rows.length === 0) return null;
+
+            const getVal = (cell) => (cell && cell.v !== null && cell.v !== undefined) ? String(cell.f || cell.v).trim() : '';
+
+            // สร้าง Helper จับคู่คีย์เวิร์ดภาษาไทย/อังกฤษ
+            const result = { name: '', affiliation: '', faculty: '', major: '', phone: '', email: '', photo: '' };
+            const assignField = (label, value) => {
+                if (!value) return;
+                const l = label.toLowerCase();
+                if (l.includes('ภาพ') || l.includes('รูป') || l.includes('photo') || l.includes('image') || l.includes('pic')) {
+                    result.photo = formatImageUrl(value);
+                } else if (l.includes('ชื่อ') || l.includes('name')) {
+                    result.name = value;
+                } else if (l.includes('สังกัด') || l.includes('affiliation')) {
+                    result.affiliation = value;
+                } else if (l.includes('คณะ') || l.includes('faculty')) {
+                    result.faculty = value;
+                } else if (l.includes('สาขา') || l.includes('major') || l.includes('ภาควิชา')) {
+                    result.major = value;
+                } else if (l.includes('เบอร์') || l.includes('โทร') || l.includes('phone') || l.includes('tel')) {
+                    result.phone = value;
+                } else if (l.includes('อีเมล') || l.includes('mail') || l.includes('email')) {
+                    result.email = value;
+                }
+            };
+
+            // ตรวจสอบว่าเป็นตารางแบบแนวนอน (มี label ใน cols)
+            const cols = table.cols || [];
+            const hasHeaderLabels = cols.some(c => c.label && c.label.trim() !== '');
+
+            if (hasHeaderLabels && table.rows[rowIndex]) {
+                const rowCells = table.rows[rowIndex].c || [];
+                cols.forEach((col, i) => {
+                    assignField(col.label || '', getVal(rowCells[i]));
+                });
+            } else {
+                // กรณีเป็นตารางแบบแนวตั้ง (คอลัมน์ A = หัวข้อ, คอลัมน์ B = ข้อมูล)
+                table.rows.forEach(row => {
+                    const c = row.c || [];
+                    if (c.length >= 2) {
+                        assignField(getVal(c[0]), getVal(c[1]));
+                    }
+                });
+                // หรือกรณีแนวนอนแต่ไม่มี header label (แถวแรกเป็นหัวข้อ)
+                if (!result.name && table.rows.length > rowIndex + 1) {
+                    const headers = (table.rows[0].c || []).map(getVal);
+                    const dataCells = (table.rows[rowIndex + 1].c || []);
+                    headers.forEach((h, i) => assignField(h, getVal(dataCells[i])));
+                }
+            }
+
+            // ถ้าไม่มีชื่อเลย ให้ถือว่าดึงไม่สำเร็จ
+            if (!result.name && !result.photo && !result.email) return null;
+
+            return {
+                name: result.name || '-',
+                affiliation: result.affiliation || 'ชุมนุมฟาร์มนิสิต',
+                faculty: result.faculty || '-',
+                major: result.major || '-',
+                phone: result.phone || '-',
+                email: result.email || '-',
+                photo: result.photo || ''
+            };
+        }
+
+        /**
          * สร้าง HTML การ์ดแสดงผลสไตล์มินิมอลพอร์ตโฟลิโอ (Grayscale -> Color on Hover)
          */
         function createCardHTML(roleConfig, data) {
