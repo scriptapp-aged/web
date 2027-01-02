@@ -375,7 +375,8 @@
          */
         async function fetchSheetData(sheetName) {
             try {
-                const url = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:json&sheet=${encodeURIComponent(sheetName)}`;
+                // ใช้ headers=0 เพื่อให้ได้ข้อมูลครบทุกแถวโดยไม่ให้ Google เดาหัวตารางผิดพลาด
+                const url = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:json&headers=0&sheet=${encodeURIComponent(sheetName)}`;
                 const response = await fetch(url);
                 if (!response.ok) return null;
                 
@@ -425,15 +426,16 @@
                 }
             };
 
-            // ตรวจสอบว่าเป็นตารางแบบแนวนอน (มี label ใน cols)
-            const cols = table.cols || [];
-            const hasHeaderLabels = cols.some(c => c.label && c.label.trim() !== '');
+            const firstRow = (table.rows[0].c || []).map(getVal);
+            const firstRowText = firstRow.join(' ').toLowerCase();
+            // ตรวจสอบว่าแถวแรกเป็นหัวตารางแนวนอนหรือไม่
+            const isHorizontal = table.rows.length > rowIndex + 1 && 
+                                 (firstRowText.includes('ชื่อ') || firstRowText.includes('ภาพ') || firstRowText.includes('คณะ') || firstRowText.includes('อีเมล'));
 
-            if (hasHeaderLabels && table.rows[rowIndex]) {
-                const rowCells = table.rows[rowIndex].c || [];
-                cols.forEach((col, i) => {
-                    assignField(col.label || '', getVal(rowCells[i]));
-                });
+            if (isHorizontal) {
+                const headers = firstRow;
+                const dataCells = (table.rows[rowIndex + 1].c || []);
+                headers.forEach((h, i) => assignField(h, getVal(dataCells[i])));
             } else {
                 // กรณีเป็นตารางแบบแนวตั้ง (คอลัมน์ A = หัวข้อ, คอลัมน์ B = ข้อมูล)
                 table.rows.forEach(row => {
@@ -442,11 +444,19 @@
                         assignField(getVal(c[0]), getVal(c[1]));
                     }
                 });
-                // หรือกรณีแนวนอนแต่ไม่มี header label (แถวแรกเป็นหัวข้อ)
-                if (!result.name && table.rows.length > rowIndex + 1) {
-                    const headers = (table.rows[0].c || []).map(getVal);
-                    const dataCells = (table.rows[rowIndex + 1].c || []);
-                    headers.forEach((h, i) => assignField(h, getVal(dataCells[i])));
+            }
+
+            // กรณี Fallback: ดึงแบบไม่มีคีย์เวิร์ด (เรียงตามลำดับที่ระบุไว้)
+            if (!result.name && !result.photo && table.rows.length >= 1) {
+                const colA = table.rows.map(r => getVal((r.c || [])[0])).filter(Boolean);
+                if (colA.length >= 2 && rowIndex === 0) {
+                    result.photo = formatImageUrl(colA[0]);
+                    result.name = colA[1] || '';
+                    result.affiliation = colA[2] || '';
+                    result.faculty = colA[3] || '';
+                    result.major = colA[4] || '';
+                    result.phone = colA[5] || '';
+                    result.email = colA[6] || '';
                 }
             }
 
