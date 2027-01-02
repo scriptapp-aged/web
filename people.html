@@ -447,19 +447,19 @@
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-5">
             <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-100">
               <p class="text-xs text-slate-500 font-medium mb-1 flex items-center gap-1.5">
-                <i data-lucide="building-2" class="w-3.5 h-3.5 text-ku"></i> สังกัด / คณะ
-              </p>
-              <p id="modalFaculty" class="text-sm sm:text-base font-semibold text-slate-800">-</p>
-            </div>
-            <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-100">
-              <p class="text-xs text-slate-500 font-medium mb-1 flex items-center gap-1.5">
-                <i data-lucide="layers" class="w-3.5 h-3.5 text-ku"></i> ภาควิชา
+                <i data-lucide="layers" class="w-3.5 h-3.5 text-ku"></i> สังกัด
               </p>
               <p id="modalDepartment" class="text-sm sm:text-base font-semibold text-slate-800">-</p>
             </div>
+            <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-100">
+              <p class="text-xs text-slate-500 font-medium mb-1 flex items-center gap-1.5">
+                <i data-lucide="building-2" class="w-3.5 h-3.5 text-ku"></i> คณะ
+              </p>
+              <p id="modalFaculty" class="text-sm sm:text-base font-semibold text-slate-800">-</p>
+            </div>
             <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-100 sm:col-span-2">
               <p class="text-xs text-slate-500 font-medium mb-1 flex items-center gap-1.5">
-                <i data-lucide="book-open" class="w-3.5 h-3.5 text-ku"></i> สาขาวิชา
+                <i data-lucide="book-open" class="w-3.5 h-3.5 text-ku"></i> สาขา
               </p>
               <p id="modalMajor" class="text-sm sm:text-base font-semibold text-slate-800">-</p>
             </div>
@@ -575,35 +575,66 @@
 
         if (rows.length < 2) return;
 
-        // ค้นหาตำแหน่งคอลัมน์จากแถวหัวตาราง (แถวที่ 0)
-        const headers = rows[0].map(h => h.toLowerCase().trim());
-        let nameIdx = headers.findIndex(h => h.includes('ชื่อ') || h.includes('name'));
-        let photoIdx = headers.findIndex(h => h.includes('รูป') || h.includes('ภาพ') || h.includes('photo') || h.includes('image') || h.includes('img'));
-        let facultyIdx = headers.findIndex(h => h.includes('คณะ') || h.includes('สังกัด') || h.includes('faculty'));
-        let deptIdx = headers.findIndex(h => h.includes('ภาควิชา') || h.includes('ภาค') || h.includes('department'));
-        let majorIdx = headers.findIndex(h => h.includes('สาขา') || h.includes('major'));
-        let yearIdx = headers.findIndex(h => h.includes('ชั้นปี') || h.includes('ปี') || h.includes('year'));
-        let phoneIdx = headers.findIndex(h => h.includes('เบอร์') || h.includes('โทร') || h.includes('phone') || h.includes('tel'));
-        let emailIdx = headers.findIndex(h => h.includes('อีเมล') || h.includes('เมล') || h.includes('email') || h.includes('mail'));
+        // ตรวจสอบว่าหัวข้ออยู่ในคอลัมน์ A (แนวตั้ง) ตามภาพที่ผู้ใช้ส่งมาหรือไม่
+        const firstColLabels = rows.map(r => (r[0] || '').toLowerCase().trim());
+        const findRowIndex = (keywords) => firstColLabels.findIndex(label => keywords.some(k => label.includes(k)));
 
-        // ค่าเริ่มต้นถ้าหาชื่อคอลัมน์ไม่เจอ
-        if (nameIdx === -1) nameIdx = 0;
+        const nameRowIdx = findRowIndex(['ชื่อ']);
+        const photoRowIdx = findRowIndex(['ภาพ', 'รูป']);
+        const affilRowIdx = findRowIndex(['สังกัด']);
+        const facultyRowIdx = findRowIndex(['คณะ']);
+        const majorRowIdx = findRowIndex(['สาขา']);
+        const yearRowIdx = findRowIndex(['ชั้นปี', 'ปี']);
+        const phoneRowIdx = findRowIndex(['เบอร์', 'โทร']);
+        const emailRowIdx = findRowIndex(['อีเมล', 'เมล']);
 
-        // วนลูปเก็บข้อมูลแต่ละแถว
-        for (let i = 1; i < rows.length; i++) {
-          const row = rows[i];
-          const rawName = row[nameIdx] || '';
-          const normName = normalizeName(rawName);
-          if (normName) {
-            sheetContacts[normName] = {
-              photo: photoIdx !== -1 ? (row[photoIdx] || '').trim() : '',
-              faculty: facultyIdx !== -1 ? (row[facultyIdx] || '').trim() : '',
-              department: deptIdx !== -1 ? (row[deptIdx] || '').trim() : '',
-              major: majorIdx !== -1 ? (row[majorIdx] || '').trim() : '',
-              year: yearIdx !== -1 ? (row[yearIdx] || '').trim() : '',
-              phone: phoneIdx !== -1 ? (row[phoneIdx] || '').trim() : '',
-              email: emailIdx !== -1 ? (row[emailIdx] || '').trim() : ''
-            };
+        // กรณีหัวข้อเรียงในแนวตั้ง (คอลัมน์ A) และข้อมูลแต่ละคนอยู่คอลัมน์ B, C, D...
+        if (nameRowIdx !== -1 && (photoRowIdx !== -1 || affilRowIdx !== -1 || phoneRowIdx !== -1)) {
+          const maxCols = Math.max(...rows.map(r => r.length));
+          for (let col = 1; col < maxCols; col++) {
+            const rawName = (rows[nameRowIdx] && rows[nameRowIdx][col]) ? rows[nameRowIdx][col] : '';
+            const normName = normalizeName(rawName);
+            if (normName) {
+              sheetContacts[normName] = {
+                photo: (photoRowIdx !== -1 && rows[photoRowIdx] && rows[photoRowIdx][col]) ? rows[photoRowIdx][col].trim() : '',
+                department: (affilRowIdx !== -1 && rows[affilRowIdx] && rows[affilRowIdx][col]) ? rows[affilRowIdx][col].trim() : '',
+                faculty: (facultyRowIdx !== -1 && rows[facultyRowIdx] && rows[facultyRowIdx][col]) ? rows[facultyRowIdx][col].trim() : '',
+                major: (majorRowIdx !== -1 && rows[majorRowIdx] && rows[majorRowIdx][col]) ? rows[majorRowIdx][col].trim() : '',
+                year: (yearRowIdx !== -1 && rows[yearRowIdx] && rows[yearRowIdx][col]) ? rows[yearRowIdx][col].trim() : '',
+                phone: (phoneRowIdx !== -1 && rows[phoneRowIdx] && rows[phoneRowIdx][col]) ? rows[phoneRowIdx][col].trim() : '',
+                email: (emailRowIdx !== -1 && rows[emailRowIdx] && rows[emailRowIdx][col]) ? rows[emailRowIdx][col].trim() : ''
+              };
+            }
+          }
+        } else {
+          // กรณีหัวข้อเรียงในแนวนอน (แถวที่ 1)
+          const headers = rows[0].map(h => h.toLowerCase().trim());
+          let nameIdx = headers.findIndex(h => h.includes('ชื่อ') || h.includes('name'));
+          let photoIdx = headers.findIndex(h => h.includes('รูป') || h.includes('ภาพ') || h.includes('photo') || h.includes('image') || h.includes('img'));
+          let facultyIdx = headers.findIndex(h => h.includes('คณะ') || h.includes('faculty'));
+          let deptIdx = headers.findIndex(h => h.includes('สังกัด') || h.includes('ภาควิชา') || h.includes('ภาค') || h.includes('department'));
+          let majorIdx = headers.findIndex(h => h.includes('สาขา') || h.includes('major'));
+          let yearIdx = headers.findIndex(h => h.includes('ชั้นปี') || h.includes('ปี') || h.includes('year'));
+          let phoneIdx = headers.findIndex(h => h.includes('เบอร์') || h.includes('โทร') || h.includes('phone') || h.includes('tel'));
+          let emailIdx = headers.findIndex(h => h.includes('อีเมล') || h.includes('เมล') || h.includes('email') || h.includes('mail'));
+
+          if (nameIdx === -1) nameIdx = 0;
+
+          for (let i = 1; i < rows.length; i++) {
+            const row = rows[i];
+            const rawName = row[nameIdx] || '';
+            const normName = normalizeName(rawName);
+            if (normName) {
+              sheetContacts[normName] = {
+                photo: photoIdx !== -1 ? (row[photoIdx] || '').trim() : '',
+                faculty: facultyIdx !== -1 ? (row[facultyIdx] || '').trim() : '',
+                department: deptIdx !== -1 ? (row[deptIdx] || '').trim() : '',
+                major: majorIdx !== -1 ? (row[majorIdx] || '').trim() : '',
+                year: yearIdx !== -1 ? (row[yearIdx] || '').trim() : '',
+                phone: phoneIdx !== -1 ? (row[phoneIdx] || '').trim() : '',
+                email: emailIdx !== -1 ? (row[emailIdx] || '').trim() : ''
+              };
+            }
           }
         }
         console.log('โหลดข้อมูลจาก Google Sheets สำเร็จ:', Object.keys(sheetContacts).length, 'รายการ');
