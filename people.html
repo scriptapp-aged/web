@@ -514,25 +514,150 @@
     // ตั้งค่า Google Sheets ID
     const SHEET_ID = '1MPWNlIESppH5dGo7SYOX1OyHkUCpQpPU6C7TCTAimy8';
     const SHEET_NAME = 'ประธานชุมนุม';
-    const CSV_URL = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:csv&sheet=${encodeURIComponent(SHEET_NAME)}`;
     
     let sheetContacts = {};
 
-    // แปลง CSV เป็น Array
-    function parseCSV(str) {
-      const arr = [];
-      let quote = false;
-      for (let row = 0, col = 0, c = 0; c < str.length; c++) {
-        let cc = str[c], nc = str[c+1];
-        arr[row] = arr[row] || [];
-        arr[row][col] = arr[row][col] || '';
-        if (cc == '"' && quote && nc == '"') { arr[row][col] += cc; ++c; continue; }
-        if (cc == '"') { quote = !quote; continue; }
-        if (cc == ',' && !quote) { ++col; continue; }
-        if (cc == '\r' && nc == '\n' && !quote) { ++row; col = 0; ++c; continue; }
-        if (cc == '\n' && !quote) { ++row; col = 0; continue; }
-        if (cc == '\r' && !quote) { ++row; col = 0; continue; }
-        arr[row][col] += cc;
+    // ปรับรูปแบบชื่อให้จับคู่ได้ง่ายขึ้น (ลบคำนำหน้าและเว้นวรรค)
+    function normalizeName(name) {
+      if (!name) return '';
+      return String(name)
+        .replace(/ผู้ช่วยศาสตราจารย์|ผศ\.|อาจารย์|อ\.|ดร\.|นาย|นางสาว|น\.ส\.|นาง/g, '')
+        .replace(/\s+/g, '')
+        .trim();
+    }
+
+    // แปลงลิงก์ Google Drive ให้แสดงรูปภาพได้โดยตรง
+    function formatImageUrl(url) {
+      if (!url) return '';
+      const trimmed = String(url).trim();
+      const match = trimmed.match(/\/file\/d\/([a-zA-Z0-9_-]+)/) || trimmed.match(/[?&]id=([a-zA-Z0-9_-]+)/);
+      if (trimmed.includes('drive.google.com') && match && match[1]) {
+        return `https://drive.google.com/thumbnail?id=${match[1]}&sz=w600`;
+      }
+      return trimmed;
+    }
+
+    // ฟังก์ชันรับข้อมูลจาก Google Sheets แบบ JSONP (แก้ปัญหา CORS 100%)
+    window.handleSheetResponse = function(response) {
+      try {
+        if (!response || response.status === 'error') {
+          console.error('Google Sheets API Error:', response ? response.errors : 'Unknown error');
+          return;
+        }
+
+        const table = response.table;
+        if (!table || !table.rows || table.rows.length === 0) return;
+
+        // แปลงข้อมูลจาก Google Visualization Table เป็น Array 2 มิติ
+        const rows = [];
+        // ถ้าระบบมองแถวแรกเป็น label ของ column ให้ดึงมารวมด้วย
+        const headerLabels = (table.cols || []).map(c => c ? (c.label || '') : '');
+        if (headerLabels.some(l => l.trim() !== '')) {
+          rows.push(headerLabels);
+        }
+        table.rows.forEach(r => {
+          const rowVals = (r.c || []).map(cell => (cell && cell.v !== null && cell.v !== undefined) ? String(cell.v) : '');
+          rows.push(rowVals);
+        });
+
+        console.log('ข้อมูลดิบที่ได้จากชีท "' + SHEET_NAME + '":', rows);
+
+        // ตรวจสอบกรณีหัวข้อเรียงในแนวตั้ง (คอลัมน์ A)
+        const firstColLabels = rows.map(r => (r[0] || '').toLowerCase().trim());
+        const findRowIndex = (keywords) => firstColLabels.findIndex(label => keywords.some(k => label.includes(k)));
+
+        const nameRowIdx = findRowIndex(['ชื่อ']);
+        const photoRowIdx = findRowIndex(['ภาพ', 'รูป']);
+        const affilRowIdx = findRowIndex(['สังกัด']);
+        const facultyRowIdx = findRowIndex(['คณะ']);
+        const majorRowIdx = findRowIndex(['สาขา']);
+        const yearRowIdx = findRowIndex(['ชั้นปี', 'ปี']);
+        const phoneRowIdx = findRowIndex(['เบอร์', 'โทร']);
+        const emailRowIdx = findRowIndex(['อีเมล', 'เมล']);
+
+        if (nameRowIdx !== -1 && (photoRowIdx !== -1 || affilRowIdx !== -1 || phoneRowIdx !== -1)) {
+          const maxCols = Math.max(...rows.map(r => r.length));
+          for (let col = 1; col < maxCols; col++) {
+            const rawName = (rows[nameRowIdx] && rows[nameRowIdx][col]) ? rows[nameRowIdx][col] : '';
+            const normName = normalizeName(rawName);
+            const dataObj = {
+              photo: (photoRowIdx !== -1 && rows[photoRowIdx] && rows[photoRowIdx][col]) ? rows[photoRowIdx][col].trim() : '',
+              department: (affilRowIdx !== -1 && rows[affilRowIdx] && rows[affilRowIdx][col]) ? rows[affilRowIdx][col].trim() : '',
+              faculty: (facultyRowIdx !== -1 && rows[facultyRowIdx] && rows[facultyRowIdx][col]) ? rows[facultyRowIdx][col].trim() : '',
+              major: (majorRowIdx !== -1 && rows[majorRowIdx] && rows[majorRowIdx][col]) ? rows[majorRowIdx][col].trim() : '',
+              year: (yearRowIdx !== -1 && rows[yearRowIdx] && rows[yearRowIdx][col]) ? rows[yearRowIdx][col].trim() : '',
+              phone: (phoneRowIdx !== -1 && rows[phoneRowIdx] && rows[phoneRowIdx][col]) ? rows[phoneRowIdx][col].trim() : '',
+              email: (emailRowIdx !== -1 && rows[emailRowIdx] && rows[emailRowIdx][col]) ? rows[emailRowIdx][col].trim() : ''
+            };
+            if (normName) {
+              sheetContacts[normName] = dataObj;
+            }
+          }
+        } else if (rows.length >= 2) {
+          // กรณีหัวข้อเรียงในแนวนอน (แถวที่ 1)
+          const headers = rows[0].map(h => h.toLowerCase().trim());
+          let nameIdx = headers.findIndex(h => h.includes('ชื่อ') || h.includes('name'));
+          let photoIdx = headers.findIndex(h => h.includes('รูป') || h.includes('ภาพ') || h.includes('photo') || h.includes('image') || h.includes('img'));
+          let facultyIdx = headers.findIndex(h => h.includes('คณะ') || h.includes('faculty'));
+          let deptIdx = headers.findIndex(h => h.includes('สังกัด') || h.includes('ภาควิชา') || h.includes('ภาค') || h.includes('department'));
+          let majorIdx = headers.findIndex(h => h.includes('สาขา') || h.includes('major'));
+          let yearIdx = headers.findIndex(h => h.includes('ชั้นปี') || h.includes('ปี') || h.includes('year'));
+          let phoneIdx = headers.findIndex(h => h.includes('เบอร์') || h.includes('โทร') || h.includes('phone') || h.includes('tel'));
+          let emailIdx = headers.findIndex(h => h.includes('อีเมล') || h.includes('เมล') || h.includes('email') || h.includes('mail'));
+
+          if (nameIdx === -1) nameIdx = 0;
+
+          for (let i = 1; i < rows.length; i++) {
+            const row = rows[i];
+            const rawName = row[nameIdx] || '';
+            const normName = normalizeName(rawName);
+            if (normName) {
+              sheetContacts[normName] = {
+                photo: photoIdx !== -1 ? (row[photoIdx] || '').trim() : '',
+                faculty: facultyIdx !== -1 ? (row[facultyIdx] || '').trim() : '',
+                department: deptIdx !== -1 ? (row[deptIdx] || '').trim() : '',
+                major: majorIdx !== -1 ? (row[majorIdx] || '').trim() : '',
+                year: yearIdx !== -1 ? (row[yearIdx] || '').trim() : '',
+                phone: phoneIdx !== -1 ? (row[phoneIdx] || '').trim() : '',
+                email: emailIdx !== -1 ? (row[emailIdx] || '').trim() : ''
+              };
+            }
+          }
+        }
+        console.log('โหลดข้อมูลจาก Google Sheets สำเร็จ:', Object.keys(sheetContacts).length, 'รายการ', sheetContacts);
+      } catch (err) {
+        console.error('เกิดข้อผิดพลาดในการประมวลผลข้อมูลชีท:', err);
+      }
+    };
+
+    // โหลดข้อมูลด้วย Script Tag (JSONP) แทน fetch เพื่อเลี่ยงปัญหา CORS
+    function fetchSheetData() {
+      const script = document.createElement('script');
+      script.src = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?sheet=${encodeURIComponent(SHEET_NAME)}&tqx=responseHandler:handleSheetResponse`;
+      script.onerror = function() {
+        console.warn('ไม่สามารถเชื่อมต่อ Google Sheets ได้ กรุณาตรวจสอบอินเทอร์เน็ตหรือสิทธิ์การแชร์');
+      };
+      document.body.appendChild(script);
+    }
+
+    // เริ่มดึงข้อมูลเมื่อโหลดหน้าเว็บเสร็จ
+    window.addEventListener('DOMContentLoaded', fetchSheetData);
+
+    // เปิด Popup แสดงข้อมูล
+    function openContactModal(name, position, defaultPhone, defaultEmail) {
+      document.getElementById('modalName').innerText = name;
+      document.getElementById('modalPosition').innerText = position;
+      
+      const normName = normalizeName(name);
+      // ค้นหาแบบตรงตัวก่อน ถ้าไม่เจอให้ค้นหาแบบมีชื่อบางส่วนตรงกัน
+      let sheetData = sheetContacts[normName];
+      if (!sheetData) {
+        const matchedKey = Object.keys(sheetContacts).find(k => k.includes(normName) || normName.includes(k));
+        sheetData = matchedKey ? sheetContacts[matchedKey] : {};
+      }
+      // หากเป็นประธานชุมนุมและในชีทมีข้อมูลเพียงคนเดียว ให้ดึงคนนั้นมาแสดงเลย
+      if (Object.keys(sheetData).length === 0 && position === 'ประธานชุมนุม' && Object.keys(sheetContacts).length === 1) {
+        sheetData = Object.values(sheetContacts)[0];
       }
       return arr;
     }
