@@ -431,94 +431,99 @@
   <!-- =========================================
        MODAL (POPUP) STRUCTURE
        ========================================= -->
-  <div id="contactModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm transition-opacity overflow-y-auto">
-    <div class="bg-white rounded-3xl w-full max-w-lg p-6 sm:p-8 shadow-2xl border border-slate-100 relative modal-animate my-8">
+  <div id="contactModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 sm:p-6 bg-slate-900/70 backdrop-blur-sm transition-opacity overflow-y-auto">
+    <div class="bg-white rounded-[2rem] w-full max-w-4xl shadow-2xl border border-slate-100 relative modal-animate my-auto overflow-hidden flex flex-col md:flex-row">
       
       <!-- ปุ่มปิด Modal -->
-      <button onclick="closeContactModal()" class="absolute top-5 right-5 w-8 h-8 rounded-full bg-slate-100 text-slate-500 hover:bg-red-50 hover:text-red-500 flex items-center justify-center transition-colors z-10">
+      <button onclick="closeContactModal()" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-white/90 md:bg-slate-100 text-slate-600 hover:bg-red-50 hover:text-red-500 flex items-center justify-center transition-colors z-20 shadow-sm">
         <i data-lucide="x" class="w-5 h-5"></i>
       </button>
 
-      <!-- ส่วนหัว Modal: ภาพนิสิต + ชื่อ-นามสกุล + ตำแหน่ง -->
-      <div class="flex flex-col sm:flex-row items-center sm:items-start gap-5 mb-6 pr-0 sm:pr-6 text-center sm:text-left">
-        <div class="w-24 h-32 sm:w-28 sm:h-36 rounded-2xl overflow-hidden bg-slate-100 ring-2 ring-ku/20 shadow-md shrink-0">
-          <img id="modalPhoto" src="https://placehold.co/300x400/e6f0eb/006633?text=Photo" 
-               onerror="this.src='https://placehold.co/300x400/e6f0eb/006633?text=Photo'"
-               alt="ภาพนิสิต" class="w-full h-full object-cover object-top">
-        </div>
-        <div class="flex-grow min-w-0 pt-1">
-          <span id="modalPosition" class="inline-block px-3 py-1 rounded-full bg-ku-pale text-ku text-xs font-semibold mb-2">
-            ตำแหน่ง
-          </span>
-          <h3 id="modalName" class="text-xl sm:text-2xl font-bold text-slate-900 leading-snug mb-1">ชื่อ - นามสกุล</h3>
-          <p id="modalYear" class="text-sm font-medium text-emerald-700 inline-flex items-center gap-1.5 hidden">
-            <i data-lucide="graduation-cap" class="w-4 h-4"></i>
-            <span>ชั้นปีที่ -</span>
-          </p>
-        </div>
+      <!-- ด้านซ้าย: ภาพนิสิตขนาดใหญ่ -->
+      <div class="w-full md:w-5/12 lg:w-[45%] bg-slate-100 relative shrink-0 min-h-[300px] sm:min-h-[380px] md:min-h-[480px]">
+        <img id="modalPhoto" src="https://placehold.co/600x800/e6f0eb/006633?text=Photo" 
+             onerror="this.src='https://placehold.co/600x800/e6f0eb/006633?text=Photo'"
+             alt="ภาพนิสิต" class="w-full h-full object-cover object-top md:absolute md:inset-0">
       </div>
 
-      <!-- ข้อมูลสังกัด / การศึกษา -->
-      <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 mb-4">
-        <div class="p-3 rounded-2xl bg-slate-50 border border-slate-100">
-          <p class="text-[11px] text-slate-500 font-medium mb-0.5 flex items-center gap-1.5">
-            <i data-lucide="building-2" class="w-3.5 h-3.5 text-ku"></i> สังกัด / คณะ
-          </p>
-          <p id="modalFaculty" class="text-sm font-semibold text-slate-800">-</p>
-        </div>
-        <div class="p-3 rounded-2xl bg-slate-50 border border-slate-100">
-          <p class="text-[11px] text-slate-500 font-medium mb-0.5 flex items-center gap-1.5">
-            <i data-lucide="layers" class="w-3.5 h-3.5 text-ku"></i> ภาควิชา
-          </p>
-          <p id="modalDepartment" class="text-sm font-semibold text-slate-800">-</p>
-        </div>
-        <div class="p-3 rounded-2xl bg-slate-50 border border-slate-100 sm:col-span-2">
-          <p class="text-[11px] text-slate-500 font-medium mb-0.5 flex items-center gap-1.5">
-            <i data-lucide="book-open" class="w-3.5 h-3.5 text-ku"></i> สาขาวิชา
-          </p>
-          <p id="modalMajor" class="text-sm font-semibold text-slate-800">-</p>
-        </div>
-      </div>
+      <!-- ด้านขวา: ข้อมูลทั้งหมด -->
+      <div class="w-full md:w-7/12 lg:w-[55%] p-6 sm:p-8 lg:p-10 flex flex-col justify-between bg-white">
+        <div>
+          <!-- ตำแหน่ง, ชื่อ-นามสกุล, ชั้นปี -->
+          <div class="mb-6 pr-8">
+            <span id="modalPosition" class="inline-block px-3.5 py-1.5 rounded-full bg-ku-pale text-ku text-xs sm:text-sm font-semibold mb-3">
+              ตำแหน่ง
+            </span>
+            <h3 id="modalName" class="text-2xl sm:text-3xl font-bold text-slate-900 leading-snug mb-2">ชื่อ - นามสกุล</h3>
+            <p id="modalYear" class="text-sm sm:text-base font-medium text-emerald-700 inline-flex items-center gap-1.5 hidden">
+              <i data-lucide="graduation-cap" class="w-4 h-4 sm:w-5 sm:h-5"></i>
+              <span>ชั้นปีที่ -</span>
+            </p>
+          </div>
 
-      <!-- รายการข้อมูลติดต่อ -->
-      <div class="space-y-2.5">
-        <!-- เบอร์โทรศัพท์ -->
-        <div class="flex items-center justify-between p-3 rounded-2xl bg-slate-50 border border-slate-100">
-          <div class="flex items-center gap-3 min-w-0">
-            <div class="w-9 h-9 rounded-xl bg-emerald-100 text-emerald-600 flex items-center justify-center shrink-0">
-              <i data-lucide="phone" class="w-4 h-4"></i>
+          <!-- ข้อมูลสังกัด / การศึกษา -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-5">
+            <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-100">
+              <p class="text-xs text-slate-500 font-medium mb-1 flex items-center gap-1.5">
+                <i data-lucide="building-2" class="w-3.5 h-3.5 text-ku"></i> สังกัด / คณะ
+              </p>
+              <p id="modalFaculty" class="text-sm sm:text-base font-semibold text-slate-800">-</p>
             </div>
-            <div class="min-w-0">
-              <p class="text-[11px] text-slate-500 font-medium">เบอร์โทรศัพท์</p>
-              <p id="modalPhone" class="text-sm font-semibold text-slate-800 truncate">ยังไม่มีข้อมูล</p>
+            <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-100">
+              <p class="text-xs text-slate-500 font-medium mb-1 flex items-center gap-1.5">
+                <i data-lucide="layers" class="w-3.5 h-3.5 text-ku"></i> ภาควิชา
+              </p>
+              <p id="modalDepartment" class="text-sm sm:text-base font-semibold text-slate-800">-</p>
+            </div>
+            <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-100 sm:col-span-2">
+              <p class="text-xs text-slate-500 font-medium mb-1 flex items-center gap-1.5">
+                <i data-lucide="book-open" class="w-3.5 h-3.5 text-ku"></i> สาขาวิชา
+              </p>
+              <p id="modalMajor" class="text-sm sm:text-base font-semibold text-slate-800">-</p>
             </div>
           </div>
-          <button id="copyPhoneBtn" onclick="copyText('modalPhone', 'copyPhoneBtn')" class="p-2 text-slate-400 hover:text-ku rounded-lg hover:bg-ku-pale transition-colors hidden" title="คัดลอก">
-            <i data-lucide="copy" class="w-4 h-4"></i>
-          </button>
-        </div>
 
-        <!-- อีเมล -->
-        <div class="flex items-center justify-between p-3 rounded-2xl bg-slate-50 border border-slate-100">
-          <div class="flex items-center gap-3 min-w-0">
-            <div class="w-9 h-9 rounded-xl bg-blue-100 text-blue-600 flex items-center justify-center shrink-0">
-              <i data-lucide="mail" class="w-4 h-4"></i>
+          <!-- รายการข้อมูลติดต่อ -->
+          <div class="space-y-3">
+            <!-- เบอร์โทรศัพท์ -->
+            <div class="flex items-center justify-between p-3.5 rounded-2xl bg-slate-50 border border-slate-100">
+              <div class="flex items-center gap-3.5 min-w-0">
+                <div class="w-10 h-10 rounded-xl bg-emerald-100 text-emerald-600 flex items-center justify-center shrink-0">
+                  <i data-lucide="phone" class="w-5 h-5"></i>
+                </div>
+                <div class="min-w-0">
+                  <p class="text-xs text-slate-500 font-medium">เบอร์โทรศัพท์</p>
+                  <p id="modalPhone" class="text-sm sm:text-base font-semibold text-slate-800 truncate">ยังไม่มีข้อมูล</p>
+                </div>
+              </div>
+              <button id="copyPhoneBtn" onclick="copyText('modalPhone', 'copyPhoneBtn')" class="p-2 text-slate-400 hover:text-ku rounded-lg hover:bg-ku-pale transition-colors hidden" title="คัดลอก">
+                <i data-lucide="copy" class="w-4 h-4"></i>
+              </button>
             </div>
-            <div class="min-w-0">
-              <p class="text-[11px] text-slate-500 font-medium">อีเมล</p>
-              <p id="modalEmail" class="text-sm font-semibold text-slate-800 truncate">ยังไม่มีข้อมูล</p>
+
+            <!-- อีเมล -->
+            <div class="flex items-center justify-between p-3.5 rounded-2xl bg-slate-50 border border-slate-100">
+              <div class="flex items-center gap-3.5 min-w-0">
+                <div class="w-10 h-10 rounded-xl bg-blue-100 text-blue-600 flex items-center justify-center shrink-0">
+                  <i data-lucide="mail" class="w-5 h-5"></i>
+                </div>
+                <div class="min-w-0">
+                  <p class="text-xs text-slate-500 font-medium">อีเมล</p>
+                  <p id="modalEmail" class="text-sm sm:text-base font-semibold text-slate-800 truncate">ยังไม่มีข้อมูล</p>
+                </div>
+              </div>
+              <button id="copyEmailBtn" onclick="copyText('modalEmail', 'copyEmailBtn')" class="p-2 text-slate-400 hover:text-ku rounded-lg hover:bg-ku-pale transition-colors hidden" title="คัดลอก">
+                <i data-lucide="copy" class="w-4 h-4"></i>
+              </button>
             </div>
           </div>
-          <button id="copyEmailBtn" onclick="copyText('modalEmail', 'copyEmailBtn')" class="p-2 text-slate-400 hover:text-ku rounded-lg hover:bg-ku-pale transition-colors hidden" title="คัดลอก">
-            <i data-lucide="copy" class="w-4 h-4"></i>
-          </button>
         </div>
-      </div>
 
-      <!-- ปุ่มปิดด้านล่าง -->
-      <button onclick="closeContactModal()" class="mt-6 w-full py-2.5 rounded-xl bg-slate-100 text-slate-700 font-medium text-sm hover:bg-slate-200 transition-colors">
-        ปิดหน้าต่าง
-      </button>
+        <!-- ปุ่มปิดด้านล่าง -->
+        <button onclick="closeContactModal()" class="mt-6 w-full py-3 rounded-xl bg-slate-100 text-slate-700 font-semibold text-sm hover:bg-slate-200 transition-colors">
+          ปิดหน้าต่าง
+        </button>
+      </div>
     </div>
   </div>
 
