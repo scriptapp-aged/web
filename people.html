@@ -5,532 +5,656 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>คณะกรรมการฟาร์ม ปีการศึกษา 2569</title>
 
-  <!-- FONT -->
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- Font: Prompt -->
   <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  
+  <!-- Lucide Icons (สำหรับไอคอนที่สวยงามและคมชัด) -->
+  <script src="https://unpkg.com/lucide@latest"></script>
 
-  <style>
-    :root {
-      --ku-green: #006633;
-      --ku-dark: #064e3b;
-      --text-main: #0f172a;
-      --text-sub: #475569;
-      --bg: #f1f5f9;
-      --glass-bg: rgba(255, 255, 255, 0.85);
-      --glass-border: rgba(0, 102, 51, 0.15);
-    }
-
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-      font-family: 'Prompt', sans-serif;
-      border-radius: 0 !important; 
-    }
-
-    body {
-      background-color: var(--bg);
-      color: var(--text-main);
-      padding: 40px 20px;
-      background-image: 
-        linear-gradient(rgba(15, 23, 42, 0.03) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(15, 23, 42, 0.03) 1px, transparent 1px);
-      background-size: 40px 40px;
-      background-attachment: fixed;
-    }
-
-    .container {
-      max-width: 1200px;
-      margin: 0 auto;
-    }
-
-    /* HEADER */
-    .header-box {
-      background: var(--glass-bg);
-      backdrop-filter: blur(12px);
-      border: 1px solid var(--glass-border);
-      border-left: 8px solid var(--ku-green);
-      padding: 50px 40px;
-      margin-bottom: 40px;
-      box-shadow: 4px 4px 0px rgba(0, 102, 51, 0.05);
-    }
-
-    .header-box h1 {
-      font-size: 2.5rem;
-      font-weight: 700;
-      color: var(--text-main);
-      margin-bottom: 10px;
-      letter-spacing: -0.5px;
-    }
-
-    .header-box p {
-      color: var(--text-sub);
-      font-weight: 400;
-      font-size: 1.1rem;
-      letter-spacing: 1px;
-    }
-
-    /* SECTION TITLES */
-    .section-title {
-      font-size: 1.4rem;
-      font-weight: 600;
-      color: var(--text-main);
-      margin: 60px 0 20px;
-      display: flex;
-      align-items: center;
-      gap: 15px;
-    }
-
-    .section-title::after {
-      content: '';
-      flex-grow: 1;
-      height: 1px;
-      background: var(--glass-border);
-    }
-
-    /* BENTO GRID */
-    .grid-container {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 25px;
-    }
-
-    /* CARD STYLING */
-    .card {
-      background: var(--glass-bg);
-      backdrop-filter: blur(10px);
-      border: 1px solid rgba(255, 255, 255, 1);
-      box-shadow: 4px 4px 0px rgba(0, 0, 0, 0.03);
-      padding: 20px;
-      display: flex;
-      flex-direction: column;
-      transition: transform 0.3s ease, box-shadow 0.3s ease;
-      position: relative;
-    }
-
-    .card:hover {
-      transform: translate(-4px, -4px);
-      box-shadow: 8px 8px 0px rgba(0, 102, 51, 0.15);
-      border-color: var(--ku-green);
-    }
-
-    .president-card {
-      grid-column: 1 / -1;
-      max-width: 400px;
-      margin: 0 auto;
-      border-top: 4px solid var(--ku-green);
-      box-shadow: 6px 6px 0px rgba(0, 102, 51, 0.2);
-    }
-
-    .president-card:hover {
-      box-shadow: 10px 10px 0px rgba(0, 102, 51, 0.3);
-    }
-
-    /* PHOTO */
-    .photo {
-      width: 100%;
-      aspect-ratio: 3/4;
-      background: #e2e8f0;
-      margin-bottom: 20px;
-      overflow: hidden;
-      position: relative;
-    }
-
-    .photo img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      filter: grayscale(15%);
-      transition: filter 0.4s ease, transform 0.4s ease;
-    }
-
-    .card:hover .photo img {
-      filter: grayscale(0%);
-      transform: scale(1.05);
-    }
-
-    /* TEXT */
-    .name {
-      font-size: 1.25rem;
-      font-weight: 600;
-      color: var(--text-main);
-      margin-bottom: 8px;
-    }
-
-    .position {
-      display: inline-flex;
-      background: var(--text-main);
-      color: #ffffff;
-      padding: 6px 14px;
-      font-size: 0.85rem;
-      font-weight: 400;
-      align-self: flex-start;
-      margin-bottom: 20px;
-    }
-
-    .president-card .position,
-    .advisor-position {
-      background: var(--ku-green);
-    }
-
-    /* CONTACT BUTTON */
-    .btn-contact {
-      background: transparent;
-      border: 1px solid var(--ku-green);
-      color: var(--ku-green);
-      padding: 8px 0;
-      font-size: 0.95rem;
-      font-weight: 500;
-      cursor: pointer;
-      transition: all 0.3s ease;
-      text-align: center;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      gap: 8px;
-      margin-top: auto; /* ดันปุ่มให้ไปอยู่ด้านล่างสุดของการ์ดเสมอ */
-    }
-
-    .btn-contact:hover {
-      background: var(--ku-green);
-      color: white;
-      box-shadow: 3px 3px 0px rgba(0, 102, 51, 0.2);
-      transform: translate(-2px, -2px);
-    }
-
-    /* =========================================
-       MODAL (POPUP) STYLES
-       ========================================= */
-    .modal-overlay {
-      position: fixed;
-      top: 0; left: 0;
-      width: 100%; height: 100%;
-      background: rgba(15, 23, 42, 0.7);
-      backdrop-filter: blur(4px);
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      z-index: 1000;
-      opacity: 0;
-      visibility: hidden;
-      transition: all 0.3s ease;
-    }
-
-    .modal-overlay.active {
-      opacity: 1;
-      visibility: visible;
-    }
-
-    .modal-content {
-      background: #ffffff;
-      width: 90%;
-      max-width: 450px;
-      padding: 40px;
-      box-shadow: 10px 10px 0px rgba(0, 102, 51, 0.8);
-      border: 2px solid var(--text-main);
-      transform: translateY(30px);
-      transition: all 0.3s ease;
-      position: relative;
-    }
-
-    .modal-overlay.active .modal-content {
-      transform: translateY(0);
-    }
-
-    .close-btn {
-      position: absolute;
-      top: 15px; right: 20px;
-      background: none;
-      border: none;
-      font-size: 2rem;
-      line-height: 1;
-      color: var(--text-sub);
-      cursor: pointer;
-      transition: color 0.2s;
-    }
-
-    .close-btn:hover {
-      color: #ef4444;
-    }
-
-    .modal-header {
-      margin-bottom: 25px;
-      padding-bottom: 15px;
-      border-bottom: 1px dashed #cbd5e1;
-    }
-
-    #modalName {
-      font-size: 1.5rem;
-      font-weight: 700;
-      color: var(--text-main);
-      margin-bottom: 5px;
-    }
-
-    #modalPosition {
-      font-size: 1rem;
-      color: var(--ku-green);
-      font-weight: 500;
-    }
-
-    .contact-item {
-      display: flex;
-      align-items: center;
-      gap: 15px;
-      margin-bottom: 15px;
-      padding: 12px;
-      background: #f8fafc;
-      border: 1px solid #e2e8f0;
-      word-break: break-all;
-    }
-
-    .contact-icon {
-      width: 24px;
-      height: 24px;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      font-weight: bold;
-      color: white;
-      background: var(--text-main);
-      padding: 16px;
-    }
-
-    .icon-phone { background: #16a34a; }
-    .icon-email { background: #2563eb; }
-
-    .contact-info {
-      display: flex;
-      flex-direction: column;
-    }
-
-    .contact-label {
-      font-size: 0.75rem;
-      color: var(--text-sub);
-      text-transform: uppercase;
-      letter-spacing: 1px;
-    }
-
-    .contact-value {
-      font-size: 1rem;
-      color: var(--text-main);
-      font-weight: 500;
-    }
-
-    /* FOOTER */
-    .footer {
-      margin-top: 80px;
-      padding: 30px;
-      background: var(--text-main);
-      color: #ffffff;
-      text-align: center;
-      font-weight: 300;
-      font-size: 0.95rem;
-      letter-spacing: 1px;
-    }
-
-    @media (max-width: 768px) {
-      .header-box { padding: 30px 20px; }
-      .header-box h1 { font-size: 2rem; }
-      .president-card { grid-column: auto; max-width: 100%; }
-      .modal-content { padding: 30px 20px; }
-    }
-  </style>
-</head>
-
-<body>
-
-  <div class="container">
-
-    <!-- HEADER -->
-    <div class="header-box">
-      <h1>แผนผังตำแหน่งชุมนุมฟาร์มนิสิต ปีการศึกษา 2569</h1>
-      <p>คณะศึกษาศาสตร์และพัฒนศาสตร์ มหาวิทยาลัยเกษตรศาสตร์ วิทยาเขตกำแพงแสน</p>
-    </div>
-
-    <!-- อาจารย์ที่ปรึกษา -->
-    <div class="section-title">อาจารย์ที่ปรึกษา</div>
-    <div class="grid-container">
-      <div class="card">
-        <div class="photo">
-          <img src="cc (2).png" alt="ผู้ช่วยศาสตราจารย์ ดร.นิรันดร์ ยิ่งยวด">
-        </div>
-        <div class="name">ผู้ช่วยศาสตราจารย์ ดร.นิรันดร์ ยิ่งยวด</div>
-        <div class="position advisor-position">อาจารย์ที่ปรึกษา</div>
-        <button class="btn-contact" onclick="openContactModal('ผศ. ดร.นิรันดร์ ยิ่งยวด', 'อาจารย์ที่ปรึกษา', '', '')">
-          💬 ข้อมูลติดต่อ
-        </button>
-      </div>
-
-      <div class="card">
-        <div class="photo">
-          <img src="1.png" alt="อาจารย์ ดร.อรวรรณ บุญทัน">
-        </div>
-        <div class="name">อ.ดร.อรวรรณ บุญทัน</div>
-        <div class="position advisor-position">อาจารย์ที่ปรึกษา</div>
-        <button class="btn-contact" onclick="openContactModal('อ. ดร.อรวรรณ บุญทัน', 'อาจารย์ที่ปรึกษา', '', '')">
-          💬 ข้อมูลติดต่อ
-        </button>
-      </div>
-    </div>
-
-    <!-- ประธานชุมนุม -->
-    <div class="section-title">ประธานชุมนุม</div>
-    <div class="grid-container">
-      <div class="card president-card">
-        <div class="photo">
-          <img src="ศุภเสกย์2.png" alt="นายศุภเสกย์ นิลเทพา">
-        </div>
-        <div class="name">นายศุภเสกย์ นิลเทพา</div>
-        <div class="position">ประธานชุมนุม</div>
-        <button class="btn-contact" onclick="openContactModal('นายศุภเสกย์ นิลเทพา', 'ประธานชุมนุม', '', '')">
-          💬 ข้อมูลติดต่อ
-        </button>
-      </div>
-    </div>
-
-    <!-- คณะกรรมการฝ่ายบริหาร -->
-    <div class="section-title">คณะกรรมการฝ่ายบริหาร</div>
-    <div class="grid-container">
-      
-      <div class="card">
-        <div class="photo"><img src="กนกพล2.png" alt="นายกนกพล แซ่แต้"></div>
-        <div class="name">นายกนกพล แซ่แต้</div>
-        <div class="position">รองประธานชุมนุมคนที่ 1</div>
-        <button class="btn-contact" onclick="openContactModal('นายกนกพล แซ่แต้', 'รองประธานชุมนุมคนที่ 1', '', '')">💬 ข้อมูลติดต่อ</button>
-      </div>
-
-      <div class="card">
-        <div class="photo"><img src="" alt="ว่าง"></div>
-        <div class="name">-ว่าง-</div>
-        <div class="position">รองประธานชุมนุมคนที่ 2</div>
-      </div>
-
-      <div class="card">
-        <div class="photo"><img src="ชมวิว2.png" alt="นางสาวทรายขวัญ วาปีโท"></div>
-        <div class="name">นางสาวทรายขวัญ วาปีโท</div>
-        <div class="position">เลขานุการ</div>
-        <button class="btn-contact" onclick="openContactModal('นางสาวทรายขวัญ วาปีโท', 'เลขานุการ', '', '')">💬 ข้อมูลติดต่อ</button>
-      </div>
-
-      <div class="card">
-        <div class="photo"><img src="เมธี2.png" alt="นายเมธี ใจสุขดี"></div>
-        <div class="name">นายเมธี ใจสุขดี</div>
-        <div class="position">เหรัญญิก</div>
-        <button class="btn-contact" onclick="openContactModal('นายเมธี ใจสุขดี', 'เหรัญญิก', '093-0879722', 'methi.j@ku.th')">💬 ข้อมูลติดต่อ</button>
-      </div>
-    </div>
-
-    <!-- กรรมการ -->
-    <div class="section-title">กรรมการ</div>
-    <div class="grid-container">
-      
-      <div class="card">
-        <div class="photo"><img src="โก๋2.png" alt="นางสาวพสุชล สิรินธรานนท์"></div>
-        <div class="name">นางสาวพสุชล สิรินธรานนท์</div>
-        <div class="position">ประธานโครงการผัก</div>
-        <button class="btn-contact" onclick="openContactModal('นางสาวพสุชล สิรินธรานนท์', 'ประธานโครงการผัก', '', '')">💬 ข้อมูลติดต่อ</button>
-      </div>
-
-      <div class="card">
-        <div class="photo"><img src="อนุรักษ์2.png" alt="นายอนุรักษ์ ผสมทรัพย์"></div>
-        <div class="name">นายอนุรักษ์ ผสมทรัพย์</div>
-        <div class="position">ประธานโครงการ Bakery</div>
-        <button class="btn-contact" onclick="openContactModal('นายอนุรักษ์ ผสมทรัพย์', 'ประธานโครงการ Bakery', '', '')">💬 ข้อมูลติดต่อ</button>
-      </div>
-
-      <div class="card">
-        <div class="photo"><img src="ยุภารัตน์2.png" alt="นางสาวยุภารัตน์ โจมคำ"></div>
-        <div class="name">นางสาวยุภารัตน์ โจมคำ</div>
-        <div class="position">ประธานโครงการไฮโดรโปนิกส์</div>
-        <button class="btn-contact" onclick="openContactModal('นางสาวยุภารัตน์ โจมคำ', 'ประธานโครงการไฮโดรโปนิกส์', '', '')">💬 ข้อมูลติดต่อ</button>
-      </div>
-
-      <div class="card">
-        <div class="photo"><img src="กัลยาพร2.png" alt="นางสาวกัลยาพร ดีทองอ่อน"></div>
-        <div class="name">นางสาวกัลยาพร ดีทองอ่อน</div>
-        <div class="position">ประธานโครงการไม้ดอก</div>
-        <button class="btn-contact" onclick="openContactModal('นางสาวกัลยาพร ดีทองอ่อน', 'ประธานโครงการไม้ดอก', '', '')">💬 ข้อมูลติดต่อ</button>
-      </div>
-
-      <div class="card">
-        <div class="photo"><img src="กันยาพร2.png" alt="นางสาวกันยาพร พันธุเดช"></div>
-        <div class="name">นางสาวกันยาพร พันธุเดช</div>
-        <div class="position">ประธานโครงการเห็ด</div>
-        <button class="btn-contact" onclick="openContactModal('นางสาวกันยาพร พันธุเดช', 'ประธานโครงการเห็ด', '', '')">💬 ข้อมูลติดต่อ</button>
-      </div>
-
-      <div class="card">
-        <div class="photo"><img src="กิตยากร2.png" alt="นางสาวกิตยากร พิจิตร"></div>
-        <div class="name">นางสาวกิตยากร พิจิตร</div>
-        <div class="position">ประธานโครงการแคคตัส</div>
-        <button class="btn-contact" onclick="openContactModal('นางสาวกิตยากร พิจิตร', 'ประธานโครงการแคคตัส', '', '')">💬 ข้อมูลติดต่อ</button>
-      </div>
-
-    </div>
-  </div>
-
-  <!-- FOOTER -->
-  <div class="footer">
-    KU KPS • ชุมนุมฟาร์มนิสิต • ปีการศึกษา 2569
-  </div>
-
-
-  <!-- =========================================
-       MODAL (POPUP) STRUCTURE
-       ========================================= -->
-  <div id="contactModal" class="modal-overlay">
-    <div class="modal-content">
-      <button class="close-btn" onclick="closeContactModal()">&times;</button>
-      
-      <div class="modal-header">
-        <div id="modalName">ชื่อ - นามสกุล</div>
-        <div id="modalPosition">ตำแหน่ง</div>
-      </div>
-
-      <!-- เบอร์โทรศัพท์ -->
-      <div class="contact-item">
-        <div class="contact-icon icon-phone">📞</div>
-        <div class="contact-info">
-          <span class="contact-label">Telephone</span>
-          <span class="contact-value" id="modalPhone">-</span>
-        </div>
-      </div>
-
-      <!-- EMAIL -->
-      <div class="contact-item">
-        <div class="contact-icon icon-email">✉️</div>
-        <div class="contact-info">
-          <span class="contact-label">Email Address</span>
-          <span class="contact-value" id="modalEmail">-</span>
-        </div>
-      </div>
-
-    </div>
-  </div>
-
-  <!-- =========================================
-       JAVASCRIPT FOR MODAL
-       ========================================= -->
   <script>
-    function openContactModal(name, position, phone, email) {
-      document.getElementById('modalName').innerText = name;
-      document.getElementById('modalPosition').innerText = position;
-      document.getElementById('modalPhone').innerText = phone;
-      document.getElementById('modalEmail').innerText = email;
-      
-      document.getElementById('contactModal').classList.add('active');
-    }
-
-    function closeContactModal() {
-      document.getElementById('contactModal').classList.remove('active');
-    }
-
-    window.onclick = function(event) {
-      const modal = document.getElementById('contactModal');
-      if (event.target == modal) {
-        closeContactModal();
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Prompt', 'sans-serif'],
+          },
+          colors: {
+            ku: {
+              DEFAULT: '#006633',
+              light: '#008844',
+              dark: '#004d26',
+              pale: '#e6f0eb',
+            }
+          }
+        }
       }
     }
   </script>
 
+  <style>
+    /* พื้นหลังสไตล์ Modern Minimal พร้อม Ambient Gradient */
+    body {
+      background-color: #f4f7f5;
+      background-image: 
+        radial-gradient(at 0% 0%, rgba(0, 102, 51, 0.08) 0px, transparent 50%),
+        radial-gradient(at 100% 0%, rgba(16, 185, 129, 0.08) 0px, transparent 50%),
+        radial-gradient(at 50% 100%, rgba(0, 102, 51, 0.05) 0px, transparent 50%);
+      background-attachment: fixed;
+    }
+
+    /* Glassmorphism Utility */
+    .glass-card {
+      background: rgba(255, 255, 255, 0.85);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.9);
+      box-shadow: 0 4px 24px -4px rgba(15, 23, 42, 0.04), 0 0 0 1px rgba(15, 23, 42, 0.04);
+    }
+
+    .glass-card:hover {
+      background: rgba(255, 255, 255, 0.98);
+      box-shadow: 0 20px 35px -10px rgba(0, 102, 51, 0.12), 0 0 0 1px rgba(0, 102, 51, 0.2);
+      transform: translateY(-4px);
+    }
+
+    /* แอนิเมชันสำหรับ Modal */
+    @keyframes modalShow {
+      from { opacity: 0; transform: scale(0.95) translateY(10px); }
+      to { opacity: 1; transform: scale(1) translateY(0); }
+    }
+    .modal-animate {
+      animation: modalShow 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+  </style>
+</head>
+<body class="text-slate-800 antialiased min-h-screen flex flex-col selection:bg-ku selection:text-white">
+
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14 flex-grow w-full">
+
+    <!-- HERO HEADER SECTION -->
+    <header class="relative glass-card rounded-[2rem] p-8 sm:p-14 overflow-hidden mb-16">
+      <!-- Decorative gradient mesh -->
+      <div class="absolute -top-24 -right-24 w-96 h-96 bg-gradient-to-br from-ku/15 to-emerald-300/20 rounded-full blur-3xl pointer-events-none"></div>
+      <div class="absolute -bottom-24 -left-24 w-72 h-72 bg-gradient-to-tr from-emerald-200/30 to-teal-100/20 rounded-full blur-3xl pointer-events-none"></div>
+      
+      <div class="relative z-10 flex flex-col md:flex-row items-start md:items-center justify-between gap-8">
+        <div class="max-w-2xl">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-ku/5 border border-ku/10 text-ku font-semibold text-xs sm:text-sm mb-5">
+            <i data-lucide="sparkles" class="w-4 h-4"></i>
+            <span>คณะกรรมการบริหารชุดใหม่ • ปีการศึกษา 2569</span>
+          </div>
+          <h1 class="text-3xl sm:text-5xl font-bold text-slate-900 tracking-tight leading-[1.15]">
+            แผนผังตำแหน่ง<br class="hidden sm:block" />
+            <span class="text-transparent bg-clip-text bg-gradient-to-r from-ku via-emerald-600 to-teal-600">ชุมนุมฟาร์มนิสิต</span>
+          </h1>
+          <p class="mt-4 text-base sm:text-lg text-slate-600 font-light leading-relaxed">
+            คณะศึกษาศาสตร์และพัฒนศาสตร์ มหาวิทยาลัยเกษตรศาสตร์ วิทยาเขตกำแพงแสน
+          </p>
+        </div>
+        
+        <div class="hidden md:flex items-center justify-center w-24 h-24 rounded-3xl bg-gradient-to-br from-ku to-emerald-600 text-white shadow-xl shadow-ku/25 rotate-3 hover:rotate-0 transition-transform duration-300 shrink-0">
+          <i data-lucide="users" class="w-11 h-11"></i>
+        </div>
+      </div>
+    </header>
+
+    <!-- 1. อาจารย์ที่ปรึกษา -->
+    <section class="mb-20">
+      <div class="flex items-center gap-4 mb-8">
+        <div class="w-10 h-10 rounded-2xl bg-white shadow-sm border border-slate-200/80 flex items-center justify-center text-ku">
+          <i data-lucide="graduation-cap" class="w-5 h-5"></i>
+        </div>
+        <div>
+          <h2 class="text-2xl font-bold text-slate-900 tracking-tight">อาจารย์ที่ปรึกษา</h2>
+          <p class="text-xs text-slate-500">Faculty Advisors</p>
+        </div>
+        <div class="h-px bg-gradient-to-r from-slate-200 to-transparent flex-grow ml-2"></div>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-8 max-w-4xl mx-auto">
+        <!-- อาจารย์ท่านที่ 1 -->
+        <div class="group glass-card rounded-3xl p-4 transition-all duration-300 flex flex-col">
+          <div class="aspect-[3/4] w-full rounded-2xl overflow-hidden bg-slate-100 mb-5 relative ring-1 ring-slate-900/5">
+            <img src="cc (2).png" alt="ผู้ช่วยศาสตราจารย์ ดร.นิรันดร์ ยิ่งยวด" 
+                 onerror="this.src='https://placehold.co/600x800/e6f0eb/006633?text=Photo+Not+Found'"
+                 class="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500">
+          </div>
+          <div class="px-2 flex-grow flex flex-col">
+            <span class="inline-flex self-start items-center px-3 py-1 rounded-full text-xs font-semibold bg-ku/10 text-ku mb-3">
+              อาจารย์ที่ปรึกษา
+            </span>
+            <h3 class="text-lg font-bold text-slate-900 mb-4">ผู้ช่วยศาสตราจารย์ ดร.นิรันดร์ ยิ่งยวด</h3>
+            <button onclick="openContactModal('ผศ. ดร.นิรันดร์ ยิ่งยวด', 'อาจารย์ที่ปรึกษา', '', '')"
+                    class="mt-auto w-full py-2.5 px-4 rounded-xl bg-slate-900/5 text-slate-700 font-medium text-sm hover:bg-ku hover:text-white hover:shadow-lg hover:shadow-ku/20 transition-all duration-200 flex items-center justify-center gap-2">
+              <i data-lucide="message-square" class="w-4 h-4"></i> ข้อมูลติดต่อ
+            </button>
+          </div>
+        </div>
+
+        <!-- อาจารย์ท่านที่ 2 -->
+        <div class="group glass-card rounded-3xl p-4 transition-all duration-300 flex flex-col">
+          <div class="aspect-[3/4] w-full rounded-2xl overflow-hidden bg-slate-100 mb-5 relative ring-1 ring-slate-900/5">
+            <img src="1.png" alt="อาจารย์ ดร.อรวรรณ บุญทัน"
+                 onerror="this.src='https://placehold.co/600x800/e6f0eb/006633?text=Photo+Not+Found'"
+                 class="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500">
+          </div>
+          <div class="px-2 flex-grow flex flex-col">
+            <span class="inline-flex self-start items-center px-3 py-1 rounded-full text-xs font-semibold bg-ku/10 text-ku mb-3">
+              อาจารย์ที่ปรึกษา
+            </span>
+            <h3 class="text-lg font-bold text-slate-900 mb-4">อ.ดร.อรวรรณ บุญทัน</h3>
+            <button onclick="openContactModal('อ. ดร.อรวรรณ บุญทัน', 'อาจารย์ที่ปรึกษา', '', '')"
+                    class="mt-auto w-full py-2.5 px-4 rounded-xl bg-slate-900/5 text-slate-700 font-medium text-sm hover:bg-ku hover:text-white hover:shadow-lg hover:shadow-ku/20 transition-all duration-200 flex items-center justify-center gap-2">
+              <i data-lucide="message-square" class="w-4 h-4"></i> ข้อมูลติดต่อ
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. ประธานชุมนุม -->
+    <section class="mb-20">
+      <div class="flex items-center gap-4 mb-8">
+        <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-ku to-emerald-600 shadow-md shadow-ku/20 flex items-center justify-center text-white">
+          <i data-lucide="crown" class="w-5 h-5"></i>
+        </div>
+        <div>
+          <h2 class="text-2xl font-bold text-slate-900 tracking-tight">ประธานชุมนุม</h2>
+          <p class="text-xs text-slate-500">Club President</p>
+        </div>
+        <div class="h-px bg-gradient-to-r from-slate-200 to-transparent flex-grow ml-2"></div>
+      </div>
+
+      <div class="max-w-md mx-auto">
+        <div class="group glass-card rounded-[2rem] p-5 border-2 border-ku/25 hover:border-ku/60 transition-all duration-300 relative">
+          <!-- Badge ตกแต่ง -->
+          <div class="absolute -top-3.5 left-1/2 -translate-x-1/2 bg-gradient-to-r from-ku to-emerald-600 text-white px-5 py-1.5 rounded-full text-xs font-semibold shadow-md shadow-ku/25 tracking-wide flex items-center gap-1.5 z-10">
+            <i data-lucide="crown" class="w-3.5 h-3.5"></i> ผู้นำชุมนุม
+          </div>
+
+          <div class="aspect-[3/4] w-full rounded-2xl overflow-hidden bg-slate-100 mb-5 ring-1 ring-slate-900/5">
+            <img src="ศุภเสกย์2.png" alt="นายศุภเสกย์ นิลเทพา"
+                 onerror="this.src='https://placehold.co/600x800/e6f0eb/006633?text=Photo+Not+Found'"
+                 class="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500">
+          </div>
+          <div class="text-center px-2">
+            <h3 class="text-xl font-bold text-slate-900 mb-1">นายศุภเสกย์ นิลเทพา</h3>
+            <p class="text-ku font-semibold text-sm mb-5">ประธานชุมนุม</p>
+            <button onclick="openContactModal('นายศุภเสกย์ นิลเทพา', 'ประธานชุมนุม', '', '')"
+                    class="w-full py-3 px-4 rounded-xl bg-gradient-to-r from-ku to-emerald-600 text-white font-medium text-sm hover:opacity-95 shadow-lg shadow-ku/25 transition-all duration-200 flex items-center justify-center gap-2">
+              <i data-lucide="message-square" class="w-4 h-4"></i> ข้อมูลติดต่อ
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. คณะกรรมการฝ่ายบริหาร -->
+    <section class="mb-20">
+      <div class="flex items-center gap-4 mb-8">
+        <div class="w-10 h-10 rounded-2xl bg-white shadow-sm border border-slate-200/80 flex items-center justify-center text-ku">
+          <i data-lucide="briefcase" class="w-5 h-5"></i>
+        </div>
+        <div>
+          <h2 class="text-2xl font-bold text-slate-900 tracking-tight">คณะกรรมการฝ่ายบริหาร</h2>
+          <p class="text-xs text-slate-500">Executive Committee</p>
+        </div>
+        <div class="h-px bg-gradient-to-r from-slate-200 to-transparent flex-grow ml-2"></div>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        
+        <!-- รองประธานคนที่ 1 -->
+        <div class="group glass-card rounded-3xl p-4 transition-all duration-300 flex flex-col">
+          <div class="aspect-[3/4] w-full rounded-2xl overflow-hidden bg-slate-100 mb-4 ring-1 ring-slate-900/5">
+            <img src="กนกพล2.png" alt="นายกนกพล แซ่แต้"
+                 onerror="this.src='https://placehold.co/600x800/e6f0eb/006633?text=Photo+Not+Found'"
+                 class="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500">
+          </div>
+          <div class="px-1 flex-grow flex flex-col">
+            <span class="inline-flex self-start items-center px-2.5 py-1 rounded-lg text-xs font-medium bg-slate-100 text-slate-700 mb-2.5">
+              รองประธานชุมนุมคนที่ 1
+            </span>
+            <h3 class="text-base font-bold text-slate-900 mb-4">นายกนกพล แซ่แต้</h3>
+            <button onclick="openContactModal('นายกนกพล แซ่แต้', 'รองประธานชุมนุมคนที่ 1', '', '')"
+                    class="mt-auto w-full py-2 px-3 rounded-xl bg-slate-900/5 text-slate-700 font-medium text-sm hover:bg-ku hover:text-white transition-all flex items-center justify-center gap-2">
+              <i data-lucide="message-square" class="w-4 h-4"></i> ข้อมูลติดต่อ
+            </button>
+          </div>
+        </div>
+
+        <!-- รองประธานคนที่ 2 (ว่าง) -->
+        <div class="bg-white/40 backdrop-blur-sm rounded-3xl p-4 border-2 border-dashed border-slate-300 flex flex-col">
+          <div class="aspect-[3/4] w-full rounded-2xl bg-slate-200/40 mb-4 flex flex-col items-center justify-center text-slate-400">
+            <i data-lucide="user-plus" class="w-12 h-12 mb-2 opacity-50"></i>
+            <span class="text-sm font-medium">ไม่มีข้อมูลรูปภาพ</span>
+          </div>
+          <div class="px-1 flex-grow flex flex-col">
+            <span class="inline-flex self-start items-center px-2.5 py-1 rounded-lg text-xs font-medium bg-slate-200/60 text-slate-500 mb-2.5">
+              รองประธานชุมนุมคนที่ 2
+            </span>
+            <h3 class="text-base font-medium text-slate-400 italic mb-4">- ตำแหน่งว่าง -</h3>
+          </div>
+        </div>
+
+        <!-- เลขานุการ -->
+        <div class="group glass-card rounded-3xl p-4 transition-all duration-300 flex flex-col">
+          <div class="aspect-[3/4] w-full rounded-2xl overflow-hidden bg-slate-100 mb-4 ring-1 ring-slate-900/5">
+            <img src="ชมวิว2.png" alt="นางสาวทรายขวัญ วาปีโท"
+                 onerror="this.src='https://placehold.co/600x800/e6f0eb/006633?text=Photo+Not+Found'"
+                 class="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500">
+          </div>
+          <div class="px-1 flex-grow flex flex-col">
+            <span class="inline-flex self-start items-center px-2.5 py-1 rounded-lg text-xs font-medium bg-slate-100 text-slate-700 mb-2.5">
+              เลขานุการ
+            </span>
+            <h3 class="text-base font-bold text-slate-900 mb-4">นางสาวทรายขวัญ วาปีโท</h3>
+            <button onclick="openContactModal('นางสาวทรายขวัญ วาปีโท', 'เลขานุการ', '', '')"
+                    class="mt-auto w-full py-2 px-3 rounded-xl bg-slate-900/5 text-slate-700 font-medium text-sm hover:bg-ku hover:text-white transition-all flex items-center justify-center gap-2">
+              <i data-lucide="message-square" class="w-4 h-4"></i> ข้อมูลติดต่อ
+            </button>
+          </div>
+        </div>
+
+        <!-- เหรัญญิก -->
+        <div class="group glass-card rounded-3xl p-4 transition-all duration-300 flex flex-col">
+          <div class="aspect-[3/4] w-full rounded-2xl overflow-hidden bg-slate-100 mb-4 ring-1 ring-slate-900/5">
+            <img src="เมธี2.png" alt="นายเมธี ใจสุขดี"
+                 onerror="this.src='https://placehold.co/600x800/e6f0eb/006633?text=Photo+Not+Found'"
+                 class="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500">
+          </div>
+          <div class="px-1 flex-grow flex flex-col">
+            <span class="inline-flex self-start items-center px-2.5 py-1 rounded-lg text-xs font-medium bg-slate-100 text-slate-700 mb-2.5">
+              เหรัญญิก
+            </span>
+            <h3 class="text-base font-bold text-slate-900 mb-4">นายเมธี ใจสุขดี</h3>
+            <button onclick="openContactModal('นายเมธี ใจสุขดี', 'เหรัญญิก', '093-0879722', 'methi.j@ku.th')"
+                    class="mt-auto w-full py-2 px-3 rounded-xl bg-slate-900/5 text-slate-700 font-medium text-sm hover:bg-ku hover:text-white transition-all flex items-center justify-center gap-2">
+              <i data-lucide="message-square" class="w-4 h-4"></i> ข้อมูลติดต่อ
+            </button>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- 4. กรรมการ (ประธานโครงการ) -->
+    <section>
+      <div class="flex items-center gap-4 mb-8">
+        <div class="w-10 h-10 rounded-2xl bg-white shadow-sm border border-slate-200/80 flex items-center justify-center text-ku">
+          <i data-lucide="layout-grid" class="w-5 h-5"></i>
+        </div>
+        <div>
+          <h2 class="text-2xl font-bold text-slate-900 tracking-tight">กรรมการ (ประธานโครงการ)</h2>
+          <p class="text-xs text-slate-500">Project Leaders</p>
+        </div>
+        <div class="h-px bg-gradient-to-r from-slate-200 to-transparent flex-grow ml-2"></div>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        
+        <!-- โครงการผัก -->
+        <div class="group glass-card rounded-3xl p-4 transition-all duration-300 flex flex-col">
+          <div class="aspect-[3/4] w-full rounded-2xl overflow-hidden bg-slate-100 mb-4 ring-1 ring-slate-900/5">
+            <img src="โก๋2.png" alt="นางสาวพสุชล สิรินธรานนท์"
+                 onerror="this.src='https://placehold.co/600x800/e6f0eb/006633?text=Photo+Not+Found'"
+                 class="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500">
+          </div>
+          <div class="px-1 flex-grow flex flex-col">
+            <span class="inline-flex self-start items-center px-2.5 py-1 rounded-lg text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200/60 mb-2.5">
+              ประธานโครงการผัก
+            </span>
+            <h3 class="text-base font-bold text-slate-900 mb-4">นางสาวพสุชล สิรินธรานนท์</h3>
+            <button onclick="openContactModal('นางสาวพสุชล สิรินธรานนท์', 'ประธานโครงการผัก', '', '')"
+                    class="mt-auto w-full py-2 px-3 rounded-xl bg-slate-900/5 text-slate-700 font-medium text-sm hover:bg-ku hover:text-white transition-all flex items-center justify-center gap-2">
+              <i data-lucide="message-square" class="w-4 h-4"></i> ข้อมูลติดต่อ
+            </button>
+          </div>
+        </div>
+
+        <!-- โครงการ Bakery -->
+        <div class="group glass-card rounded-3xl p-4 transition-all duration-300 flex flex-col">
+          <div class="aspect-[3/4] w-full rounded-2xl overflow-hidden bg-slate-100 mb-4 ring-1 ring-slate-900/5">
+            <img src="อนุรักษ์2.png" alt="นายอนุรักษ์ ผสมทรัพย์"
+                 onerror="this.src='https://placehold.co/600x800/e6f0eb/006633?text=Photo+Not+Found'"
+                 class="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500">
+          </div>
+          <div class="px-1 flex-grow flex flex-col">
+            <span class="inline-flex self-start items-center px-2.5 py-1 rounded-lg text-xs font-semibold bg-amber-50 text-amber-700 border border-amber-200/60 mb-2.5">
+              ประธานโครงการ Bakery
+            </span>
+            <h3 class="text-base font-bold text-slate-900 mb-4">นายอนุรักษ์ ผสมทรัพย์</h3>
+            <button onclick="openContactModal('นายอนุรักษ์ ผสมทรัพย์', 'ประธานโครงการ Bakery', '', '')"
+                    class="mt-auto w-full py-2 px-3 rounded-xl bg-slate-900/5 text-slate-700 font-medium text-sm hover:bg-ku hover:text-white transition-all flex items-center justify-center gap-2">
+              <i data-lucide="message-square" class="w-4 h-4"></i> ข้อมูลติดต่อ
+            </button>
+          </div>
+        </div>
+
+        <!-- โครงการไฮโดรโปนิกส์ -->
+        <div class="group glass-card rounded-3xl p-4 transition-all duration-300 flex flex-col">
+          <div class="aspect-[3/4] w-full rounded-2xl overflow-hidden bg-slate-100 mb-4 ring-1 ring-slate-900/5">
+            <img src="ยุภารัตน์2.png" alt="นางสาวยุภารัตน์ โจมคำ"
+                 onerror="this.src='https://placehold.co/600x800/e6f0eb/006633?text=Photo+Not+Found'"
+                 class="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500">
+          </div>
+          <div class="px-1 flex-grow flex flex-col">
+            <span class="inline-flex self-start items-center px-2.5 py-1 rounded-lg text-xs font-semibold bg-cyan-50 text-cyan-700 border border-cyan-200/60 mb-2.5">
+              ประธานโครงการไฮโดรโปนิกส์
+            </span>
+            <h3 class="text-base font-bold text-slate-900 mb-4">นางสาวยุภารัตน์ โจมคำ</h3>
+            <button onclick="openContactModal('นางสาวยุภารัตน์ โจมคำ', 'ประธานโครงการไฮโดรโปนิกส์', '', '')"
+                    class="mt-auto w-full py-2 px-3 rounded-xl bg-slate-900/5 text-slate-700 font-medium text-sm hover:bg-ku hover:text-white transition-all flex items-center justify-center gap-2">
+              <i data-lucide="message-square" class="w-4 h-4"></i> ข้อมูลติดต่อ
+            </button>
+          </div>
+        </div>
+
+        <!-- โครงการไม้ดอก -->
+        <div class="group glass-card rounded-3xl p-4 transition-all duration-300 flex flex-col">
+          <div class="aspect-[3/4] w-full rounded-2xl overflow-hidden bg-slate-100 mb-4 ring-1 ring-slate-900/5">
+            <img src="กัลยาพร2.png" alt="นางสาวกัลยาพร ดีทองอ่อน"
+                 onerror="this.src='https://placehold.co/600x800/e6f0eb/006633?text=Photo+Not+Found'"
+                 class="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500">
+          </div>
+          <div class="px-1 flex-grow flex flex-col">
+            <span class="inline-flex self-start items-center px-2.5 py-1 rounded-lg text-xs font-semibold bg-pink-50 text-pink-700 border border-pink-200/60 mb-2.5">
+              ประธานโครงการไม้ดอก
+            </span>
+            <h3 class="text-base font-bold text-slate-900 mb-4">นางสาวกัลยาพร ดีทองอ่อน</h3>
+            <button onclick="openContactModal('นางสาวกัลยาพร ดีทองอ่อน', 'ประธานโครงการไม้ดอก', '', '')"
+                    class="mt-auto w-full py-2 px-3 rounded-xl bg-slate-900/5 text-slate-700 font-medium text-sm hover:bg-ku hover:text-white transition-all flex items-center justify-center gap-2">
+              <i data-lucide="message-square" class="w-4 h-4"></i> ข้อมูลติดต่อ
+            </button>
+          </div>
+        </div>
+
+        <!-- โครงการเห็ด -->
+        <div class="group glass-card rounded-3xl p-4 transition-all duration-300 flex flex-col">
+          <div class="aspect-[3/4] w-full rounded-2xl overflow-hidden bg-slate-100 mb-4 ring-1 ring-slate-900/5">
+            <img src="กันยาพร2.png" alt="นางสาวกันยาพร พันธุเดช"
+                 onerror="this.src='https://placehold.co/600x800/e6f0eb/006633?text=Photo+Not+Found'"
+                 class="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500">
+          </div>
+          <div class="px-1 flex-grow flex flex-col">
+            <span class="inline-flex self-start items-center px-2.5 py-1 rounded-lg text-xs font-semibold bg-stone-100 text-stone-700 border border-stone-200/80 mb-2.5">
+              ประธานโครงการเห็ด
+            </span>
+            <h3 class="text-base font-bold text-slate-900 mb-4">นางสาวกันยาพร พันธุเดช</h3>
+            <button onclick="openContactModal('นางสาวกันยาพร พันธุเดช', 'ประธานโครงการเห็ด', '', '')"
+                    class="mt-auto w-full py-2 px-3 rounded-xl bg-slate-900/5 text-slate-700 font-medium text-sm hover:bg-ku hover:text-white transition-all flex items-center justify-center gap-2">
+              <i data-lucide="message-square" class="w-4 h-4"></i> ข้อมูลติดต่อ
+            </button>
+          </div>
+        </div>
+
+        <!-- โครงการแคคตัส -->
+        <div class="group glass-card rounded-3xl p-4 transition-all duration-300 flex flex-col">
+          <div class="aspect-[3/4] w-full rounded-2xl overflow-hidden bg-slate-100 mb-4 ring-1 ring-slate-900/5">
+            <img src="กิตยากร2.png" alt="นางสาวกิตยากร พิจิตร"
+                 onerror="this.src='https://placehold.co/600x800/e6f0eb/006633?text=Photo+Not+Found'"
+                 class="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500">
+          </div>
+          <div class="px-1 flex-grow flex flex-col">
+            <span class="inline-flex self-start items-center px-2.5 py-1 rounded-lg text-xs font-semibold bg-lime-50 text-lime-700 border border-lime-200/60 mb-2.5">
+              ประธานโครงการแคคตัส
+            </span>
+            <h3 class="text-base font-bold text-slate-900 mb-4">นางสาวกิตยากร พิจิตร</h3>
+            <button onclick="openContactModal('นางสาวกิตยากร พิจิตร', 'ประธานโครงการแคคตัส', '', '')"
+                    class="mt-auto w-full py-2 px-3 rounded-xl bg-slate-900/5 text-slate-700 font-medium text-sm hover:bg-ku hover:text-white transition-all flex items-center justify-center gap-2">
+              <i data-lucide="message-square" class="w-4 h-4"></i> ข้อมูลติดต่อ
+            </button>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="bg-slate-900 text-slate-400 py-10 mt-20 border-t border-slate-800">
+    <div class="max-w-7xl mx-auto px-4 text-center">
+      <div class="inline-flex items-center justify-center gap-2 text-white font-semibold mb-2">
+        <div class="w-7 h-7 rounded-lg bg-ku flex items-center justify-center">
+          <i data-lucide="sprout" class="w-4 h-4 text-emerald-300"></i>
+        </div>
+        <span>ชุมนุมฟาร์มนิสิต KU KPS</span>
+      </div>
+      <p class="text-sm font-light text-slate-400">คณะศึกษาศาสตร์และพัฒนศาสตร์ มหาวิทยาลัยเกษตรศาสตร์ วิทยาเขตกำแพงแสน • ปีการศึกษา 2569</p>
+    </div>
+  </footer>
+
+  <!-- =========================================
+       MODAL (POPUP) STRUCTURE
+       ========================================= -->
+  <div id="contactModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm transition-opacity">
+    <div class="bg-white rounded-3xl w-full max-w-md p-6 sm:p-8 shadow-2xl border border-slate-100 relative modal-animate">
+      
+      <!-- ปุ่มปิด Modal -->
+      <button onclick="closeContactModal()" class="absolute top-5 right-5 w-8 h-8 rounded-full bg-slate-100 text-slate-500 hover:bg-red-50 hover:text-red-500 flex items-center justify-center transition-colors">
+        <i data-lucide="x" class="w-5 h-5"></i>
+      </button>
+
+      <!-- ส่วนหัว Modal -->
+      <div class="mb-6 pr-8">
+        <span id="modalPosition" class="inline-block px-3 py-1 rounded-full bg-ku-pale text-ku text-xs font-semibold mb-2">
+          ตำแหน่ง
+        </span>
+        <h3 id="modalName" class="text-2xl font-bold text-slate-900">ชื่อ - นามสกุล</h3>
+      </div>
+
+      <!-- รายการข้อมูลติดต่อ -->
+      <div class="space-y-3">
+        <!-- เบอร์โทรศัพท์ -->
+        <div class="flex items-center justify-between p-3.5 rounded-2xl bg-slate-50 border border-slate-100">
+          <div class="flex items-center gap-3.5 min-w-0">
+            <div class="w-10 h-10 rounded-xl bg-emerald-100 text-emerald-600 flex items-center justify-center shrink-0">
+              <i data-lucide="phone" class="w-5 h-5"></i>
+            </div>
+            <div class="min-w-0">
+              <p class="text-xs text-slate-500 font-medium">เบอร์โทรศัพท์</p>
+              <p id="modalPhone" class="text-sm font-semibold text-slate-800 truncate">ยังไม่มีข้อมูล</p>
+            </div>
+          </div>
+          <button id="copyPhoneBtn" onclick="copyText('modalPhone', 'copyPhoneBtn')" class="p-2 text-slate-400 hover:text-ku rounded-lg hover:bg-ku-pale transition-colors hidden" title="คัดลอก">
+            <i data-lucide="copy" class="w-4 h-4"></i>
+          </button>
+        </div>
+
+        <!-- อีเมล -->
+        <div class="flex items-center justify-between p-3.5 rounded-2xl bg-slate-50 border border-slate-100">
+          <div class="flex items-center gap-3.5 min-w-0">
+            <div class="w-10 h-10 rounded-xl bg-blue-100 text-blue-600 flex items-center justify-center shrink-0">
+              <i data-lucide="mail" class="w-5 h-5"></i>
+            </div>
+            <div class="min-w-0">
+              <p class="text-xs text-slate-500 font-medium">อีเมล</p>
+              <p id="modalEmail" class="text-sm font-semibold text-slate-800 truncate">ยังไม่มีข้อมูล</p>
+            </div>
+          </div>
+          <button id="copyEmailBtn" onclick="copyText('modalEmail', 'copyEmailBtn')" class="p-2 text-slate-400 hover:text-ku rounded-lg hover:bg-ku-pale transition-colors hidden" title="คัดลอก">
+            <i data-lucide="copy" class="w-4 h-4"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- ปุ่มปิดด้านล่าง -->
+      <button onclick="closeContactModal()" class="mt-6 w-full py-2.5 rounded-xl bg-slate-100 text-slate-700 font-medium text-sm hover:bg-slate-200 transition-colors">
+        ปิดหน้าต่าง
+      </button>
+    </div>
+  </div>
+
+  <!-- =========================================
+       JAVASCRIPT
+       ========================================= -->
+  <script>
+    // เรียกใช้งาน Lucide Icons
+    lucide.createIcons();
+
+    // =========================================
+    // ระบบดึงข้อมูลอัตโนมัติจาก Google Sheets
+    // =========================================
+    const SHEET_ID = '1MPWNlIESppH5dGo7SYOX1OyHkUCpQpPU6C7TCTAimy8';
+    const CSV_URL = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/export?format=csv`;
+    
+    // เก็บข้อมูลติดต่อที่ดึงมาจากชีท โดยใช้ชื่อเป็น Key
+    let sheetContacts = {};
+
+    // ฟังก์ชันแปลง CSV เป็น Array (รองรับเครื่องหมายคอมม่าในข้อความ)
+    function parseCSV(str) {
+      const arr = [];
+      let quote = false;
+      for (let row = 0, col = 0, c = 0; c < str.length; c++) {
+        let cc = str[c], nc = str[c+1];
+        arr[row] = arr[row] || [];
+        arr[row][col] = arr[row][col] || '';
+        if (cc == '"' && quote && nc == '"') { arr[row][col] += cc; ++c; continue; }
+        if (cc == '"') { quote = !quote; continue; }
+        if (cc == ',' && !quote) { ++col; continue; }
+        if (cc == '\r' && nc == '\n' && !quote) { ++row; col = 0; ++c; continue; }
+        if (cc == '\n' && !quote) { ++row; col = 0; continue; }
+        if (cc == '\r' && !quote) { ++row; col = 0; continue; }
+        arr[row][col] += cc;
+      }
+      return arr;
+    }
+
+    // ฟังก์ชันปรับรูปแบบชื่อให้เปรียบเทียบกันได้ง่ายขึ้น (ลบคำนำหน้า/เว้นวรรค)
+    function normalizeName(name) {
+      if (!name) return '';
+      return name
+        .replace(/ผู้ช่วยศาสตราจารย์|ผศ\.|อาจารย์|อ\.|ดร\.|นาย|นางสาว|น\.ส\.|นาง/g, '')
+        .replace(/\s+/g, '')
+        .trim();
+    }
+
+    // ดึงข้อมูลจาก Google Sheets ทันทีที่เปิดหน้าเว็บ
+    async function fetchSheetData() {
+      try {
+        const response = await fetch(CSV_URL);
+        if (!response.ok) throw new Error('ไม่สามารถเข้าถึง Google Sheets ได้');
+        const csvText = await response.text();
+        const rows = parseCSV(csvText);
+
+        if (rows.length < 2) return;
+
+        // ค้นหาตำแหน่งคอลัมน์จากแถวหัวตาราง (แถวที่ 0)
+        const headers = rows[0].map(h => h.toLowerCase().trim());
+        let nameIdx = headers.findIndex(h => h.includes('ชื่อ') || h.includes('name'));
+        let phoneIdx = headers.findIndex(h => h.includes('เบอร์') || h.includes('โทร') || h.includes('phone') || h.includes('tel'));
+        let emailIdx = headers.findIndex(h => h.includes('อีเมล') || h.includes('เมล') || h.includes('email') || h.includes('mail'));
+
+        // ค่าเริ่มต้นถ้าหาชื่อคอลัมน์ไม่เจอ
+        if (nameIdx === -1) nameIdx = 0;
+        if (phoneIdx === -1) phoneIdx = 1;
+        if (emailIdx === -1) emailIdx = 2;
+
+        // วนลูปเก็บข้อมูลแต่ละแถว
+        for (let i = 1; i < rows.length; i++) {
+          const row = rows[i];
+          const rawName = row[nameIdx] || '';
+          const normName = normalizeName(rawName);
+          if (normName) {
+            sheetContacts[normName] = {
+              phone: (row[phoneIdx] || '').trim(),
+              email: (row[emailIdx] || '').trim()
+            };
+          }
+        }
+        console.log('โหลดข้อมูลจาก Google Sheets สำเร็จ:', Object.keys(sheetContacts).length, 'รายการ');
+      } catch (error) {
+        console.warn('ไม่สามารถดึงข้อมูลจาก Google Sheets ได้ (จะใช้ข้อมูลเริ่มต้นแทน):', error);
+      }
+    }
+
+    // เริ่มดึงข้อมูลเมื่อโหลดหน้าเว็บเสร็จ
+    window.addEventListener('DOMContentLoaded', fetchSheetData);
+
+    function openContactModal(name, position, defaultPhone, defaultEmail) {
+      document.getElementById('modalName').innerText = name;
+      document.getElementById('modalPosition').innerText = position;
+      
+      // ค้นหาข้อมูลจาก Google Sheets ก่อน ถ้าไม่มีค่อยใช้ข้อมูลเริ่มต้นใน HTML
+      const normName = normalizeName(name);
+      const sheetData = sheetContacts[normName];
+      const phone = (sheetData && sheetData.phone) ? sheetData.phone : defaultPhone;
+      const email = (sheetData && sheetData.email) ? sheetData.email : defaultEmail;
+
+      const phoneEl = document.getElementById('modalPhone');
+      const emailEl = document.getElementById('modalEmail');
+      const copyPhoneBtn = document.getElementById('copyPhoneBtn');
+      const copyEmailBtn = document.getElementById('copyEmailBtn');
+
+      // จัดการการแสดงผลเบอร์โทรศัพท์
+      if (phone && phone.trim() !== '') {
+        phoneEl.innerText = phone;
+        phoneEl.classList.remove('text-slate-400', 'italic');
+        phoneEl.classList.add('text-slate-800');
+        copyPhoneBtn.classList.remove('hidden');
+      } else {
+        phoneEl.innerText = 'ยังไม่มีข้อมูล';
+        phoneEl.classList.add('text-slate-400', 'italic');
+        phoneEl.classList.remove('text-slate-800');
+        copyPhoneBtn.classList.add('hidden');
+      }
+
+      // จัดการการแสดงผลอีเมล
+      if (email && email.trim() !== '') {
+        emailEl.innerText = email;
+        emailEl.classList.remove('text-slate-400', 'italic');
+        emailEl.classList.add('text-slate-800');
+        copyEmailBtn.classList.remove('hidden');
+      } else {
+        emailEl.innerText = 'ยังไม่มีข้อมูล';
+        emailEl.classList.add('text-slate-400', 'italic');
+        emailEl.classList.remove('text-slate-800');
+        copyEmailBtn.classList.add('hidden');
+      }
+      
+      const modal = document.getElementById('contactModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeContactModal() {
+      const modal = document.getElementById('contactModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    // ฟังก์ชันคัดลอกข้อความลงคลิปบอร์ด
+    function copyText(elementId, btnId) {
+      const text = document.getElementById(elementId).innerText;
+      const textarea = document.createElement('textarea');
+      textarea.value = text;
+      document.body.appendChild(textarea);
+      textarea.select();
+      document.execCommand('copy');
+      document.body.removeChild(textarea);
+
+      // แสดงสถานะคัดลอกสำเร็จชั่วคราว
+      const btn = document.getElementById(btnId);
+      const originalHTML = btn.innerHTML;
+      btn.innerHTML = '<i data-lucide="check" class="w-4 h-4 text-emerald-600"></i>';
+      lucide.createIcons();
+      setTimeout(() => {
+        btn.innerHTML = originalHTML;
+        lucide.createIcons();
+      }, 1500);
+    }
+
+    // ปิด Modal เมื่อคลิกพื้นหลัง
+    window.onclick = function(event) {
+      const modal = document.getElementById('contactModal');
+      if (event.target === modal) {
+        closeContactModal();
+      }
+    }
+  </script>
 </body>
 </html>
