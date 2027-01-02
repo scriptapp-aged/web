@@ -691,61 +691,6 @@
       modal.classList.add('flex');
       lucide.createIcons();
     }
-        }
-        console.log('โหลดข้อมูลจาก Google Sheets สำเร็จ:', Object.keys(sheetContacts).length, 'รายการ');
-      } catch (error) {
-        console.warn('ไม่สามารถดึงข้อมูลจาก Google Sheets ได้ (จะใช้ข้อมูลเริ่มต้นแทน):', error);
-      }
-    }
-
-    // เริ่มดึงข้อมูลเมื่อโหลดหน้าเว็บเสร็จ
-    window.addEventListener('DOMContentLoaded', fetchSheetData);
-
-    function openContactModal(name, position, defaultPhone, defaultEmail) {
-      document.getElementById('modalName').innerText = name;
-      document.getElementById('modalPosition').innerText = position;
-      
-      // ค้นหาข้อมูลจาก Google Sheets ก่อน ถ้าไม่มีค่อยใช้ข้อมูลเริ่มต้นใน HTML
-      const normName = normalizeName(name);
-      const sheetData = sheetContacts[normName];
-      const phone = (sheetData && sheetData.phone) ? sheetData.phone : defaultPhone;
-      const email = (sheetData && sheetData.email) ? sheetData.email : defaultEmail;
-
-      const phoneEl = document.getElementById('modalPhone');
-      const emailEl = document.getElementById('modalEmail');
-      const copyPhoneBtn = document.getElementById('copyPhoneBtn');
-      const copyEmailBtn = document.getElementById('copyEmailBtn');
-
-      // จัดการการแสดงผลเบอร์โทรศัพท์
-      if (phone && phone.trim() !== '') {
-        phoneEl.innerText = phone;
-        phoneEl.classList.remove('text-slate-400', 'italic');
-        phoneEl.classList.add('text-slate-800');
-        copyPhoneBtn.classList.remove('hidden');
-      } else {
-        phoneEl.innerText = 'ยังไม่มีข้อมูล';
-        phoneEl.classList.add('text-slate-400', 'italic');
-        phoneEl.classList.remove('text-slate-800');
-        copyPhoneBtn.classList.add('hidden');
-      }
-
-      // จัดการการแสดงผลอีเมล
-      if (email && email.trim() !== '') {
-        emailEl.innerText = email;
-        emailEl.classList.remove('text-slate-400', 'italic');
-        emailEl.classList.add('text-slate-800');
-        copyEmailBtn.classList.remove('hidden');
-      } else {
-        emailEl.innerText = 'ยังไม่มีข้อมูล';
-        emailEl.classList.add('text-slate-400', 'italic');
-        emailEl.classList.remove('text-slate-800');
-        copyEmailBtn.classList.add('hidden');
-      }
-      
-      const modal = document.getElementById('contactModal');
-      modal.classList.remove('hidden');
-      modal.classList.add('flex');
-    }
 
     function closeContactModal() {
       const modal = document.getElementById('contactModal');
